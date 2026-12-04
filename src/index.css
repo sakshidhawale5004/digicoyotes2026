@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap');
 
 
@@ -132,6 +132,10 @@
   }
   .section-label {
     @apply text-xs font-semibold tracking-[0.22em] uppercase text-primary;
+  }
+  .mono-label {
+    font-family: 'IBM Plex Mono', monospace;
+    @apply text-[11px] font-medium tracking-[0.16em] uppercase;
   }
 
   /* Holographic neon-wire 3D system */

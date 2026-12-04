@@ -26,6 +26,7 @@ import { CASE_STUDIES } from "@/data/caseStudies";
 import { CORE_SERVICES } from "@/data/services";
 import { INDUSTRIES_LIST } from "@/data/industries";
 import { IndustryIcon } from "@/components/IndustryIcon";
+import AgencyWalkthrough from "@/components/AgencyWalkthrough";
 import { useLocale } from "@/lib/locale";
 
 const serviceIcons: Record<string, typeof Search> = {
@@ -292,8 +293,11 @@ const Index = () => {
       {/* 4. Services */}
       <section className="py-20 bg-white/75 backdrop-blur-[3px]">
         <div className="container mx-auto px-6">
+          <div className="flex items-center justify-between gap-4 pb-4 border-b border-border/80 mb-8">
+            <span className="mono-label text-primary">— {t.sections.servicesEyebrow}</span>
+            <span className="mono-label text-muted-foreground">10 CORE SERVICES</span>
+          </div>
           <div className="max-w-2xl mb-12">
-            <p className="section-label mb-3">{t.sections.servicesEyebrow}</p>
             <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground">
               {t.sections.servicesTitle}{" "}
               <span className="text-gradient-orange">{t.sections.servicesHighlight}</span>
@@ -332,6 +336,9 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* Interactive 6-Tab Walkthrough & Client Approval Queue (inspired by curivoxai.com) */}
+      <AgencyWalkthrough />
 
       {/* 5. Industries */}
       <section className="py-20 bg-[#f8f7f5]/72 backdrop-blur-[3px] border-y border-border/80">

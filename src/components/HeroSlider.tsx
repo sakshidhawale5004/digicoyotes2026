@@ -1,123 +1,136 @@
-import { useState, useEffect, forwardRef } from "react";
+import { forwardRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { useLocale } from "@/lib/locale";
 
 interface HeroSliderProps {
   label: string;
   title: string;
-  rotatingWords: string[];
+  highlight?: string;
+  rotatingWords?: string[];
   description: string;
   ctaText: string;
   ctaLink: string;
-  backgroundImage: string;
+  secondaryCtaText?: string;
+  secondaryCtaLink?: string;
+  backgroundImage?: string;
+  imageAlt?: string;
+  dark?: boolean;
 }
 
-const HeroSlider = forwardRef<HTMLElement, HeroSliderProps>(({
-  label,
-  title,
-  rotatingWords,
-  description,
-  ctaText,
-  ctaLink,
-  backgroundImage,
-}, ref) => {
-  const [currentWord, setCurrentWord] = useState(0);
-  const { scrollY } = useScroll();
-  const contentY = useTransform(scrollY, [0, 600], [0, -60]);
+const HeroSlider = forwardRef<HTMLElement, HeroSliderProps>(
+  (
+    {
+      label,
+      title,
+      highlight,
+      rotatingWords,
+      description,
+      ctaText,
+      ctaLink,
+      secondaryCtaText = "See Case Studies",
+      secondaryCtaLink = "/case-studies",
+      backgroundImage,
+      imageAlt = "Digital Coyotes agency showcase",
+      dark = false,
+    },
+    ref
+  ) => {
+    const { l } = useLocale();
+    const resolvedHighlight = highlight ?? (rotatingWords && rotatingWords[0]) ?? "";
+    const resolvedCtaLink = ctaLink.startsWith("#") ? ctaLink : l(ctaLink);
+    const resolvedSecondaryLink = l(secondaryCtaLink);
 
-  useEffect(() => {
-    const id = setInterval(() => setCurrentWord((p) => (p + 1) % rotatingWords.length), 3000);
-    return () => clearInterval(id);
-  }, [rotatingWords.length]);
-
-  return (
-    <section
-      ref={ref}
-      className="relative min-h-[100vh] flex items-center overflow-hidden bg-[#f8f7f5] text-[#0a0a0a] bg-grid-pattern"
-    >
-      {/* Soft orange glow on the right */}
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#ff5a1f]/10 rounded-full blur-[120px] pointer-events-none" />
-
-      {/* Background Image */}
-      {backgroundImage && (
-        <div className="absolute inset-0 flex items-center justify-center lg:justify-end p-6 lg:p-20 z-0 pointer-events-none overflow-hidden">
-          <img src={backgroundImage} alt="Hero Background" className="w-full lg:w-1/2 h-auto max-h-[80vh] object-contain drop-shadow-2xl" />
-        </div>
-      )}
-
-
-      {/* Content */}
-      <motion.div
-        className="container mx-auto px-6 relative z-10 text-center lg:text-left lg:flex lg:items-center pt-20"
-        style={{ y: contentY }}
+    return (
+      <section
+        ref={ref}
+        className={`relative overflow-hidden py-14 md:py-20 lg:py-24 ${
+          dark
+            ? "bg-[#0a0a0a] text-white"
+            : "bg-[#f8f7f5] text-[#0a0a0a] bg-grid-pattern"
+        }`}
       >
-        <div className="w-full mx-auto lg:mx-0 lg:w-1/2 lg:pr-12">
-          <motion.div
-            className="inline-flex items-center gap-2 mb-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="w-2 h-2 rounded-full bg-[#ff5a1f] animate-pulse" />
-            <span className="text-sm font-semibold tracking-[0.2em] uppercase text-gray-600">
-              {label}
-            </span>
-          </motion.div>
-
-          <motion.h1
-            className="font-display font-bold text-[#0a0a0a] leading-[1.15] tracking-tight text-balance text-5xl md:text-6xl lg:text-[4.5rem]"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-          >
-            <span className="block mb-2 md:mb-4">{title}</span>
-            <span className="relative inline-block">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={rotatingWords[currentWord]}
-                  className="inline-block text-transparent bg-clip-text bg-gradient-orange whitespace-normal"
-                  initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -20, filter: "blur(4px)" }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className={backgroundImage ? "lg:col-span-7" : "lg:col-span-9"}>
+              <div className="inline-flex items-center gap-2 mb-5">
+                <span className="w-2 h-2 rounded-full bg-primary" />
+                <span
+                  className={`text-xs font-semibold tracking-[0.2em] uppercase ${
+                    dark ? "text-white/75" : "text-gray-700"
+                  }`}
                 >
-                  {rotatingWords[currentWord]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-          </motion.h1>
+                  {label}
+                </span>
+              </div>
 
-          <motion.p
-            className="mt-8 text-gray-600 text-lg md:text-xl max-w-xl leading-relaxed text-balance mx-auto lg:mx-0"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-          >
-            {description}
-          </motion.p>
+              <h1
+                className={`font-display font-bold leading-[1.1] tracking-tight text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] ${
+                  dark ? "text-white" : "text-[#0a0a0a]"
+                }`}
+              >
+                {title}{" "}
+                {resolvedHighlight && (
+                  <span className="text-gradient-orange">{resolvedHighlight}</span>
+                )}
+              </h1>
 
-          <motion.div
-            className="mt-12 flex flex-wrap items-center gap-6 justify-center lg:justify-start"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.55 }}
-          >
-            <Link to={ctaLink} className="inline-flex items-center gap-2 bg-[#0a0a0a] text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-800 transition-colors duration-300 shadow-xl shadow-black/10">
-              {ctaText} <ArrowRight className="w-5 h-5" />
-            </Link>
-            <Link
-              to="/clients"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full border-2 border-gray-300 text-[#0a0a0a] font-semibold text-lg hover:border-gray-500 bg-white/50 backdrop-blur-sm transition-colors duration-300"
-            >
-              View Portfolio
-            </Link>
-          </motion.div>
+              <p
+                className={`mt-6 text-base sm:text-lg md:text-xl max-w-2xl leading-relaxed ${
+                  dark ? "text-white/80" : "text-gray-700"
+                }`}
+              >
+                {description}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                {resolvedCtaLink.startsWith("#") ? (
+                  <a
+                    href={resolvedCtaLink}
+                    className="inline-flex items-center gap-2 bg-primary text-white px-7 py-3.5 rounded-full font-semibold text-base hover:opacity-90 transition-opacity shadow-lg"
+                  >
+                    {ctaText} <ArrowRight className="w-4 h-4" />
+                  </a>
+                ) : (
+                  <Link
+                    to={resolvedCtaLink}
+                    className="inline-flex items-center gap-2 bg-primary text-white px-7 py-3.5 rounded-full font-semibold text-base hover:opacity-90 transition-opacity shadow-lg"
+                  >
+                    {ctaText} <ArrowRight className="w-4 h-4" />
+                  </Link>
+                )}
+
+                <Link
+                  to={resolvedSecondaryLink}
+                  className={`inline-flex items-center gap-2 px-7 py-3.5 rounded-full border-2 font-semibold text-base transition-colors ${
+                    dark
+                      ? "border-white/25 text-white hover:border-white/50"
+                      : "border-gray-300 text-[#0a0a0a] bg-white hover:border-gray-500"
+                  }`}
+                >
+                  {secondaryCtaText}
+                </Link>
+              </div>
+            </div>
+
+            {backgroundImage && (
+              <div className="lg:col-span-5">
+                <div className="relative rounded-3xl overflow-hidden border border-black/10 shadow-2xl bg-black/5 aspect-[4/3]">
+                  <img
+                    src={backgroundImage}
+                    alt={imageAlt}
+                    className="w-full h-full object-cover"
+                    loading="eager"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
         </div>
-      </motion.div>
-    </section>
-  );
-});
+      </section>
+    );
+  }
+);
 
 HeroSlider.displayName = "HeroSlider";
 export default HeroSlider;

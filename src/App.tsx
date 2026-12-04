@@ -1,51 +1,69 @@
-import { useState } from "react";
+import { ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import PageTransition from "@/components/PageTransition";
+import { LocaleProvider } from "@/lib/locale";
 import Index from "./pages/Index.tsx";
 import About from "./pages/About.tsx";
 import Contact from "./pages/Contact.tsx";
 import ServicePage from "./pages/ServicePage.tsx";
 import Clients from "./pages/Clients.tsx";
 import Insights from "./pages/Insights.tsx";
+import InsightDetail from "./pages/InsightDetail.tsx";
+import CaseStudies from "./pages/CaseStudies.tsx";
+import CaseStudyDetail from "./pages/CaseStudyDetail.tsx";
+import LegalPage from "./pages/LegalPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import Loader from "@/components/Loader";
-import Chatbot from "@/components/Chatbot";
 
 const queryClient = new QueryClient();
 
-const App = () => {
-  const [isLoading, setIsLoading] = useState(true);
+const renderLocaleRoutes = (prefix: string) => [
+  <Route key={`${prefix}-home`} path={prefix || "/"} element={<Index />} />,
+  <Route key={`${prefix}-about`} path={`${prefix}/about`} element={<About />} />,
+  <Route key={`${prefix}-contact`} path={`${prefix}/contact`} element={<Contact />} />,
+  <Route key={`${prefix}-clients`} path={`${prefix}/clients`} element={<Clients />} />,
+  <Route key={`${prefix}-cases`} path={`${prefix}/case-studies`} element={<CaseStudies />} />,
+  <Route key={`${prefix}-case`} path={`${prefix}/case-studies/:slug`} element={<CaseStudyDetail />} />,
+  <Route key={`${prefix}-insights`} path={`${prefix}/insights`} element={<Insights />} />,
+  <Route key={`${prefix}-insight`} path={`${prefix}/insights/:slug`} element={<InsightDetail />} />,
+  <Route key={`${prefix}-service`} path={`${prefix}/services/:slug`} element={<ServicePage />} />,
+  <Route key={`${prefix}-privacy`} path={`${prefix}/privacy-policy`} element={<LegalPage kind="privacy" />} />,
+  <Route key={`${prefix}-terms`} path={`${prefix}/terms`} element={<LegalPage kind="terms" />} />,
+  <Route key={`${prefix}-cookies`} path={`${prefix}/cookie-policy`} element={<LegalPage kind="cookies" />} />,
+];
 
-  return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider defaultTheme="light" forcedTheme="light" attribute="class">
-        <TooltipProvider>
-          <Toaster />
-          <Sonner />
-          <Chatbot />
-          {isLoading && <Loader onLoadingComplete={() => setIsLoading(false)} />}
-          <BrowserRouter>
-            <PageTransition>
-              <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/clients" element={<Clients />} />
-                <Route path="/insights" element={<Insights />} />
-                <Route path="/services/:slug" element={<ServicePage />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </PageTransition>
-          </BrowserRouter>
-        </TooltipProvider>
-      </ThemeProvider>
-    </QueryClientProvider>
-  );
-};
+export const AppRoutes = () => (
+  <LocaleProvider>
+    <PageTransition>
+      <Routes>
+        {renderLocaleRoutes("")}
+        {renderLocaleRoutes("/en-us")}
+        {renderLocaleRoutes("/ar-ae")}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </PageTransition>
+  </LocaleProvider>
+);
+
+export const AppShell = ({ children }: { children: ReactNode }) => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      {children}
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+
+const App = () => (
+  <AppShell>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  </AppShell>
+);
 
 export default App;

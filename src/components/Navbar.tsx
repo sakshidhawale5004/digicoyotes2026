@@ -1,35 +1,10 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Globe, Menu, X } from "lucide-react";
 import logo from "@/assets/logo.png";
-
-const services = [
-  { name: "Branding & Social Media", path: "/services/branding-and-identity" },
-  { name: "Search Engine Optimization", path: "/services/digital-marketing" },
-  { name: "Web Design & Development", path: "/services/web-design-development" },
-  { name: "Social & Google Ads", path: "/services/social-google-ads" },
-  { name: "Seller Platforms", path: "/services/ecommerce-solutions" },
-  { name: "Influencer Marketing", path: "/services/influencer-marketing" },
-  { name: "Creative Content Production", path: "/services/creative-content-production" },
-  { name: "Content Creation", path: "/services/content-creation" },
-  { name: "UX/UI Design", path: "/services/ux-ui-design" },
-  { name: "Generative AI", path: "/services/generative-ai" },
-  { name: "AI Development", path: "/services/ai-development" },
-  { name: "Mobile App Development", path: "/services/mobile-app-development" },
-  { name: "Machine Learning", path: "/services/machine-learning" },
-  { name: "Data Analytics", path: "/services/data-analytics" },
-  { name: "Web3 Development", path: "/services/web3-development" },
-  { name: "Digital Transformation", path: "/services/digital-transformation" },
-  { name: "Video Production", path: "/services/video-production" },
-  { name: "Email Marketing", path: "/services/email-marketing" },
-  { name: "Public Relations", path: "/services/public-relations" },
-  { name: "Dynamic E-Commerce Platform", path: "/services/dynamic-e-commerce-platform" },
-  { name: "Innovative Identity Design", path: "/services/innovative-identity-design" },
-  { name: "Dynamic Digital Campaign", path: "/services/dynamic-digital-campaign" },
-  { name: "Impactful Content Creation", path: "/services/impactful-content-creation" },
-  { name: "Visionary Growth Strategy", path: "/services/visionary-growth-strategy" },
-  { name: "Interactive Website Redesign", path: "/services/interactive-website-redesign" },
-];
+import { CORE_SERVICES } from "@/data/services";
+import { LOCALES } from "@/data/i18n";
+import { buildLocalizedPath, useLocale } from "@/lib/locale";
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -38,13 +13,16 @@ const Navbar = () => {
   const triggerRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | null>(null);
   const location = useLocation();
+  const { locale, t, l, basePath } = useLocale();
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) =>
+    path === "/" ? basePath === "/" : basePath.startsWith(path);
 
   const updatePosition = useCallback(() => {
     if (!triggerRef.current) return;
     const r = triggerRef.current.getBoundingClientRect();
-    setDropdownPos({ top: r.bottom, left: r.left });
+    const maxLeft = typeof window !== "undefined" ? Math.max(16, window.innerWidth - 540) : r.left;
+    setDropdownPos({ top: r.bottom, left: Math.min(r.left, maxLeft) });
   }, []);
 
   const openDropdown = () => {
@@ -64,127 +42,251 @@ const Navbar = () => {
   useEffect(() => {
     if (!servicesOpen) return;
     const onScrollOrResize = () => updatePosition();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setServicesOpen(false);
+    };
     window.addEventListener("scroll", onScrollOrResize, true);
     window.addEventListener("resize", onScrollOrResize);
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener("scroll", onScrollOrResize, true);
       window.removeEventListener("resize", onScrollOrResize);
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [servicesOpen, updatePosition]);
 
   useEffect(() => {
     setServicesOpen(false);
+    setMobileOpen(false);
   }, [location.pathname]);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-surface-dark/95 backdrop-blur-md border-b border-foreground/5">
-      <div className="container mx-auto flex items-center justify-between h-20 px-6">
-        {/* Logo */}
-         <Link to="/" className="flex items-center gap-3">
-           <img src={logo} alt="Digital Coyotes" className="w-14 h-14 object-contain" />
-           <span className="font-display font-extrabold text-2xl tracking-tight text-surface-dark-foreground">
-             Digital <span className="text-primary">Coyotes</span>
-           </span>
-         </Link>
-
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
-          <Link to="/about" className={`text-sm font-medium transition-colors ${isActive("/about") ? "text-primary" : "text-surface-dark-foreground/80 hover:text-primary"}`}>
-            About Us
+    <header>
+      <nav
+        aria-label="Primary navigation"
+        className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-border"
+      >
+        <div className="container mx-auto flex items-center justify-between h-20 px-4 sm:px-6 gap-4">
+          <Link
+            to={l("/")}
+            className="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+          >
+            <img src={logo} alt="Digital Coyotes" className="w-10 h-10 object-contain" />
+            <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-foreground">
+              Digital <span className="text-primary">Coyotes</span>
+            </span>
           </Link>
 
-          {/* Services Dropdown trigger */}
-          <div
-            ref={triggerRef}
-            onMouseEnter={openDropdown}
-            onMouseLeave={scheduleClose}
-          >
-            <button
-              type="button"
-              onClick={() => (servicesOpen ? setServicesOpen(false) : openDropdown())}
-              className={`flex items-center gap-1 text-sm font-medium transition-colors ${location.pathname.startsWith("/services") ? "text-primary" : "text-surface-dark-foreground/80 hover:text-primary"}`}
+          <div className="hidden lg:flex items-center gap-6">
+            <Link
+              to={l("/about")}
+              className={`text-sm font-medium transition-colors rounded px-1 py-0.5 ${
+                isActive("/about") ? "text-primary" : "text-foreground/80 hover:text-primary"
+              }`}
             >
-              Services <ChevronDown className={`w-4 h-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
-            </button>
-          </div>
+              {t.nav.about}
+            </Link>
 
-          {/* Fixed-position dropdown panel */}
-          {dropdownPos && (
             <div
+              ref={triggerRef}
               onMouseEnter={openDropdown}
               onMouseLeave={scheduleClose}
-              style={{
-                position: "fixed",
-                top: dropdownPos.top,
-                left: dropdownPos.left,
-                width: 560,
-                pointerEvents: servicesOpen ? "auto" : "none",
-              }}
-              className={`z-[60] transition-opacity duration-150 ${servicesOpen ? "opacity-100" : "opacity-0"}`}
             >
-              <div className="pt-3">
-                <div className="bg-primary rounded-xl p-2 shadow-2xl grid grid-cols-2 gap-1">
-                  {services.map((s) => (
-                    <Link
-                      key={s.path}
-                      to={s.path}
-                      className="block px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary-foreground/20 rounded-lg transition-colors"
-                      onClick={() => setServicesOpen(false)}
-                    >
-                      {s.name}
-                    </Link>
-                  ))}
+              <button
+                type="button"
+                aria-expanded={servicesOpen}
+                aria-haspopup="true"
+                onClick={() => (servicesOpen ? setServicesOpen(false) : openDropdown())}
+                className={`flex items-center gap-1 text-sm font-medium transition-colors rounded px-1 py-0.5 ${
+                  isActive("/services") ? "text-primary" : "text-foreground/80 hover:text-primary"
+                }`}
+              >
+                {t.nav.services}{" "}
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`}
+                />
+              </button>
+            </div>
+
+            {dropdownPos && (
+              <div
+                onMouseEnter={openDropdown}
+                onMouseLeave={scheduleClose}
+                style={{
+                  position: "fixed",
+                  top: dropdownPos.top,
+                  left: dropdownPos.left,
+                  width: 520,
+                  pointerEvents: servicesOpen ? "auto" : "none",
+                }}
+                className={`z-[60] transition-opacity duration-150 ${
+                  servicesOpen ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                <div className="pt-3">
+                  <div className="bg-[#0f0f0f] text-white rounded-2xl p-3 shadow-2xl border border-white/10 grid grid-cols-2 gap-1.5">
+                    {CORE_SERVICES.map((s) => {
+                      const localized = t.serviceNames[s.slug];
+                      return (
+                        <Link
+                          key={s.slug}
+                          to={l(`/services/${s.slug}`)}
+                          className="block px-3.5 py-2.5 text-sm font-medium text-white/90 hover:bg-primary hover:text-white rounded-xl transition-colors"
+                          onClick={() => setServicesOpen(false)}
+                        >
+                          <span className="block font-semibold">{localized?.name ?? s.navName}</span>
+                          <span className="block text-xs text-white/60 line-clamp-1 mt-0.5">
+                            {localized?.price ?? s.pricingGuide}
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
 
-          <Link to="/clients" className={`text-sm font-medium transition-colors ${isActive("/clients") ? "text-primary" : "text-surface-dark-foreground/80 hover:text-primary"}`}>
-            Our Clients
-          </Link>
+            <Link
+              to={l("/case-studies")}
+              className={`text-sm font-medium transition-colors rounded px-1 py-0.5 ${
+                isActive("/case-studies") ? "text-primary" : "text-foreground/80 hover:text-primary"
+              }`}
+            >
+              {t.nav.caseStudies}
+            </Link>
 
-          <Link to="/insights" className={`text-sm font-medium transition-colors ${isActive("/insights") ? "text-primary" : "text-surface-dark-foreground/80 hover:text-primary"}`}>
-            Insights
-          </Link>
+            <Link
+              to={l("/clients")}
+              className={`text-sm font-medium transition-colors rounded px-1 py-0.5 ${
+                isActive("/clients") ? "text-primary" : "text-foreground/80 hover:text-primary"
+              }`}
+            >
+              {t.nav.clients}
+            </Link>
 
-          <Link to="/contact" className={`text-sm font-medium transition-colors ${isActive("/contact") ? "text-primary" : "text-surface-dark-foreground/80 hover:text-primary"}`}>
-            Contact Us
-          </Link>
-        </div>
+            <Link
+              to={l("/insights")}
+              className={`text-sm font-medium transition-colors rounded px-1 py-0.5 ${
+                isActive("/insights") ? "text-primary" : "text-foreground/80 hover:text-primary"
+              }`}
+            >
+              {t.nav.insights}
+            </Link>
 
-
-        {/* CTA */}
-        <Link to="/contact" className="hidden md:inline-flex px-6 py-2.5 bg-[#0a0a0a] text-white text-sm font-semibold rounded-full hover:bg-gray-800 transition-colors shadow-lg">
-          Get In Touch
-        </Link>
-
-        {/* Mobile Toggle & Theme */}
-        <div className="flex md:hidden items-center gap-4">
-          <button className="text-surface-dark-foreground" onClick={() => setMobileOpen(!mobileOpen)}>
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      {mobileOpen && (
-        <div className="md:hidden bg-surface-dark border-t border-foreground/5 px-6 py-6 space-y-4">
-          <Link to="/" className="block text-surface-dark-foreground/80 font-medium" onClick={() => setMobileOpen(false)}>Home</Link>
-          <Link to="/about" className="block text-surface-dark-foreground/80 font-medium" onClick={() => setMobileOpen(false)}>About Us</Link>
-          <div>
-            <p className="text-surface-dark-foreground/80 font-medium mb-2">Services</p>
-            {services.map((s) => (
-              <Link key={s.path} to={s.path} className="block pl-4 py-1.5 text-sm text-surface-dark-foreground/60 hover:text-primary" onClick={() => setMobileOpen(false)}>
-                {s.name}
-              </Link>
-            ))}
+            <Link
+              to={l("/contact")}
+              className={`text-sm font-medium transition-colors rounded px-1 py-0.5 ${
+                isActive("/contact") ? "text-primary" : "text-foreground/80 hover:text-primary"
+              }`}
+            >
+              {t.nav.contact}
+            </Link>
           </div>
-          <Link to="/clients" className="block text-surface-dark-foreground/80 font-medium" onClick={() => setMobileOpen(false)}>Our Clients</Link>
-          <Link to="/insights" className="block text-surface-dark-foreground/80 font-medium" onClick={() => setMobileOpen(false)}>Insights</Link>
-          <Link to="/contact" className="block text-surface-dark-foreground/80 font-medium" onClick={() => setMobileOpen(false)}>Contact Us</Link>
+
+          <div className="hidden lg:flex items-center gap-3">
+            {/* Language / Region Switcher: EN | US | Arabic Dubai */}
+            <div
+              role="group"
+              aria-label={t.nav.languageLabel}
+              className="inline-flex items-center rounded-full border border-border bg-[#f8f7f5] p-1 gap-0.5"
+            >
+              <Globe className="w-3.5 h-3.5 text-muted-foreground mx-1.5" />
+              {LOCALES.map((item) => (
+                <Link
+                  key={item.code}
+                  to={buildLocalizedPath(basePath, item.code)}
+                  title={item.label}
+                  className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-colors ${
+                    locale === item.code
+                      ? "bg-primary text-white"
+                      : "text-foreground/75 hover:text-foreground"
+                  }`}
+                >
+                  {item.short}
+                </Link>
+              ))}
+            </div>
+
+            <Link
+              to={l("/contact")}
+              className="inline-flex px-5 py-2.5 bg-[#0a0a0a] text-white text-sm font-semibold rounded-full hover:bg-primary transition-colors shadow-md whitespace-nowrap"
+            >
+              {t.nav.bookCall}
+            </Link>
+          </div>
+
+          <div className="flex lg:hidden items-center gap-2">
+            {/* Compact mobile switcher */}
+            <div className="inline-flex items-center rounded-full border border-border bg-[#f8f7f5] p-0.5">
+              {LOCALES.map((item) => (
+                <Link
+                  key={item.code}
+                  to={buildLocalizedPath(basePath, item.code)}
+                  className={`px-2 py-1 rounded-full text-[11px] font-semibold ${
+                    locale === item.code ? "bg-primary text-white" : "text-foreground/75"
+                  }`}
+                >
+                  {item.short}
+                </Link>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              className="p-2 rounded-lg text-foreground"
+              onClick={() => setMobileOpen(!mobileOpen)}
+            >
+              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
-      )}
-    </nav>
+
+        {mobileOpen && (
+          <div className="lg:hidden bg-white border-t border-border px-6 py-6 space-y-4 max-h-[80vh] overflow-y-auto shadow-xl">
+            <Link to={l("/")} className="block font-medium text-foreground">
+              {t.nav.home}
+            </Link>
+            <Link to={l("/about")} className="block font-medium text-foreground">
+              {t.nav.about}
+            </Link>
+            <div>
+              <p className="font-medium text-foreground mb-2">{t.nav.services}</p>
+              <div className="grid grid-cols-1 gap-1.5 ps-3 border-s border-border">
+                {CORE_SERVICES.map((s) => (
+                  <Link
+                    key={s.slug}
+                    to={l(`/services/${s.slug}`)}
+                    className="py-1 text-sm text-muted-foreground hover:text-primary"
+                  >
+                    {t.serviceNames[s.slug]?.name ?? s.navName}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <Link to={l("/case-studies")} className="block font-medium text-foreground">
+              {t.nav.caseStudies}
+            </Link>
+            <Link to={l("/clients")} className="block font-medium text-foreground">
+              {t.nav.clients}
+            </Link>
+            <Link to={l("/insights")} className="block font-medium text-foreground">
+              {t.nav.insights}
+            </Link>
+            <Link to={l("/contact")} className="block font-medium text-foreground">
+              {t.nav.contact}
+            </Link>
+            <Link
+              to={l("/contact")}
+              className="block w-full text-center px-6 py-3 bg-primary text-white font-semibold rounded-full"
+            >
+              {t.nav.bookCall}
+            </Link>
+          </div>
+        )}
+      </nav>
+    </header>
   );
 };
 

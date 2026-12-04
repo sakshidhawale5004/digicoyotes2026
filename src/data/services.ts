@@ -431,6 +431,99 @@ export const CORE_SERVICES: ServiceItem[] = [
       },
     ],
   },
+  {
+    slug: "digital-360",
+    navName: "Digital 360",
+    title: "Digital 360 Full-Funnel Retainer",
+    h1: "Digital 360: Your Whole Marketing Team in One Retainer",
+    metaTitle: "Digital 360 Full-Funnel Marketing Retainer | Digital Coyotes",
+    metaDescription: "Get SEO, AI Search (AEO), Meta & Google Ads, social content, email retention, and continuous website optimization under one coordinated retainer.",
+    shortDesc: "Your whole marketing team in one retainer—combining SEO & AI Search, PPC, social media, email marketing, and landing page CRO.",
+    answerFirst: "Digital 360 gives growing brands a complete cross-functional marketing pod—strategy, SEO & AI search, Meta & Google Ads, social content, email automation, and continuous website CRO—under one predictable monthly retainer starting from ₹65,000/month ($950 USD).",
+    pricingGuide: "From ₹65,000 / $950 USD / AED 3,500 per month",
+    timelineGuide: "Full-stack onboarding & roadmap in 10 business days",
+    deliverables: [
+      "Dedicated strategist, designer, web developer & paid media lead",
+      "Technical SEO, AEO/GEO & monthly commercial content velocity",
+      "Full-funnel Meta Ads + Google Search/Shopping management",
+      "Social media calendar, Reels editing & creative testing",
+      "Email lifecycle flows & conversion rate optimization (CRO)",
+      "Unified weekly/monthly pipeline & ROI dashboard",
+    ],
+    process: [
+      { step: "01", title: "Full-Funnel Audit", desc: "Audit site UX, search rankings, ad accounts, and email retention together." },
+      { step: "02", title: "90-Day Growth Roadmap", desc: "Sequence fast-win PPC & CRO fixes alongside compounding SEO." },
+      { step: "03", title: "Coordinated Sprints", desc: "Design, dev, content, and ads ship together with zero vendor handoff delays." },
+      { step: "04", title: "Compound & Scale", desc: "Reallocate effort monthly toward the highest-ROI acquisition channels." },
+    ],
+    benefits: [
+      "One coordinated team instead of juggling 4 separate agencies or freelancers",
+      "Faster experimentation when creative, landing pages, and ads share one desk",
+      "Predictable monthly investment with transparent pipeline attribution",
+      "Ideal for scale-ups, D2C brands, clinics, and B2B growth teams",
+    ],
+    faqs: [
+      {
+        q: "Who is Digital 360 best suited for?",
+        a: "Businesses that want SEO, paid ads, content, email, and web conversion optimization moving in sync without hiring a 4-person internal marketing department.",
+      },
+      {
+        q: "Are ad spend budgets included in the Digital 360 retainer?",
+        a: "Ad spend is billed directly to your Meta and Google Ads accounts; the retainer covers full strategy, creative, web CRO, and campaign management.",
+      },
+      {
+        q: "Can we adjust the channel mix each quarter?",
+        a: "Yes. Every 90 days we shift hours between web builds, SEO, paid creative, or email based on where ROI is strongest.",
+      },
+    ],
+  },
+  {
+    slug: "email-marketing",
+    navName: "Email Marketing",
+    title: "Email Marketing & Lifecycle Retention",
+    h1: "Email Marketing Campaigns That Bring Customers Back",
+    metaTitle: "Email Marketing & Lifecycle Automation Agency | Digital Coyotes",
+    metaDescription: "Turn one-time buyers and leads into repeat revenue with automated welcome flows, cart recovery, newsletters, and segmentation.",
+    shortDesc: "Automated welcome series, abandoned-cart recovery, segmentation, and high-converting retention campaigns that lift customer LTV.",
+    answerFirst: "Digital Coyotes designs, writes, and automates high-converting email marketing programs—covering Klaviyo, Mailchimp, and HubSpot welcome flows, abandoned-cart recovery, B2B lead nurture, and segmented promotional campaigns that bring customers back.",
+    pricingGuide: "From ₹20,000 / $300 USD / AED 1,100 per month",
+    timelineGuide: "Core automated flows live within 14 days",
+    deliverables: [
+      "Email deliverability audit (SPF, DKIM, DMARC & list hygiene)",
+      "Welcome, abandoned-cart, post-purchase & win-back automations",
+      "B2B lead nurture sequences & webinar/consultation reminders",
+      "Branded responsive HTML email templates & copywriting",
+      "Audience segmentation & A/B subject-line testing",
+      "Monthly revenue attribution, open, click & unsubscribe reporting",
+    ],
+    process: [
+      { step: "01", title: "List & Deliverability Audit", desc: "Clean inactive contacts and verify domain authentication so emails land in Primary." },
+      { step: "02", title: "Flow Architecture", desc: "Map automated triggers for signups, carts, inquiries, and lapsed buyers." },
+      { step: "03", title: "Design & Copy", desc: "Build scannable mobile-first templates with clear CTAs and brand voice." },
+      { step: "04", title: "Test & Attribute", desc: "Optimize send timing, segments, and revenue per recipient monthly." },
+    ],
+    benefits: [
+      "Generate repeat eCommerce revenue without paying Meta or Google twice",
+      "Capture and warm up B2B leads who aren't ready to buy on day one",
+      "Stronger inbox placement with proper SPF/DKIM/DMARC setup",
+      "Clean alignment with your Shopify, WooCommerce, or CRM data",
+    ],
+    faqs: [
+      {
+        q: "Which email platforms do you work with?",
+        a: "We build and manage programs in Klaviyo, Mailchimp, HubSpot, Brevo, and Omnisend.",
+      },
+      {
+        q: "Can you fix low open rates or emails landing in Spam/Promotions?",
+        a: "Yes. We start every engagement with SPF/DKIM/DMARC alignment, list cleaning, and engagement-based segmentation.",
+      },
+      {
+        q: "Do you handle both D2C flows and B2B lead nurturing?",
+        a: "Yes—cart/browse recovery and repeat-order campaigns for eCommerce, plus multi-step consultation nurture sequences for B2B and clinics.",
+      },
+    ],
+    technologies: ["Klaviyo", "Mailchimp", "HubSpot", "Brevo", "Shopify Email"],
+  },
 ];
 
 // Map legacy slugs from the previous site to clean core services so existing links never 404
@@ -450,15 +543,14 @@ export const LEGACY_SERVICE_REDIRECTS: Record<string, string> = {
   "machine-learning": "aeo-geo",
   "data-analytics": "google-ads",
   "web3-development": "website-design",
-  "digital-transformation": "website-design",
+  "digital-transformation": "digital-360",
   "video-production": "social-media",
-  "email-marketing": "ecommerce",
   "public-relations": "branding",
   "dynamic-e-commerce-platform": "ecommerce",
   "innovative-identity-design": "branding",
   "dynamic-digital-campaign": "meta-ads",
   "impactful-content-creation": "social-media",
-  "visionary-growth-strategy": "seo",
+  "visionary-growth-strategy": "digital-360",
   "interactive-website-redesign": "website-design",
 };
 

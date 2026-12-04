@@ -21,6 +21,8 @@ import { useState } from "react";
 import { CLIENTS, INDUSTRIES, MARKETS, SITE } from "@/data/site";
 import { CASE_STUDIES } from "@/data/caseStudies";
 import { CORE_SERVICES } from "@/data/services";
+import { INDUSTRIES_LIST } from "@/data/industries";
+import { IndustryIcon } from "@/components/IndustryIcon";
 import { useLocale } from "@/lib/locale";
 import surajPhoto from "@/assets/suraj-bakale.jpg";
 
@@ -280,15 +282,23 @@ const Index = () => {
       {/* 5. Industries */}
       <section className="py-20 bg-[#f8f7f5] border-y border-border">
         <div className="container mx-auto px-6">
-          <div className="max-w-2xl mb-12">
-            <p className="section-label mb-3">{t.sections.industriesEyebrow}</p>
-            <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground">
-              {t.sections.industriesTitle}{" "}
-              <span className="text-gradient-orange">{t.sections.industriesHighlight}</span>
-            </h2>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div className="max-w-2xl">
+              <p className="section-label mb-3">{t.sections.industriesEyebrow}</p>
+              <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground">
+                {t.sections.industriesTitle}{" "}
+                <span className="text-gradient-orange">{t.sections.industriesHighlight}</span>
+              </h2>
+            </div>
+            <Link
+              to={l("/industries")}
+              className="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1"
+            >
+              View all 23 industries <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
             {INDUSTRIES.map((ind) => (
               <div
                 key={ind.name}
@@ -300,6 +310,19 @@ const Index = () => {
                   {t.sections.industriesClientsPrefix} {ind.examples}
                 </p>
               </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+            {INDUSTRIES_LIST.slice(0, 12).map((item) => (
+              <Link
+                key={item.slug}
+                to={l(`/industries/${item.slug}`)}
+                className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#FFF8F4] border border-primary/15 hover:border-primary text-xs font-semibold text-foreground hover:text-primary transition-colors"
+              >
+                <IndustryIcon icon={item.icon} className="w-4 h-4 text-primary shrink-0" />
+                <span className="truncate">{item.name}</span>
+              </Link>
             ))}
           </div>
         </div>

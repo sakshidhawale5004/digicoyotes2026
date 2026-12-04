@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { CORE_SERVICES, getServiceBySlug } from "@/data/services";
+import { INDUSTRIES_LIST } from "@/data/industries";
 import { CASE_STUDIES } from "@/data/caseStudies";
 import { INSIGHT_ARTICLES } from "@/data/insights";
 import { CLIENTS, SITE } from "@/data/site";
@@ -14,10 +15,13 @@ describe("Digital Coyotes SEO, Localization & Content Integrity", () => {
     expect(SITE.founder.linkedin).toContain("linkedin.com");
   });
 
-  it("has 8 core services with answer-first copy and FAQs", () => {
-    expect(CORE_SERVICES).toHaveLength(8);
+  it("has 10 core services (including Digital 360 & Email Marketing) and 23 industries", () => {
+    expect(CORE_SERVICES).toHaveLength(10);
     const slugs = new Set(CORE_SERVICES.map((s) => s.slug));
-    expect(slugs.size).toBe(8);
+    expect(slugs.size).toBe(10);
+    expect(INDUSTRIES_LIST).toHaveLength(23);
+    const industrySlugs = new Set(INDUSTRIES_LIST.map((i) => i.slug));
+    expect(industrySlugs.size).toBe(23);
 
     for (const srv of CORE_SERVICES) {
       expect(srv.metaTitle.length).toBeGreaterThan(25);
@@ -52,7 +56,7 @@ describe("Digital Coyotes SEO, Localization & Content Integrity", () => {
 
   it("pre-renders all en, en-us, and ar-ae routes with hreflang, RTL, and SEO metadata", () => {
     const routes = getAllRoutes();
-    expect(routes.length).toBe(81);
+    expect(routes.length).toBe(159);
 
     for (const route of routes) {
       const { html, seo } = render(route);

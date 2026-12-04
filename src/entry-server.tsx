@@ -3,6 +3,7 @@ import { StaticRouter } from "react-router-dom/server";
 import { AppRoutes, AppShell } from "./App";
 import { CollectedSeo, SeoProvider } from "./lib/seo";
 import { CORE_SERVICES } from "./data/services";
+import { INDUSTRIES_LIST } from "./data/industries";
 import { CASE_STUDIES } from "./data/caseStudies";
 import { INSIGHT_ARTICLES } from "./data/insights";
 import { SITE } from "./data/site";
@@ -19,6 +20,8 @@ const BASE_ROUTES = [
   "/case-studies",
   ...CASE_STUDIES.map((c) => `/case-studies/${c.slug}`),
   ...CORE_SERVICES.map((s) => `/services/${s.slug}`),
+  "/industries",
+  ...INDUSTRIES_LIST.map((i) => `/industries/${i.slug}`),
   "/insights",
   ...INSIGHT_ARTICLES.map((a) => `/insights/${a.slug}`),
   "/privacy-policy",

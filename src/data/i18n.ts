@@ -11,6 +11,7 @@ export interface LocalizedDictionary {
     home: string;
     about: string;
     services: string;
+    industries: string;
     caseStudies: string;
     clients: string;
     insights: string;
@@ -135,6 +136,7 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       home: "Home",
       about: "About",
       services: "Services",
+      industries: "Industries",
       caseStudies: "Case Studies",
       clients: "Clients",
       insights: "Insights",
@@ -287,6 +289,16 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
         desc: "Content calendars, Reels & short-form video production, LinkedIn executive presence, and creator collaborations.",
         price: "From ₹25,000 / $350 mo",
       },
+      "digital-360": {
+        name: "Digital 360",
+        desc: "Your whole marketing team in one retainer—SEO, AI search, PPC, social, email & CRO.",
+        price: "From ₹65,000 / $950 / AED 3,500 mo",
+      },
+      "email-marketing": {
+        name: "Email Marketing",
+        desc: "Campaigns and automated flows that bring customers back.",
+        price: "From ₹20,000 / $300 mo",
+      },
     },
     footer: {
       eyebrow: "READY TO GROW?",
@@ -350,6 +362,7 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       home: "Home",
       about: "About",
       services: "Services",
+      industries: "Industries",
       caseStudies: "Case Studies",
       clients: "Clients",
       insights: "Insights",
@@ -498,6 +511,16 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
         desc: "Editorial calendars, Reels/TikTok/Shorts video editing, LinkedIn B2B authority, and creator collaborations.",
         price: "From $350 USD / mo",
       },
+      "digital-360": {
+        name: "Digital 360",
+        desc: "Your whole marketing team in one USD retainer—SEO, AI search, PPC, social & CRO.",
+        price: "From $950 USD / mo",
+      },
+      "email-marketing": {
+        name: "Email Marketing",
+        desc: "Lifecycle flows and campaigns that bring US buyers back.",
+        price: "From $300 USD / mo",
+      },
     },
     footer: {
       eyebrow: "SCALE WITH US",
@@ -561,6 +584,7 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       home: "الرئيسية",
       about: "من نحن",
       services: "الخدمات",
+      industries: "القطاعات",
       caseStudies: "دراسات الحالة",
       clients: "العملاء",
       insights: "المقالات",
@@ -708,6 +732,16 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
         name: "إدارة التواصل الاجتماعي والمحتوى",
         desc: "خطط محتوى شهرية، مونتاج ريلز، وإدارة لينكدإن وإنستغرام لبناء الثقة والمبيعات.",
         price: "ابتداءً من ١,٣٠٠ د.إ / شهر",
+      },
+      "digital-360": {
+        name: "Digital 360 (فريق تسويق متكامل)",
+        desc: "فريقك التسويقي الكامل في باقة واحدة — سيو، ذكاء اصطناعي، إعلانات، محتوى وبريد.",
+        price: "ابتداءً من ٣,٥٠٠ د.إ / شهر",
+      },
+      "email-marketing": {
+        name: "التسويق عبر البريد الإلكتروني",
+        desc: "حملات وأتمتة تعيد العملاء للشراء مجدداً.",
+        price: "ابتداءً من ١,١٠٠ د.إ / شهر",
       },
     },
     footer: {

@@ -15,6 +15,8 @@ import Insights from "./pages/Insights.tsx";
 import InsightDetail from "./pages/InsightDetail.tsx";
 import CaseStudies from "./pages/CaseStudies.tsx";
 import CaseStudyDetail from "./pages/CaseStudyDetail.tsx";
+import IndustriesHub from "./pages/IndustriesHub.tsx";
+import IndustryPage from "./pages/IndustryPage.tsx";
 import LegalPage from "./pages/LegalPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -30,6 +32,8 @@ const renderLocaleRoutes = (prefix: string) => [
   <Route key={`${prefix}-insights`} path={`${prefix}/insights`} element={<Insights />} />,
   <Route key={`${prefix}-insight`} path={`${prefix}/insights/:slug`} element={<InsightDetail />} />,
   <Route key={`${prefix}-service`} path={`${prefix}/services/:slug`} element={<ServicePage />} />,
+  <Route key={`${prefix}-industries`} path={`${prefix}/industries`} element={<IndustriesHub />} />,
+  <Route key={`${prefix}-industry`} path={`${prefix}/industries/:slug`} element={<IndustryPage />} />,
   <Route key={`${prefix}-privacy`} path={`${prefix}/privacy-policy`} element={<LegalPage kind="privacy" />} />,
   <Route key={`${prefix}-terms`} path={`${prefix}/terms`} element={<LegalPage kind="terms" />} />,
   <Route key={`${prefix}-cookies`} path={`${prefix}/cookie-policy`} element={<LegalPage kind="cookies" />} />,

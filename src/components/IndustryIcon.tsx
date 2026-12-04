@@ -1,0 +1,56 @@
+import {
+  Smile,
+  Stethoscope,
+  Scale,
+  Home,
+  Cloud,
+  Briefcase,
+  ShoppingCart,
+  Building2,
+  Hotel,
+  UtensilsCrossed,
+  Sparkles,
+  Scissors,
+  Calculator,
+  Shield,
+  GraduationCap,
+  Rocket,
+  Leaf,
+  Activity,
+  Bug,
+  KeyRound,
+  Sun,
+  ShoppingBag,
+  Tag,
+} from "lucide-react";
+
+const ICON_MAP = {
+  smile: Smile,
+  stethoscope: Stethoscope,
+  scale: Scale,
+  home: Home,
+  cloud: Cloud,
+  briefcase: Briefcase,
+  "shopping-cart": ShoppingCart,
+  building: Building2,
+  hotel: Hotel,
+  utensils: UtensilsCrossed,
+  sparkles: Sparkles,
+  scissors: Scissors,
+  calculator: Calculator,
+  shield: Shield,
+  "graduation-cap": GraduationCap,
+  rocket: Rocket,
+  leaf: Leaf,
+  activity: Activity,
+  bug: Bug,
+  key: KeyRound,
+  sun: Sun,
+  "shopping-bag": ShoppingBag,
+  tag: Tag,
+} as const;
+
+export function IndustryIcon({ icon, className = "w-4 h-4 text-primary" }: { icon: string; className?: string }) {
+  const Icon = ICON_MAP[icon as keyof typeof ICON_MAP] ?? Briefcase;
+  return <Icon className={className} />;
+}

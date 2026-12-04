@@ -91,8 +91,8 @@ const Index = () => {
           className="absolute inset-0 w-full h-full object-cover object-[72%_center] lg:object-center pointer-events-none select-none rtl:-scale-x-100"
         />
 
-        {/* Light warm-cream directional scrim so left typography stays bright & crisp while the 3D glass sculpture shines on the right */}
-        <div className="absolute inset-0 bg-[#FFF9F5]/80 lg:bg-transparent lg:bg-gradient-to-r rtl:lg:bg-gradient-to-l lg:from-[#FFF9F5]/85 lg:via-[#FFF9F5]/25 lg:to-transparent pointer-events-none" />
+        {/* Light warm-cream directional scrim so left typography stays bright & crisp while the agency showcase shines on the right */}
+        <div className="absolute inset-0 bg-[#FFF9F5]/90 lg:bg-transparent lg:bg-gradient-to-r rtl:lg:bg-gradient-to-l lg:from-[#FFF9F5]/85 lg:via-[#FFF9F5]/25 lg:to-transparent pointer-events-none" />
         <div className="absolute inset-0 bg-grid-pattern opacity-35 pointer-events-none" />
 
         <div className="container mx-auto px-6 relative z-10">

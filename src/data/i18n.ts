@@ -20,6 +20,8 @@ export interface LocalizedDictionary {
     languageLabel: string;
   };
   hero: {
+    announcement: string;
+    announcementCta: string;
     badge: string;
     h1Start: string;
     h1Highlight: string;
@@ -145,7 +147,9 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       languageLabel: "Region / Language",
     },
     hero: {
-      badge: "Mumbai · UAE · UK · US",
+      announcement: "Featured Case Study: Dermatiqua — 290 Meta Conversations at ₹39.58",
+      announcementCta: "View Case Study",
+      badge: "Mumbai · UAE · UK · US · Agency Since 2021",
       h1Start: "Performance marketing & websites for",
       h1Highlight: "growing brands",
       h1End: "in India, UAE, UK and US",
@@ -371,6 +375,8 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       languageLabel: "Region / Language",
     },
     hero: {
+      announcement: "Featured Case Study: Athena Global Logistics (+145% B2B Inquiries)",
+      announcementCta: "View Case Study",
       badge: "US Dedicated Teams · EST & PST Overlap",
       h1Start: "Dedicated offshore marketing & websites for",
       h1Highlight: "US growth brands",
@@ -593,7 +599,9 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       languageLabel: "اللغة / المنطقة",
     },
     hero: {
-      badge: "دبي · الإمارات · الخليج",
+      announcement: "دراسة حالة مميزة: أثينا للخدمات اللوجستية (+١٤٥٪ استفسارات B2B)",
+      announcementCta: "عرض دراسة الحالة",
+      badge: "دبي · الإمارات · الخليج · منذ ٢٠٢١",
       h1Start: "التسويق بالأداء وتصميم المواقع للعلامات",
       h1Highlight: "النامية في دبي والإمارات",
       h1End: "والخليج",

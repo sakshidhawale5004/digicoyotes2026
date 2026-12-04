@@ -16,8 +16,12 @@ import {
   Globe,
   CheckCircle2,
   ChevronDown,
+  LayoutGrid,
+  Mail,
+  TrendingUp,
+  Clock,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CLIENTS, INDUSTRIES, MARKETS, SITE } from "@/data/site";
 import { CASE_STUDIES } from "@/data/caseStudies";
 import { CORE_SERVICES } from "@/data/services";
@@ -35,11 +39,35 @@ const serviceIcons: Record<string, typeof Search> = {
   ecommerce: ShoppingBag,
   branding: Palette,
   "social-media": Video,
+  "digital-360": LayoutGrid,
+  "email-marketing": Mail,
 };
 
 const Index = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [times, setTimes] = useState<{ mumbai: string; local: string } | null>(null);
   const { t, l } = useLocale();
+
+  useEffect(() => {
+    const updateTimes = () => {
+      const now = new Date();
+      const mumbai = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Kolkata",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      }).format(now);
+      const local = new Intl.DateTimeFormat("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      }).format(now);
+      setTimes({ mumbai, local });
+    };
+    updateTimes();
+    const id = setInterval(updateTimes, 30000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <Layout>
@@ -50,19 +78,50 @@ const Index = () => {
         schemas={[buildOrganizationSchema(), buildFaqSchema(t.faqs)]}
       />
 
-      {/* 1. Hero — Fixed H1, dual CTAs, real showreel media, zero mobile overlap */}
-      <section className="relative bg-[#0a0a0a] text-white py-14 md:py-20 lg:py-24 overflow-hidden">
-        <div className="container mx-auto px-6">
+      {/* 1. Hero — Dark cinematic backdrop, floating case-study pill, glowing data grid & mobile-safe layout */}
+      <section className="relative bg-[#070709] text-white pt-8 pb-16 md:pt-12 md:pb-24 overflow-hidden">
+        {/* Ambient showreel backdrop + dark atmospheric scrim */}
+        <video
+          src="/video.mp4"
+          poster={surajPhoto}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#070709]/85 via-[#070709]/80 to-[#070709] pointer-events-none" />
+        {/* Orange radial glow + perspective grid */}
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-[#ff5a1f]/15 blur-[130px] pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-72 bg-grid-perspective opacity-55 pointer-events-none" />
+
+        <div className="container mx-auto px-6 relative z-10">
+          {/* Top floating case-study launch pill (inspired by reference) */}
+          <div className="flex justify-center mb-10 md:mb-14">
+            <Link
+              to={l("/case-studies/dermatiqua")}
+              className="group inline-flex flex-wrap items-center justify-center gap-3 pl-5 pr-2 py-1.5 rounded-full bg-gradient-to-r from-[#ff5a1f] to-[#e04810] text-white text-xs sm:text-sm font-medium shadow-[0_10px_35px_-8px_rgba(255,90,31,0.65)] hover:brightness-110 transition-all"
+            >
+              <span>{t.hero.announcement}</span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/20 font-semibold">
+                {t.hero.announcementCta}
+                <span className="w-5 h-5 rounded-full bg-white text-[#ff5a1f] inline-flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                  <ArrowRight className="w-3 h-3" />
+                </span>
+              </span>
+            </Link>
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 mb-6">
-                <span className="w-2 h-2 rounded-full bg-primary" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 mb-6 backdrop-blur-sm">
+                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                 <span className="text-xs font-semibold tracking-[0.12em] uppercase text-white/90">
                   {t.hero.badge}
                 </span>
               </div>
 
-              <h1 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[3.4rem] leading-[1.12] tracking-tight text-white">
+              <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.06] tracking-tight text-white">
                 {t.hero.h1Start}{" "}
                 <span className="text-gradient-orange">{t.hero.h1Highlight}</span>{" "}
                 {t.hero.h1End}
@@ -75,38 +134,103 @@ const Index = () => {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   to={l("/contact")}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-primary text-white font-semibold text-base hover:opacity-90 transition-opacity shadow-lg"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-primary text-white font-semibold text-base hover:opacity-90 transition-opacity shadow-[0_12px_30px_-8px_rgba(255,90,31,0.65)]"
                 >
                   {t.hero.primaryCta} <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to={l("/case-studies")}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/25 text-white font-semibold text-base hover:border-white/50 transition-colors"
+                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-white/25 bg-white/5 backdrop-blur-sm text-white font-semibold text-base hover:bg-white/10 transition-colors"
                 >
                   {t.hero.secondaryCta}
                 </Link>
               </div>
+
+              {/* Timezone & trust bar */}
+              <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-white/70">
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-primary" />
+                  Mumbai {times ? times.mumbai : "IST"} · Your time {times ? times.local : "Live"}
+                </span>
+                <span>•</span>
+                <span>{SITE.stats.projectsCount} {t.proof.projectsLabel}</span>
+                <span>•</span>
+                <span>{SITE.stats.clientsCount} {t.proof.clientsLabel}</span>
+              </div>
             </div>
 
+            {/* Right: Glowing Analytics & Showreel Glass Card (stacks below on mobile — zero overlap) */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-3xl overflow-hidden border border-white/15 bg-white/5 shadow-2xl aspect-[4/3]">
-                <video
-                  src="/video.mp4"
-                  poster={surajPhoto}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-                    {t.hero.showreelEyebrow}
-                  </p>
-                  <p className="text-sm sm:text-base font-medium text-white mt-1">
-                    {t.hero.showreelCaption}
-                  </p>
+              <div className="relative rounded-3xl border border-white/15 bg-white/[0.04] backdrop-blur-md p-6 shadow-2xl overflow-hidden">
+                <div className="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#ff5a1f]/25 blur-[70px] pointer-events-none" />
+
+                <div className="flex items-center justify-between gap-3 mb-5 relative z-10">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+                      {t.hero.showreelEyebrow}
+                    </p>
+                    <p className="text-sm font-semibold text-white mt-0.5">
+                      Verified Campaign Telemetry
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+                    <TrendingUp className="w-3.5 h-3.5" /> Active
+                  </span>
                 </div>
+
+                {/* Stylized glowing SVG growth wave matching reference aesthetic */}
+                <div className="relative rounded-2xl bg-black/50 border border-white/10 p-4 mb-5 overflow-hidden">
+                  <svg viewBox="0 0 360 110" className="w-full h-24 overflow-visible" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="dcHeroArea" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#ff5a1f" stopOpacity="0.45" />
+                        <stop offset="100%" stopColor="#ff5a1f" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M0 90 C45 84, 70 68, 110 72 C155 76, 175 40, 220 44 C265 48, 295 16, 360 10 L360 110 L0 110 Z"
+                      fill="url(#dcHeroArea)"
+                    />
+                    <path
+                      d="M0 90 C45 84, 70 68, 110 72 C155 76, 175 40, 220 44 C265 48, 295 16, 360 10"
+                      fill="none"
+                      stroke="#ff5a1f"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="110" cy="72" r="4" fill="#fff" />
+                    <circle cx="220" cy="44" r="4" fill="#fff" />
+                    <circle cx="356" cy="11" r="5" fill="#ff5a1f" stroke="#fff" strokeWidth="2" />
+                  </svg>
+                  <div className="flex items-center justify-between text-[11px] text-white/60 mt-1" dir="ltr">
+                    <span>SEO &amp; AEO</span>
+                    <span>Meta &amp; Google Ads</span>
+                    <span className="text-primary font-semibold">Pipeline Growth</span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 relative z-10">
+                  <Link
+                    to={l("/case-studies/dermatiqua")}
+                    className="p-4 rounded-2xl bg-white/[0.05] border border-white/10 hover:border-primary/50 transition-colors"
+                  >
+                    <p className="font-display text-2xl font-extrabold text-primary" dir="ltr">₹39.58</p>
+                    <p className="text-xs text-white/80 mt-0.5">Meta Conversation Cost</p>
+                    <p className="text-[11px] text-white/50 mt-1">Dermatiqua · 290 chats</p>
+                  </Link>
+                  <Link
+                    to={l("/case-studies/athena-global-logistics")}
+                    className="p-4 rounded-2xl bg-white/[0.05] border border-white/10 hover:border-primary/50 transition-colors"
+                  >
+                    <p className="font-display text-2xl font-extrabold text-white" dir="ltr">1.8s</p>
+                    <p className="text-xs text-white/80 mt-0.5">Mobile Page Speed</p>
+                    <p className="text-[11px] text-white/50 mt-1">Athena Logistics · B2B</p>
+                  </Link>
+                </div>
+
+                <p className="text-xs text-white/60 mt-4 pt-4 border-t border-white/10">
+                  {t.hero.showreelCaption}
+                </p>
               </div>
             </div>
           </div>

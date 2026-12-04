@@ -1,23 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
+import cursorOrb from "@/assets/cursor-orb.png";
 
 const CustomCursor = () => {
   const [isHovering, setIsHovering] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [isTouchDevice, setIsTouchDevice] = useState(true);
   const isVisibleRef = useRef(false);
 
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  const springConfig = { damping: 28, stiffness: 320, mass: 0.6 };
-  const ringX = useSpring(cursorX, springConfig);
-  const ringY = useSpring(cursorY, springConfig);
-
-  const outerSpringConfig = { damping: 24, stiffness: 180, mass: 0.8 };
-  const outerRingX = useSpring(cursorX, outerSpringConfig);
-  const outerRingY = useSpring(cursorY, outerSpringConfig);
+  const orbX = useSpring(cursorX, { damping: 24, stiffness: 320, mass: 0.45 });
+  const orbY = useSpring(cursorY, { damping: 24, stiffness: 320, mass: 0.45 });
 
   useEffect(() => {
     const hasTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
@@ -44,132 +40,72 @@ const CustomCursor = () => {
       setIsVisible(true);
     };
 
-    const addHoverListeners = () => {
-      const interactiveElements = document.querySelectorAll(
-        "a, button, [role='button'], input, textarea, select, label, [data-cursor-hover]"
-      );
-      interactiveElements.forEach((el) => {
-        el.addEventListener("mouseenter", () => setIsHovering(true));
-        el.addEventListener("mouseleave", () => setIsHovering(false));
-      });
+    const handleOver = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("a, button, [role='button'], input, textarea, select, label, [data-cursor-hover]")) {
+        setIsHovering(true);
+      } else {
+        setIsHovering(false);
+      }
     };
 
-    window.addEventListener("mousemove", moveCursor);
+    window.addEventListener("mousemove", moveCursor, { passive: true });
+    window.addEventListener("mouseover", handleOver, { passive: true });
     window.addEventListener("mousedown", handleMouseDown);
     window.addEventListener("mouseup", handleMouseUp);
     document.body.addEventListener("mouseleave", handleMouseLeave);
     document.body.addEventListener("mouseenter", handleMouseEnter);
 
-    addHoverListeners();
-    const observer = new MutationObserver(addHoverListeners);
-    observer.observe(document.body, { childList: true, subtree: true });
-
     return () => {
       window.removeEventListener("mousemove", moveCursor);
+      window.removeEventListener("mouseover", handleOver);
       window.removeEventListener("mousedown", handleMouseDown);
       window.removeEventListener("mouseup", handleMouseUp);
       document.body.removeEventListener("mouseleave", handleMouseLeave);
       document.body.removeEventListener("mouseenter", handleMouseEnter);
-      observer.disconnect();
     };
-  }, [cursorX, cursorY]); // removed isVisible — use ref instead to avoid re-registering listeners
+  }, [cursorX, cursorY]);
 
   if (isTouchDevice) return null;
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[100] overflow-hidden hidden md:block">
-      {/* Click pulse ring */}
+      {/* Subtle orange halo behind the orb */}
       <motion.div
-        className="absolute rounded-full border border-primary/40"
+        className="absolute rounded-full bg-primary/25 blur-md"
         style={{
-          x: ringX,
-          y: ringY,
+          x: orbX,
+          y: orbY,
           translateX: "-50%",
           translateY: "-50%",
         }}
         animate={{
-          width: isClicking ? [40, 80, 120] : 40,
-          height: isClicking ? [40, 80, 120] : 40,
-          opacity: isClicking ? [0.6, 0.3, 0] : 0,
+          width: isHovering ? 52 : 38,
+          height: isHovering ? 52 : 38,
+          opacity: isVisible ? 0.65 : 0,
         }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
+        transition={{ duration: 0.18 }}
       />
 
-      {/* Outer tracking ring */}
+      {/* Glossy smiling orange orb follower */}
       <motion.div
-        className="absolute rounded-full border border-primary/20"
+        className="absolute rounded-full overflow-hidden shadow-[0_8px_20px_-4px_rgba(255,90,31,0.55)]"
         style={{
-          x: outerRingX,
-          y: outerRingY,
+          x: orbX,
+          y: orbY,
           translateX: "-50%",
           translateY: "-50%",
         }}
         animate={{
-          width: isHovering ? 72 : 48,
-          height: isHovering ? 72 : 48,
+          width: isHovering ? 38 : 28,
+          height: isHovering ? 38 : 28,
+          scale: isClicking ? 0.82 : 1,
           opacity: isVisible ? 1 : 0,
         }}
-        transition={{ duration: 0.2, ease: "easeOut" }}
-      />
-
-      {/* Main cursor ring with radar sweep */}
-      <motion.div
-        className="absolute rounded-full border-2 border-primary/60 bg-surface-dark/10 backdrop-blur-[1px]"
-        style={{
-          x: ringX,
-          y: ringY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          width: isHovering ? 56 : 32,
-          height: isHovering ? 56 : 32,
-          opacity: isVisible ? 1 : 0,
-        }}
-        transition={{ duration: 0.2, ease: "easeOut" }}
+        transition={{ duration: 0.15, ease: "easeOut" }}
       >
-        <motion.div
-          className="absolute inset-0 rounded-full overflow-hidden"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-        >
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1px] h-1/2 bg-gradient-to-b from-primary to-transparent origin-bottom" />
-        </motion.div>
+        <img src={cursorOrb} alt="" aria-hidden="true" className="w-full h-full object-cover" />
       </motion.div>
-
-      {/* Center dot */}
-      <motion.div
-        className="absolute rounded-full bg-primary"
-        style={{
-          x: cursorX,
-          y: cursorY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          width: isHovering ? 6 : 8,
-          height: isHovering ? 6 : 8,
-          opacity: isVisible ? 1 : 0,
-        }}
-        transition={{ duration: 0.15 }}
-      />
-
-      {/* Glow */}
-      <motion.div
-        className="absolute rounded-full bg-primary/20 blur-md"
-        style={{
-          x: cursorX,
-          y: cursorY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          width: isHovering ? 48 : 24,
-          height: isHovering ? 48 : 24,
-          opacity: isVisible ? 0.5 : 0,
-        }}
-        transition={{ duration: 0.2 }}
-      />
     </div>
   );
 };

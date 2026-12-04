@@ -27,7 +27,6 @@ import { CORE_SERVICES } from "@/data/services";
 import { INDUSTRIES_LIST } from "@/data/industries";
 import { IndustryIcon } from "@/components/IndustryIcon";
 import { useLocale } from "@/lib/locale";
-import surajPhoto from "@/assets/suraj-bakale.jpg";
 
 const serviceIcons: Record<string, typeof Search> = {
   seo: Search,
@@ -77,39 +76,29 @@ const Index = () => {
         schemas={[buildOrganizationSchema(), buildFaqSchema(t.faqs)]}
       />
 
-      {/* 1. Hero — Open full-bleed dark cinematic hero matching reference (no boxed card) */}
-      <section className="relative min-h-[84vh] flex flex-col justify-between bg-[#060608] text-white pt-8 pb-10 md:pt-12 md:pb-14 overflow-hidden">
-        {/* Ambient showreel video + directional dark scrim so text stays razor-sharp */}
-        <video
-          src="/video.mp4"
-          poster={surajPhoto}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-40 pointer-events-none"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#060608] via-[#060608]/85 to-[#060608]/40 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#060608] via-transparent to-[#060608]/75 pointer-events-none" />
+      {/* 1. Hero — Bright, open light editorial hero (no dark background, no boxed card) */}
+      <section className="relative min-h-[82vh] flex flex-col justify-between bg-gradient-to-b from-[#FFF7F2] via-white to-[#FFF9F5] text-[#0a0a0a] pt-8 pb-10 md:pt-12 md:pb-14 overflow-hidden border-b border-border">
+        {/* Subtle light grid + warm peach ambient glow */}
+        <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
+        <div className="absolute right-[-8%] top-[10%] w-[640px] h-[480px] rounded-full bg-[#ff5a1f]/12 blur-[120px] pointer-events-none" />
+        <div className="absolute left-[-10%] bottom-[-10%] w-[460px] h-[360px] rounded-full bg-[#ff5a1f]/8 blur-[100px] pointer-events-none" />
 
-        {/* Atmospheric orange glow & horizon perspective mesh (borderless, non-boxed) */}
-        <div className="absolute right-[-10%] top-[15%] w-[680px] h-[520px] rounded-full bg-[#ff5a1f]/20 blur-[140px] pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-80 bg-grid-perspective opacity-60 pointer-events-none" />
+        {/* Borderless light-mode growth wave artwork on the horizon */}
         <svg
           viewBox="0 0 1440 360"
           preserveAspectRatio="none"
           aria-hidden="true"
-          className="hidden md:block absolute right-0 bottom-0 w-full lg:w-[68%] h-72 opacity-55 pointer-events-none"
+          className="hidden md:block absolute right-0 bottom-0 w-full lg:w-[68%] h-72 opacity-75 pointer-events-none"
         >
           <defs>
-            <linearGradient id="dcWaveFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#ff5a1f" stopOpacity="0.32" />
+            <linearGradient id="dcLightWaveFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#ff5a1f" stopOpacity="0.18" />
               <stop offset="100%" stopColor="#ff5a1f" stopOpacity="0" />
             </linearGradient>
           </defs>
           <path
             d="M0 300 C180 270, 290 210, 440 235 C610 262, 720 140, 910 165 C1090 188, 1210 70, 1440 42 L1440 360 L0 360 Z"
-            fill="url(#dcWaveFill)"
+            fill="url(#dcLightWaveFill)"
           />
           <path
             d="M0 300 C180 270, 290 210, 440 235 C610 262, 720 140, 910 165 C1090 188, 1210 70, 1440 42"
@@ -120,22 +109,22 @@ const Index = () => {
           <path
             d="M80 330 C260 295, 380 245, 540 262 C710 280, 820 190, 1010 205 C1180 218, 1290 120, 1440 96"
             fill="none"
-            stroke="rgba(255,255,255,0.22)"
+            stroke="rgba(255,90,31,0.22)"
             strokeWidth="1.5"
           />
-          <circle cx="440" cy="235" r="4" fill="#fff" />
-          <circle cx="910" cy="165" r="4.5" fill="#fff" />
-          <circle cx="1360" cy="54" r="5.5" fill="#ff5a1f" stroke="#fff" strokeWidth="2" />
+          <circle cx="440" cy="235" r="4.5" fill="#fff" stroke="#ff5a1f" strokeWidth="2" />
+          <circle cx="910" cy="165" r="5" fill="#fff" stroke="#ff5a1f" strokeWidth="2" />
+          <circle cx="1360" cy="54" r="6" fill="#ff5a1f" stroke="#fff" strokeWidth="2" />
         </svg>
 
         {/* Top floating announcement pill */}
         <div className="container mx-auto px-6 relative z-10 flex justify-center">
           <Link
             to={l("/case-studies/dermatiqua")}
-            className="group inline-flex flex-wrap items-center justify-center gap-3 pl-5 pr-2 py-1.5 rounded-full bg-gradient-to-r from-[#ff5a1f] to-[#d94410] text-white text-xs sm:text-sm font-medium shadow-[0_12px_36px_-8px_rgba(255,90,31,0.65)] hover:brightness-110 transition-all"
+            className="group inline-flex flex-wrap items-center justify-center gap-3 pl-5 pr-2 py-1.5 rounded-full bg-gradient-to-r from-[#ff5a1f] to-[#e04810] text-white text-xs sm:text-sm font-medium shadow-[0_10px_28px_-8px_rgba(255,90,31,0.45)] hover:brightness-105 transition-all"
           >
             <span>{t.hero.announcement}</span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/25 font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/15 font-semibold">
               {t.hero.announcementCta}
               <span className="w-5 h-5 rounded-full bg-white text-[#ff5a1f] inline-flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
                 <ArrowRight className="w-3 h-3" />
@@ -147,33 +136,33 @@ const Index = () => {
         {/* Main open editorial hero copy */}
         <div className="container mx-auto px-6 relative z-10 my-auto py-12 md:py-16">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 mb-6 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-primary/20 mb-6 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-xs font-semibold tracking-[0.14em] uppercase text-white/90">
+              <span className="text-xs font-semibold tracking-[0.14em] uppercase text-[#0a0a0a]">
                 {t.hero.badge}
               </span>
             </div>
 
-            <h1 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] leading-[1.06] tracking-tight text-white">
+            <h1 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] leading-[1.06] tracking-tight text-[#0a0a0a]">
               {t.hero.h1Start}{" "}
               <span className="text-gradient-orange">{t.hero.h1Highlight}</span>{" "}
               {t.hero.h1End}
             </h1>
 
-            <p className="mt-6 text-base sm:text-xl text-white/80 max-w-2xl leading-relaxed">
+            <p className="mt-6 text-base sm:text-xl text-gray-700 max-w-2xl leading-relaxed">
               {t.hero.subline}
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
                 to={l("/contact")}
-                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-primary text-white font-semibold text-base hover:opacity-90 transition-opacity shadow-[0_14px_34px_-8px_rgba(255,90,31,0.7)]"
+                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-primary text-white font-semibold text-base hover:opacity-90 transition-opacity shadow-[0_12px_28px_-8px_rgba(255,90,31,0.55)]"
               >
                 {t.hero.primaryCta} <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to={l("/case-studies")}
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-white/25 bg-white/5 backdrop-blur-sm text-white font-semibold text-base hover:bg-white/15 transition-colors"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full border-2 border-[#0a0a0a]/15 bg-white text-[#0a0a0a] font-semibold text-base hover:border-primary hover:text-primary transition-colors shadow-sm"
               >
                 {t.hero.secondaryCta}
               </Link>
@@ -183,15 +172,15 @@ const Index = () => {
 
         {/* Clean bottom trust & live timezone bar */}
         <div className="container mx-auto px-6 relative z-10">
-          <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-white/75">
+          <div className="pt-6 border-t border-black/10 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-gray-600">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <span className="inline-flex items-center gap-2 text-white">
+              <span className="inline-flex items-center gap-2 font-medium text-[#0a0a0a]">
                 <Clock className="w-4 h-4 text-primary" />
                 Mumbai {times ? times.mumbai : "IST"} · Your time {times ? times.local : "Live"}
               </span>
-              <span className="hidden sm:inline text-white/30">|</span>
+              <span className="hidden sm:inline text-gray-300">|</span>
               <span>{SITE.stats.projectsCount} {t.proof.projectsLabel}</span>
-              <span className="hidden sm:inline text-white/30">|</span>
+              <span className="hidden sm:inline text-gray-300">|</span>
               <span>{SITE.stats.clientsCount} {t.proof.clientsLabel}</span>
             </div>
             <Link

@@ -5,6 +5,7 @@ import {
   Globe,
   Menu,
   X,
+  Calendar,
   LayoutGrid,
   Search,
   MousePointerClick,
@@ -276,10 +277,11 @@ const Navbar = () => {
             </div>
 
             <Link
-              to={l("/contact")}
-              className="inline-flex px-5 py-2.5 bg-[#0a0a0a] text-white text-sm font-semibold rounded-full hover:bg-primary transition-colors shadow-md whitespace-nowrap"
+              to={l("/contact#schedule-call")}
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0a0a0a] text-white text-sm font-semibold rounded-full hover:bg-primary transition-colors shadow-md whitespace-nowrap"
             >
-              {t.nav.bookCall}
+              <Calendar className="w-4 h-4" />
+              <span>{locale === "ar-ae" ? "جدول مكالمة" : "Schedule A Call"}</span>
             </Link>
           </div>
 

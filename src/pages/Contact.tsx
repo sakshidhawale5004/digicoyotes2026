@@ -1,5 +1,6 @@
 import Layout from "@/components/Layout";
 import HeroSlider from "@/components/HeroSlider";
+import ScheduleCall from "@/components/ScheduleCall";
 import { SeoHead, buildBreadcrumbSchema, buildOrganizationSchema } from "@/lib/seo";
 import { Mail, Phone, MapPin, CheckCircle2, Clock } from "lucide-react";
 import { useState } from "react";
@@ -56,12 +57,14 @@ const ContactPage = () => {
         highlight={t.contact.highlight}
         description={t.contact.description}
         ctaText={t.contact.cta}
-        ctaLink="#contact-form"
+        ctaLink="#schedule-call"
         secondaryCtaText={t.contact.secondaryCta}
         secondaryCtaLink={l("/case-studies")}
         backgroundImage={heroContact}
         imageAlt="Contact Digital Coyotes team"
       />
+
+      <ScheduleCall />
 
       <section id="contact-form" className="py-20 bg-white">
         <div className="container mx-auto px-6 grid lg:grid-cols-12 gap-12">

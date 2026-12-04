@@ -19,6 +19,7 @@ import {
   LayoutGrid,
   Mail,
   Clock,
+  Calendar,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { CLIENTS, INDUSTRIES, MARKETS, SITE } from "@/data/site";
@@ -134,10 +135,12 @@ const Index = () => {
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
-                to={l("/contact")}
+                to={l("/contact#schedule-call")}
                 className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-primary text-white font-semibold text-base hover:opacity-90 transition-opacity shadow-[0_12px_28px_-8px_rgba(255,90,31,0.55)]"
               >
-                {t.hero.primaryCta} <ArrowRight className="w-4 h-4" />
+                <Calendar className="w-4 h-4" />
+                <span>{t.hero.primaryCta}</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to={l("/case-studies")}

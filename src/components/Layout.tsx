@@ -70,7 +70,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
           <MessageCircle className="w-3.5 h-3.5" /> {t.mobileBar.whatsapp}
         </a>
         <Link
-          to={l("/contact")}
+          to={l("/contact#schedule-call")}
           className="flex items-center justify-center gap-1.5 py-2 rounded-full bg-primary text-white text-xs font-semibold"
         >
           <Calendar className="w-3.5 h-3.5" /> {t.mobileBar.bookCall}

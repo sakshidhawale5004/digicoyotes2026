@@ -80,6 +80,10 @@ describe("Digital Coyotes SEO, Localization & Content Integrity", () => {
     expect(arHome.seo?.dir).toBe("rtl");
     expect(arHome.html).toContain('dir="rtl"');
     expect(arHome.html).toContain("دبي");
+
+    const contactPage = render("/contact");
+    expect(contactPage.html).toContain('id="schedule-call"');
+    expect(contactPage.html).toContain("Schedule a Strategy Meeting");
   });
 
   it("has 2026 insights articles with valid slugs", () => {

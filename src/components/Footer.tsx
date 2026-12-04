@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Facebook, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, Phone, MapPin, Calendar } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { SITE } from "@/data/site";
 import { CORE_SERVICES } from "@/data/services";
@@ -32,10 +32,11 @@ const Footer = () => {
             {t.footer.primaryCta}
           </Link>
           <Link
-            to={l("/case-studies")}
-            className="inline-flex px-8 py-4 border border-white/25 text-white font-semibold rounded-full hover:border-white/50 transition-colors text-base"
+            to={l("/contact#schedule-call")}
+            className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full border border-white/25 bg-white/[0.06] text-white font-semibold hover:border-primary hover:bg-white/10 transition-colors text-base"
           >
-            {t.footer.secondaryCta}
+            <Calendar className="w-4 h-4" />
+            <span>{locale === "ar-ae" ? "جدول مكالمة" : "Schedule A Call"}</span>
           </Link>
         </div>
       </div>

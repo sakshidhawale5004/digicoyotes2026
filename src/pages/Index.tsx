@@ -29,6 +29,7 @@ import { INDUSTRIES_LIST } from "@/data/industries";
 import { IndustryIcon } from "@/components/IndustryIcon";
 import AgencyWalkthrough from "@/components/AgencyWalkthrough";
 import { useLocale } from "@/lib/locale";
+import heroBg from "@/assets/hero-bg.jpg";
 
 const serviceIcons: Record<string, typeof Search> = {
   seo: Search,
@@ -78,21 +79,21 @@ const Index = () => {
         schemas={[buildOrganizationSchema(), buildFaqSchema(t.faqs)]}
       />
 
-      {/* 1. Hero — Full-bleed background video with light left scrim matching reference typography */}
+      {/* 1. Hero — Full-bleed architectural studio background image with light directional scrim */}
       <section className="relative min-h-[82vh] flex flex-col justify-between bg-[#FFF9F5] text-[#0a0a0a] pt-8 pb-12 md:pt-12 md:pb-16 overflow-hidden border-b border-border/80">
-        {/* Full-bleed Hero Background Video (5657af743257c466354ddac1b85c3386.mp4) */}
-        <video
-          src="/5657af743257c466354ddac1b85c3386.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        {/* Full-bleed Hero Background Image */}
+        <img
+          src={heroBg}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-[72%_center] lg:object-center pointer-events-none select-none rtl:-scale-x-100"
         />
 
-        {/* Light warm-cream directional scrim so left typography stays bright, clean & sharp while video glows across the right */}
-        <div className="absolute inset-0 bg-[#FFF9F5]/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#FFF9F5] lg:via-[#FFF9F5]/90 lg:to-[#FFF9F5]/25 pointer-events-none" />
-        <div className="absolute inset-0 bg-grid-pattern opacity-45 pointer-events-none" />
+        {/* Light warm-cream directional scrim so left typography stays bright & crisp while the 3D glass sculpture shines on the right */}
+        <div className="absolute inset-0 bg-[#FFF9F5]/80 lg:bg-transparent lg:bg-gradient-to-r rtl:lg:bg-gradient-to-l lg:from-[#FFF9F5]/85 lg:via-[#FFF9F5]/25 lg:to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-grid-pattern opacity-35 pointer-events-none" />
 
         <div className="container mx-auto px-6 relative z-10">
           {/* Top floating announcement pill */}

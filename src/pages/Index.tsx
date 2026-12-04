@@ -76,8 +76,8 @@ const Index = () => {
         schemas={[buildOrganizationSchema(), buildFaqSchema(t.faqs)]}
       />
 
-      {/* 1. Hero — Bright, open light editorial hero (no dark background, no boxed card) */}
-      <section className="relative min-h-[82vh] flex flex-col justify-between bg-gradient-to-b from-[#FFF7F2] via-white to-[#FFF9F5] text-[#0a0a0a] pt-8 pb-10 md:pt-12 md:pb-14 overflow-hidden border-b border-border">
+      {/* 1. Hero — Bright, open light editorial hero layered over ScrollHorizonBg */}
+      <section className="relative min-h-[82vh] flex flex-col justify-between bg-[#FFF9F5]/45 backdrop-blur-[1px] text-[#0a0a0a] pt-8 pb-10 md:pt-12 md:pb-14 overflow-hidden border-b border-border/80">
         {/* Subtle light grid + warm peach ambient glow */}
         <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
         <div className="absolute right-[-8%] top-[10%] w-[640px] h-[480px] rounded-full bg-[#ff5a1f]/12 blur-[120px] pointer-events-none" />
@@ -194,7 +194,7 @@ const Index = () => {
       </section>
 
       {/* 2. Proof Bar */}
-      <section className="py-12 md:py-16 bg-white border-b border-border">
+      <section className="py-12 md:py-16 bg-white/75 backdrop-blur-[3px] border-b border-border/80">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             <div className="p-6 rounded-2xl bg-[#f8f7f5] border border-border">
@@ -255,7 +255,7 @@ const Index = () => {
       </section>
 
       {/* 3. Featured Case Studies */}
-      <section className="py-20 bg-[#f8f7f5]">
+      <section className="py-20 bg-[#f8f7f5]/72 backdrop-blur-[3px]">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
@@ -316,7 +316,7 @@ const Index = () => {
       </section>
 
       {/* 4. Services */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-white/75 backdrop-blur-[3px]">
         <div className="container mx-auto px-6">
           <div className="max-w-2xl mb-12">
             <p className="section-label mb-3">{t.sections.servicesEyebrow}</p>
@@ -360,7 +360,7 @@ const Index = () => {
       </section>
 
       {/* 5. Industries */}
-      <section className="py-20 bg-[#f8f7f5] border-y border-border">
+      <section className="py-20 bg-[#f8f7f5]/72 backdrop-blur-[3px] border-y border-border/80">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div className="max-w-2xl">
@@ -409,7 +409,7 @@ const Index = () => {
       </section>
 
       {/* 6. Markets We Serve */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-white/75 backdrop-blur-[3px]">
         <div className="container mx-auto px-6">
           <div className="max-w-2xl mb-12">
             <p className="section-label mb-3">{t.sections.marketsEyebrow}</p>
@@ -453,7 +453,7 @@ const Index = () => {
       </section>
 
       {/* 7. Process */}
-      <section className="py-20 bg-[#0a0a0a] text-white">
+      <section className="py-20 bg-[#0a0a0a]/80 backdrop-blur-sm text-white">
         <div className="container mx-auto px-6">
           <div className="max-w-2xl mb-14">
             <p className="section-label mb-3">{t.sections.processEyebrow}</p>
@@ -476,7 +476,7 @@ const Index = () => {
       </section>
 
       {/* 8. Client Perspectives */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-white/75 backdrop-blur-[3px]">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
@@ -536,7 +536,7 @@ const Index = () => {
       </section>
 
       {/* 9. FAQ */}
-      <section className="py-20 bg-[#f8f7f5] border-t border-border">
+      <section className="py-20 bg-[#f8f7f5]/75 backdrop-blur-[3px] border-t border-border/80">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="text-center mb-12">
             <p className="section-label mb-3">{t.sections.faqEyebrow}</p>

@@ -16,7 +16,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-[#0a0a0a] text-white pb-20 md:pb-0">
+    <footer className="relative z-10 bg-[#0a0a0a]/85 backdrop-blur-md text-white pb-20 md:pb-0">
       <div className="container mx-auto px-6 py-16 md:py-20 text-center border-b border-white/10">
         <p className="section-label mb-3">{t.footer.eyebrow}</p>
         <h2 className="font-display text-3xl md:text-5xl font-bold mb-6 max-w-3xl mx-auto">

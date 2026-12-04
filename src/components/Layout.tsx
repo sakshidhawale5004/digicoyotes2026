@@ -3,6 +3,7 @@ import Footer from "./Footer";
 import CookieBanner from "./CookieBanner";
 import ChatbotWidget from "./ChatbotWidget";
 import CustomCursor from "./CustomCursor";
+import ScrollHorizonBg from "./ScrollHorizonBg";
 import { MessageCircle, ArrowUp, Phone, Calendar } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -20,10 +21,11 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="relative min-h-screen flex flex-col">
+      <ScrollHorizonBg />
       <CustomCursor />
       <Navbar />
-      <main className="flex-1 pt-20">{children}</main>
+      <main className="relative z-10 flex-1 pt-20">{children}</main>
       <Footer />
       <CookieBanner />
 

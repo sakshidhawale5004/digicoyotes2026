@@ -78,9 +78,7 @@ const ScheduleCall = () => {
   const [selectedSlotIst, setSelectedSlotIst] = useState<number | null>(null);
   const [step, setStep] = useState<"calendar" | "details" | "confirmed">("calendar");
 
-  const [tzId, setTzId] = useState<string>(
-    locale === "ar-ae" ? "gst" : locale === "en-us" ? "est" : "ist"
-  );
+  const [tzId, setTzId] = useState<string>(locale === "ar-ae" ? "gst" : "ist");
   const [use24h, setUse24h] = useState(false);
   const [liveClock, setLiveClock] = useState("");
 

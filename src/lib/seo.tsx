@@ -79,12 +79,10 @@ export const SeoHead = ({
   const canonical = `${SITE.url}${localizedPath === "/" ? "/" : localizedPath}`;
   const resolvedImage = ogImage.startsWith("http") ? ogImage : `${SITE.url}${ogImage}`;
 
-  const ogLocale =
-    locale === "ar-ae" ? "ar_AE" : locale === "en-us" ? "en_US" : "en_IN";
+  const ogLocale = locale === "ar-ae" ? "ar_AE" : "en_IN";
 
   const alternates: HreflangLink[] = [
     { hrefLang: "en", href: `${SITE.url}${buildLocalizedPath(normalizedBasePath, "en")}` },
-    { hrefLang: "en-US", href: `${SITE.url}${buildLocalizedPath(normalizedBasePath, "en-us")}` },
     { hrefLang: "ar-AE", href: `${SITE.url}${buildLocalizedPath(normalizedBasePath, "ar-ae")}` },
     { hrefLang: "x-default", href: `${SITE.url}${buildLocalizedPath(normalizedBasePath, "en")}` },
   ];

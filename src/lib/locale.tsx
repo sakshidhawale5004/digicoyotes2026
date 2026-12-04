@@ -3,14 +3,12 @@ import { useLocation } from "react-router-dom";
 import { DICTIONARY, Locale, LOCALES, LocalizedDictionary } from "@/data/i18n";
 
 export function detectLocaleFromPath(pathname: string): Locale {
-  if (pathname === "/en-us" || pathname.startsWith("/en-us/")) return "en-us";
   if (pathname === "/ar-ae" || pathname.startsWith("/ar-ae/")) return "ar-ae";
   return "en";
 }
 
 export function stripLocalePrefix(pathname: string): string {
-  if (pathname === "/en-us" || pathname === "/ar-ae") return "/";
-  if (pathname.startsWith("/en-us/")) return pathname.slice("/en-us".length) || "/";
+  if (pathname === "/ar-ae") return "/";
   if (pathname.startsWith("/ar-ae/")) return pathname.slice("/ar-ae".length) || "/";
   return pathname || "/";
 }

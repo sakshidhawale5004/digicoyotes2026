@@ -46,17 +46,16 @@ describe("Digital Coyotes SEO, Localization & Content Integrity", () => {
     expect(CLIENTS.some((c) => c.name === "La Aesthstique")).toBe(false);
   });
 
-  it("builds idempotent localized paths for en, en-us, and ar-ae", () => {
+  it("builds idempotent localized paths for en and ar-ae", () => {
     expect(buildLocalizedPath("/", "en")).toBe("/");
-    expect(buildLocalizedPath("/", "en-us")).toBe("/en-us");
     expect(buildLocalizedPath("/", "ar-ae")).toBe("/ar-ae");
-    expect(buildLocalizedPath("/en-us/services/seo", "ar-ae")).toBe("/ar-ae/services/seo");
+    expect(buildLocalizedPath("/services/seo", "ar-ae")).toBe("/ar-ae/services/seo");
     expect(buildLocalizedPath("/ar-ae/contact", "en")).toBe("/contact");
   });
 
-  it("pre-renders all en, en-us, and ar-ae routes with hreflang, RTL, and SEO metadata", () => {
+  it("pre-renders all en and ar-ae routes with hreflang, RTL, and SEO metadata", () => {
     const routes = getAllRoutes();
-    expect(routes.length).toBe(159);
+    expect(routes.length).toBe(106);
 
     for (const route of routes) {
       const { html, seo } = render(route);
@@ -65,15 +64,10 @@ describe("Digital Coyotes SEO, Localization & Content Integrity", () => {
       expect(seo?.title).toBeTruthy();
       expect(seo?.description).toBeTruthy();
       expect(seo?.canonical).toContain("https://digitalcoyotes.com");
-      expect(seo?.alternates).toHaveLength(4);
+      expect(seo?.alternates).toHaveLength(3);
       expect(seo?.resolvedImage).toBeTruthy();
       expect(seo?.resolvedImage).not.toContain("lovable");
     }
-
-    const usHome = render("/en-us");
-    expect(usHome.seo?.htmlLang).toBe("en-US");
-    expect(usHome.seo?.dir).toBe("ltr");
-    expect(usHome.html).toContain("US Growth");
 
     const arHome = render("/ar-ae");
     expect(arHome.seo?.htmlLang).toBe("ar-AE");

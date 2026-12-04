@@ -44,7 +44,6 @@ export const AppRoutes = () => (
     <PageTransition>
       <Routes>
         {renderLocaleRoutes("")}
-        {renderLocaleRoutes("/en-us")}
         {renderLocaleRoutes("/ar-ae")}
         <Route path="*" element={<NotFound />} />
       </Routes>

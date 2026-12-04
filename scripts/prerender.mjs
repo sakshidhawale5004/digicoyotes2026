@@ -102,7 +102,7 @@ async function run() {
     .map((route) => {
       const loc = `${SITE_URL}${route === "/" ? "/" : route}`;
       const priority =
-        route === "/" || route === "/en-us" || route === "/ar-ae"
+        route === "/" || route === "/ar-ae"
           ? "1.0"
           : route.includes("/services/") || route.includes("/case-studies")
           ? "0.9"
@@ -118,7 +118,7 @@ async function run() {
 
   fs.rmSync(ssrDir, { recursive: true, force: true });
 
-  console.log(`Pre-rendered ${routes.length} routes (en, en-us, ar-ae) and generated sitemap.xml.`);
+  console.log(`Pre-rendered ${routes.length} routes (en, ar-ae) and generated sitemap.xml.`);
 }
 
 run().catch((err) => {

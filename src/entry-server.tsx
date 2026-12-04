@@ -30,7 +30,7 @@ const BASE_ROUTES = [
 ];
 
 export function getAllRoutes(): string[] {
-  const locales: Locale[] = ["en", "en-us", "ar-ae"];
+  const locales: Locale[] = ["en", "ar-ae"];
   return locales.flatMap((loc) => BASE_ROUTES.map((route) => buildLocalizedPath(route, loc)));
 }
 

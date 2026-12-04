@@ -77,11 +77,25 @@ const Index = () => {
         schemas={[buildOrganizationSchema(), buildFaqSchema(t.faqs)]}
       />
 
-      {/* 1. Hero — Bright, clean light hero with 5657af743257c466354ddac1b85c3386.mp4 showcase panel */}
-      <section className="relative bg-[#FFF9F5]/70 backdrop-blur-[2px] text-[#0a0a0a] pt-8 pb-12 md:pt-12 md:pb-16 overflow-hidden border-b border-border/80">
+      {/* 1. Hero — Full-bleed background video with light left scrim matching reference typography */}
+      <section className="relative min-h-[82vh] flex flex-col justify-between bg-[#FFF9F5] text-[#0a0a0a] pt-8 pb-12 md:pt-12 md:pb-16 overflow-hidden border-b border-border/80">
+        {/* Full-bleed Hero Background Video (5657af743257c466354ddac1b85c3386.mp4) */}
+        <video
+          src="/5657af743257c466354ddac1b85c3386.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        />
+
+        {/* Light warm-cream directional scrim so left typography stays bright, clean & sharp while video glows across the right */}
+        <div className="absolute inset-0 bg-[#FFF9F5]/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#FFF9F5] lg:via-[#FFF9F5]/88 lg:to-[#FFF9F5]/25 pointer-events-none" />
+        <div className="absolute inset-0 bg-grid-pattern opacity-45 pointer-events-none" />
+
         <div className="container mx-auto px-6 relative z-10">
           {/* Top floating announcement pill */}
-          <div className="flex justify-center mb-10 md:mb-12">
+          <div className="flex justify-center mb-10 md:mb-14">
             <Link
               to={l("/case-studies/dermatiqua")}
               className="group inline-flex flex-wrap items-center justify-center gap-3 pl-5 pr-2 py-1.5 rounded-full bg-gradient-to-r from-[#ff5a1f] to-[#e04810] text-white text-xs sm:text-sm font-medium shadow-[0_10px_28px_-8px_rgba(255,90,31,0.45)] hover:brightness-105 transition-all"
@@ -95,67 +109,57 @@ const Index = () => {
               </span>
             </Link>
           </div>
+        </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-primary/20 mb-6 shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                <span className="text-xs font-semibold tracking-[0.14em] uppercase text-[#0a0a0a]">
-                  {t.hero.badge}
-                </span>
-              </div>
-
-              <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.06] tracking-tight text-[#0a0a0a]">
-                {t.hero.h1Start}{" "}
-                <span className="text-gradient-orange">{t.hero.h1Highlight}</span>{" "}
-                {t.hero.h1End}
-              </h1>
-
-              <p className="mt-6 text-base sm:text-lg text-gray-700 max-w-2xl leading-relaxed">
-                {t.hero.subline}
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  to={l("/contact")}
-                  className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-primary text-white font-semibold text-base hover:opacity-90 transition-opacity shadow-[0_12px_28px_-8px_rgba(255,90,31,0.55)]"
-                >
-                  {t.hero.primaryCta} <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to={l("/case-studies")}
-                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full border-2 border-[#0a0a0a]/15 bg-white text-[#0a0a0a] font-semibold text-base hover:border-primary hover:text-primary transition-colors shadow-sm"
-                >
-                  {t.hero.secondaryCta}
-                </Link>
-              </div>
+        <div className="container mx-auto px-6 relative z-10 my-auto py-8 md:py-12">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2.5 mb-5">
+              <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
+              <span className="mono-label text-[#0a0a0a]/80 tracking-[0.2em]">
+                {t.hero.badge}
+              </span>
             </div>
 
-            {/* Clean architectural 3D motion video frame (stacks below on mobile — zero overlap) */}
-            <div className="lg:col-span-5">
-              <div className="relative rounded-3xl overflow-hidden border border-black/10 shadow-[0_24px_60px_-18px_rgba(255,90,31,0.28)] bg-[#0a0a0a] aspect-[4/3]">
-                <video
-                  src="/5657af743257c466354ddac1b85c3386.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            <h1 className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] leading-[1.06] tracking-tight text-[#0a0a0a]">
+              {t.hero.h1Start}{" "}
+              <span className="block mt-1 text-gradient-orange">{t.hero.h1Highlight}</span>
+              {t.hero.h1End ? (
+                <span className="block mt-1 text-[#0a0a0a]">{t.hero.h1End}</span>
+              ) : null}
+            </h1>
+
+            <p className="mt-6 text-base sm:text-xl text-gray-700 max-w-xl leading-relaxed font-normal">
+              {t.hero.subline}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                to={l("/contact")}
+                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-primary text-white font-semibold text-base hover:opacity-90 transition-opacity shadow-[0_12px_28px_-8px_rgba(255,90,31,0.55)]"
+              >
+                {t.hero.primaryCta} <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to={l("/case-studies")}
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full border-2 border-[#0a0a0a]/15 bg-white/90 backdrop-blur-sm text-[#0a0a0a] font-semibold text-base hover:border-primary hover:text-primary transition-colors shadow-sm"
+              >
+                {t.hero.secondaryCta}
+              </Link>
             </div>
           </div>
+        </div>
 
-          {/* Clean bottom trust & live timezone bar */}
-          <div className="mt-10 pt-6 border-t border-black/10 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-gray-600">
+        {/* Clean bottom trust & live timezone bar */}
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="mt-8 pt-6 border-t border-black/10 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-gray-700">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <span className="inline-flex items-center gap-2 font-medium text-[#0a0a0a]">
                 <Clock className="w-4 h-4 text-primary" />
                 Mumbai {times ? times.mumbai : "IST"} · Your time {times ? times.local : "Live"}
               </span>
-              <span className="hidden sm:inline text-gray-300">|</span>
+              <span className="hidden sm:inline text-gray-400">|</span>
               <span>{SITE.stats.projectsCount} {t.proof.projectsLabel}</span>
-              <span className="hidden sm:inline text-gray-300">|</span>
+              <span className="hidden sm:inline text-gray-400">|</span>
               <span>{SITE.stats.clientsCount} {t.proof.clientsLabel}</span>
             </div>
             <Link

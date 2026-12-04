@@ -73,7 +73,7 @@ describe("Digital Coyotes SEO, Localization & Content Integrity", () => {
     const usHome = render("/en-us");
     expect(usHome.seo?.htmlLang).toBe("en-US");
     expect(usHome.seo?.dir).toBe("ltr");
-    expect(usHome.html).toContain("US growth brands");
+    expect(usHome.html).toContain("US Growth");
 
     const arHome = render("/ar-ae");
     expect(arHome.seo?.htmlLang).toBe("ar-AE");

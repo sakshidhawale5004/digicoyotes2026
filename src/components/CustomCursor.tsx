@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import cursorOrb from "@/assets/cursor-orb.png";
+import cursorBloom from "@/assets/cursor-orb.png";
 
 const CustomCursor = () => {
   const [isHovering, setIsHovering] = useState(false);
@@ -12,8 +12,8 @@ const CustomCursor = () => {
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  const orbX = useSpring(cursorX, { damping: 24, stiffness: 320, mass: 0.45 });
-  const orbY = useSpring(cursorY, { damping: 24, stiffness: 320, mass: 0.45 });
+  const bloomX = useSpring(cursorX, { damping: 24, stiffness: 300, mass: 0.45 });
+  const bloomY = useSpring(cursorY, { damping: 24, stiffness: 300, mass: 0.45 });
 
   useEffect(() => {
     const hasTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
@@ -70,42 +70,49 @@ const CustomCursor = () => {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[100] overflow-hidden hidden md:block">
-      {/* Subtle orange halo behind the orb */}
+      {/* Translucent rotating orange blossom cursor follower */}
       <motion.div
-        className="absolute rounded-full bg-primary/25 blur-md"
+        className="absolute will-change-transform"
         style={{
-          x: orbX,
-          y: orbY,
+          x: bloomX,
+          y: bloomY,
           translateX: "-50%",
           translateY: "-50%",
         }}
         animate={{
-          width: isHovering ? 52 : 38,
-          height: isHovering ? 52 : 38,
-          opacity: isVisible ? 0.65 : 0,
-        }}
-        transition={{ duration: 0.18 }}
-      />
-
-      {/* Glossy smiling orange orb follower */}
-      <motion.div
-        className="absolute rounded-full overflow-hidden shadow-[0_8px_20px_-4px_rgba(255,90,31,0.55)]"
-        style={{
-          x: orbX,
-          y: orbY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          width: isHovering ? 38 : 28,
-          height: isHovering ? 38 : 28,
+          width: isHovering ? 62 : 44,
+          height: isHovering ? 62 : 44,
           scale: isClicking ? 0.82 : 1,
+          opacity: isVisible ? 0.92 : 0,
+        }}
+        transition={{ duration: 0.16, ease: "easeOut" }}
+      >
+        <motion.img
+          src={cursorBloom}
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-contain select-none"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+        />
+      </motion.div>
+
+      {/* Crisp center anchor dot */}
+      <motion.div
+        className="absolute rounded-full bg-primary"
+        style={{
+          x: cursorX,
+          y: cursorY,
+          translateX: "-50%",
+          translateY: "-50%",
+        }}
+        animate={{
+          width: isHovering ? 5 : 6,
+          height: isHovering ? 5 : 6,
           opacity: isVisible ? 1 : 0,
         }}
-        transition={{ duration: 0.15, ease: "easeOut" }}
-      >
-        <img src={cursorOrb} alt="" aria-hidden="true" className="w-full h-full object-cover" />
-      </motion.div>
+        transition={{ duration: 0.12 }}
+      />
     </div>
   );
 };

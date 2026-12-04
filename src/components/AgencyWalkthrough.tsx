@@ -181,7 +181,7 @@ const AgencyWalkthrough = () => {
   const approvedCount = queue.filter((q) => q.status === "approved").length;
 
   return (
-    <section className="py-20 bg-[#0a0a0a]/88 backdrop-blur-md text-white border-y border-white/10">
+    <section className="py-20 bg-[#0a0a0a]/95 backdrop-blur-md text-white border-y border-white/10">
       <div className="container mx-auto px-6">
         {/* Curivox-inspired section grammar: hairline + mono eyebrow + right counter */}
         <div className="flex items-center justify-between gap-4 pb-4 border-b border-white/10 mb-8">

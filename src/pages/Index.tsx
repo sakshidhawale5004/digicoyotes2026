@@ -91,7 +91,7 @@ const Index = () => {
         />
 
         {/* Light warm-cream directional scrim so left typography stays bright, clean & sharp while video glows across the right */}
-        <div className="absolute inset-0 bg-[#FFF9F5]/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#FFF9F5] lg:via-[#FFF9F5]/88 lg:to-[#FFF9F5]/25 pointer-events-none" />
+        <div className="absolute inset-0 bg-[#FFF9F5]/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#FFF9F5] lg:via-[#FFF9F5]/90 lg:to-[#FFF9F5]/25 pointer-events-none" />
         <div className="absolute inset-0 bg-grid-pattern opacity-45 pointer-events-none" />
 
         <div className="container mx-auto px-6 relative z-10">
@@ -237,7 +237,7 @@ const Index = () => {
       </section>
 
       {/* 3. Featured Case Studies */}
-      <section className="py-20 bg-[#f8f7f5]/72 backdrop-blur-[3px]">
+      <section className="py-20 bg-[#f8f7f5]/80 backdrop-blur-[3px]">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
@@ -348,7 +348,7 @@ const Index = () => {
       <AgencyWalkthrough />
 
       {/* 5. Industries */}
-      <section className="py-20 bg-[#f8f7f5]/72 backdrop-blur-[3px] border-y border-border/80">
+      <section className="py-20 bg-[#f8f7f5]/80 backdrop-blur-[3px] border-y border-border/80">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div className="max-w-2xl">

@@ -1,7 +1,7 @@
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import CookieBanner from "./CookieBanner";
-import ChatbotWidget from "./ChatbotWidget";
+import Chatbot from "./Chatbot";
 import CustomCursor from "./CustomCursor";
 import ScrollHorizonBg from "./ScrollHorizonBg";
 import ScrollProgressBar from "./ScrollProgressBar";
@@ -30,9 +30,9 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       <main className="relative z-10 flex-1 pt-20">{children}</main>
       <Footer />
       <CookieBanner />
+      <Chatbot />
 
       <div className="hidden md:block">
-        <ChatbotWidget />
         <a
           href={SITE.whatsappUrl}
           target="_blank"

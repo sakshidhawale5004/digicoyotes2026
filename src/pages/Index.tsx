@@ -204,7 +204,16 @@ const Index = () => {
         subtitle={t.proof.trustedBy}
       />
 
-      {/* 4. Featured Case Studies — Atomic Digital Marketing 1 + 2 Premium Dark Card Showcase */}
+      {/* 4. Services Showcase — 6 Stacked Orange/Peach Slides */}
+      <AtomicServicesShowcase />
+
+      {/* 5. The Digital Coyotes Approach — Tilted 4-Card Interactive Deck (3rd ss) */}
+      <ApproachSection />
+
+      {/* 6. Channel Workflow — 5-Card Interactive Orange Strip (2nd ss) */}
+      <AgencyWalkthrough />
+
+      {/* 7. Featured Case Studies — Atomic Digital Marketing 1 + 2 Premium Dark Card Showcase */}
       <section className="py-16 md:py-24 bg-[#FFF7F3]/85 backdrop-blur-[3px]">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-14">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-14 gap-6">
@@ -248,15 +257,6 @@ const Index = () => {
           </div>
         </div>
       </section>
-
-      {/* 5. Services Showcase — 6 Stacked Orange/Peach Slides */}
-      <AtomicServicesShowcase />
-
-      {/* 6. The Digital Coyotes Approach — Tilted 4-Card Interactive Deck (3rd ss) */}
-      <ApproachSection />
-
-      {/* 7. Channel Workflow — 5-Card Interactive Orange Strip (2nd ss) */}
-      <AgencyWalkthrough />
 
       {/* 8. FAQ */}
       <section className="py-20 bg-[#f8f7f5]/90 backdrop-blur-[4px] border-t border-border/80">

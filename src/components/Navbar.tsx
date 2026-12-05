@@ -6,20 +6,9 @@ import {
   Menu,
   X,
   Calendar,
-  LayoutGrid,
-  Search,
-  MousePointerClick,
-  Share2,
-  Mail,
-  Sparkles,
-  Megaphone,
-  Code,
-  ShoppingBag,
-  Palette,
 } from "lucide-react";
 import { CORE_SERVICES } from "@/data/services";
 import { INDUSTRIES_LIST } from "@/data/industries";
-import { IndustryIcon } from "@/components/IndustryIcon";
 import { LOCALES } from "@/data/i18n";
 import { buildLocalizedPath, useLocale } from "@/lib/locale";
 
@@ -30,31 +19,26 @@ const FEATURED_SERVICES = [
     slug: "digital-360",
     title: "Digital 360",
     subtitle: "Your whole marketing team working in sync",
-    icon: LayoutGrid,
   },
   {
     slug: "seo",
     title: "SEO & AI Search",
     subtitle: "Be found in Google and in AI answers",
-    icon: Search,
   },
   {
     slug: "google-ads",
     title: "PPC",
     subtitle: "Paid search that pays its way",
-    icon: MousePointerClick,
   },
   {
     slug: "social-media",
     title: "Social Media Marketing",
     subtitle: "Reach and engage your audience",
-    icon: Share2,
   },
   {
     slug: "email-marketing",
     title: "Email Marketing",
     subtitle: "Campaigns that bring customers back",
-    icon: Mail,
   },
 ];
 
@@ -63,31 +47,26 @@ const SECONDARY_SERVICES = [
     slug: "aeo-geo",
     title: "AEO & GEO",
     subtitle: "Citations in ChatGPT, Gemini & Perplexity",
-    icon: Sparkles,
   },
   {
     slug: "meta-ads",
     title: "Meta Ads",
     subtitle: "Facebook & Instagram lead & ROAS funnels",
-    icon: Megaphone,
   },
   {
     slug: "website-design",
     title: "Website Design & Dev",
     subtitle: "Fast, conversion-ready web builds",
-    icon: Code,
   },
   {
     slug: "ecommerce",
     title: "eCommerce & Shopify",
     subtitle: "Storefronts & checkout conversion",
-    icon: ShoppingBag,
   },
   {
     slug: "branding",
     title: "Branding & Identity",
     subtitle: "Logos, guidelines & visual systems",
-    icon: Palette,
   },
 ];
 
@@ -333,19 +312,16 @@ const Navbar = () => {
                         key={item.slug}
                         to={l(`/services/${item.slug}`)}
                         onClick={() => setOpenMenu(null)}
-                        className="group flex items-start gap-3.5 p-2.5 rounded-xl hover:bg-white transition-colors"
+                        className="group block px-3 py-2.5 rounded-xl hover:bg-white transition-colors"
                       >
-                        <item.icon className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                        <div>
-                          <span className="block font-display font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
-                            {locale === "ar-ae"
-                              ? t.serviceNames[item.slug]?.name ?? item.title
-                              : item.title}
-                          </span>
-                          <span className="block text-xs text-muted-foreground mt-0.5">
-                            {item.subtitle}
-                          </span>
-                        </div>
+                        <span className="block font-display font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
+                          {locale === "ar-ae"
+                            ? t.serviceNames[item.slug]?.name ?? item.title
+                            : item.title}
+                        </span>
+                        <span className="block text-xs text-muted-foreground mt-0.5">
+                          {item.subtitle}
+                        </span>
                       </Link>
                     ))}
                   </div>
@@ -361,19 +337,16 @@ const Navbar = () => {
                         key={item.slug}
                         to={l(`/services/${item.slug}`)}
                         onClick={() => setOpenMenu(null)}
-                        className="group flex items-start gap-3.5 p-2.5 rounded-xl hover:bg-white transition-colors"
+                        className="group block px-3 py-2.5 rounded-xl hover:bg-white transition-colors"
                       >
-                        <item.icon className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                        <div>
-                          <span className="block font-display font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
-                            {locale === "ar-ae"
-                              ? t.serviceNames[item.slug]?.name ?? item.title
-                              : item.title}
-                          </span>
-                          <span className="block text-xs text-muted-foreground mt-0.5">
-                            {item.subtitle}
-                          </span>
-                        </div>
+                        <span className="block font-display font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
+                          {locale === "ar-ae"
+                            ? t.serviceNames[item.slug]?.name ?? item.title
+                            : item.title}
+                        </span>
+                        <span className="block text-xs text-muted-foreground mt-0.5">
+                          {item.subtitle}
+                        </span>
                       </Link>
                     ))}
                   </div>
@@ -403,9 +376,8 @@ const Navbar = () => {
                         key={ind.slug}
                         to={l(`/industries/${ind.slug}`)}
                         onClick={() => setOpenMenu(null)}
-                        className="group flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white transition-colors"
+                        className="group block px-3 py-2 rounded-xl hover:bg-white transition-colors"
                       >
-                        <IndustryIcon icon={ind.icon} className="w-4 h-4 text-primary shrink-0" />
                         <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
                           {ind.name}
                         </span>
@@ -491,9 +463,8 @@ const Navbar = () => {
                     <Link
                       key={ind.slug}
                       to={l(`/industries/${ind.slug}`)}
-                      className="py-1 text-xs text-muted-foreground hover:text-primary flex items-center gap-1.5"
+                      className="py-1 text-xs text-muted-foreground hover:text-primary block"
                     >
-                      <IndustryIcon icon={ind.icon} className="w-3.5 h-3.5 text-primary shrink-0" />
                       <span>{ind.name}</span>
                     </Link>
                   ))}

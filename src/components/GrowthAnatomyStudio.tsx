@@ -182,7 +182,7 @@ const GrowthAnatomyStudio = () => {
   return (
     <section
       aria-labelledby="anatomy-studio-heading"
-      className="py-20 md:py-24 bg-[#f8f7f5]/85 backdrop-blur-[4px] border-y border-border/80"
+      className="py-20 md:py-24 bg-[#f8f7f5]/75 backdrop-blur-[2px] border-y border-border/80"
     >
       <div className="container mx-auto px-6">
         {/* Header & Client Blueprint Selector */}

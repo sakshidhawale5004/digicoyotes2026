@@ -21,7 +21,7 @@ const ScrollAmbientBackdrop = () => {
           x: topGlowX,
           y: topGlowY,
           background:
-            "radial-gradient(circle, rgba(255,90,31,0.14) 0%, rgba(255,175,110,0.08) 55%, transparent 75%)",
+            "radial-gradient(circle, rgba(255,90,31,0.08) 0%, rgba(255,175,110,0.05) 55%, transparent 75%)",
         }}
       />
 

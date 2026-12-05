@@ -1,4 +1,4 @@
-import { Component, ReactNode, useEffect, useMemo, useRef } from "react";
+import { Component, ReactNode, useEffect, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -37,13 +37,16 @@ function interpolateKeyframes(t: number, keys: number[], values: number[]): numb
   return values[last];
 }
 
-const SubtleArchitecturalPrism = ({ isRtl }: { isRtl: boolean }) => {
+/**
+ * Quiet, architectural hairline orbital sculpture anchored in the outer margin.
+ * Reacts smoothly to scroll progress and subtle pointer tilt without competing
+ * with foreground typography or cards.
+ */
+const SubtleOrbitalSculpture = ({ isRtl }: { isRtl: boolean }) => {
   const rootRef = useRef<THREE.Group>(null);
-  const outerShellRef = useRef<THREE.Mesh>(null);
-  const innerCoreRef = useRef<THREE.Mesh>(null);
-  const ringARef = useRef<THREE.Mesh>(null);
-  const ringBRef = useRef<THREE.Mesh>(null);
-  const nodesRef = useRef<THREE.Group>(null);
+  const outerRingRef = useRef<THREE.Mesh>(null);
+  const midRingRef = useRef<THREE.Mesh>(null);
+  const innerRingRef = useRef<THREE.Mesh>(null);
 
   const scrollState = useRef({
     targetProgress: 0,
@@ -66,9 +69,9 @@ const SubtleArchitecturalPrism = ({ isRtl }: { isRtl: boolean }) => {
       scrollState.current.lastY = currentY;
       scrollState.current.targetProgress = raw;
       scrollState.current.velocity = THREE.MathUtils.clamp(
-        scrollState.current.velocity + delta * 0.00035,
-        -0.18,
-        0.18
+        scrollState.current.velocity + delta * 0.0002,
+        -0.1,
+        0.1
       );
     };
 
@@ -89,17 +92,6 @@ const SubtleArchitecturalPrism = ({ isRtl }: { isRtl: boolean }) => {
     };
   }, []);
 
-  const orbitalMarkers = useMemo(() => {
-    return Array.from({ length: 3 }, (_, i) => {
-      const angle = (i / 3) * Math.PI * 2;
-      return {
-        x: Math.cos(angle) * 2.1,
-        y: (i - 1) * 0.25,
-        z: Math.sin(angle) * 2.1,
-      };
-    });
-  }, []);
-
   const { size } = useThree();
   const isCompact = size.width < 768;
 
@@ -109,117 +101,79 @@ const SubtleArchitecturalPrism = ({ isRtl }: { isRtl: boolean }) => {
     s.smoothProgress = THREE.MathUtils.lerp(
       s.smoothProgress,
       s.targetProgress,
-      1 - Math.exp(-4.0 * clampedDt)
+      1 - Math.exp(-3.5 * clampedDt)
     );
-    s.velocity *= Math.exp(-4.0 * clampedDt);
+    s.velocity *= Math.exp(-3.5 * clampedDt);
 
     const p = s.smoothProgress;
     const time = state.clock.elapsedTime;
     const dirSign = isRtl ? -1 : 1;
 
     if (rootRef.current) {
-      // Drift softly along page flanks so headings remain calm and unobstructed
+      // Keep positioned calmly near the outer margin so headlines and cards stay unobstructed
       const baseX =
         dirSign *
-        interpolateKeyframes(
-          p,
-          [0, 0.28, 0.55, 0.8, 1],
-          [2.45, -2.35, 2.45, -2.1, 0.6]
-        );
-      const targetX = isCompact ? dirSign * (1.1 - p * 0.8) : baseX;
+        interpolateKeyframes(p, [0, 0.35, 0.7, 1], [3.05, 2.55, 2.95, 2.65]);
+      const targetX = isCompact ? dirSign * 1.45 : baseX;
       const targetY =
-        interpolateKeyframes(p, [0, 0.35, 0.7, 1], [0.1, -0.15, 0.12, 0.0]) +
-        Math.sin(time * 0.45) * 0.06;
-      const targetZ = isCompact ? -1.8 : -0.4;
-      const baseScale = interpolateKeyframes(
-        p,
-        [0, 0.35, 0.7, 1],
-        [0.95, 0.88, 0.92, 0.98]
-      );
-      const targetScale = isCompact ? baseScale * 0.68 : baseScale;
+        interpolateKeyframes(p, [0, 0.4, 0.75, 1], [0.22, -0.18, 0.14, -0.05]) +
+        Math.sin(time * 0.35) * 0.035;
+      const targetZ = isCompact ? -2.2 : -1.2;
+      const targetScale = isCompact ? 0.62 : 0.92;
 
       rootRef.current.position.set(
-        targetX + s.pointerX * 0.1,
-        targetY - s.pointerY * 0.08,
+        targetX + s.pointerX * 0.06,
+        targetY - s.pointerY * 0.05,
         targetZ
       );
       rootRef.current.scale.setScalar(targetScale);
 
-      // Slow, meditative scroll-reactive rotation
-      rootRef.current.rotation.y =
-        p * Math.PI * 1.85 + time * 0.05 + s.pointerX * 0.12;
-      rootRef.current.rotation.x =
-        p * Math.PI * 0.65 + s.velocity * 0.25 + s.pointerY * 0.08;
+      rootRef.current.rotation.y = p * Math.PI * 1.15 + time * 0.035 + s.pointerX * 0.07;
+      rootRef.current.rotation.x = p * Math.PI * 0.42 + s.velocity * 0.14 + s.pointerY * 0.05;
     }
 
-    if (outerShellRef.current) {
-      outerShellRef.current.rotation.z = time * 0.03 + p * Math.PI * 0.7;
+    if (outerRingRef.current) {
+      outerRingRef.current.rotation.z = time * 0.025 + p * 0.8;
     }
-
-    if (innerCoreRef.current) {
-      innerCoreRef.current.rotation.y = -time * 0.09 - p * Math.PI * 1.1;
-      innerCoreRef.current.rotation.x = time * 0.06;
+    if (midRingRef.current) {
+      midRingRef.current.rotation.z = -time * 0.03 - p * 0.65;
     }
-
-    if (ringARef.current) {
-      ringARef.current.rotation.z = time * 0.06 + p * 1.2;
-    }
-
-    if (ringBRef.current) {
-      ringBRef.current.rotation.z = -time * 0.045 - p * 0.9;
-    }
-
-    if (nodesRef.current) {
-      nodesRef.current.rotation.y = time * 0.07 + p * Math.PI * 1.2;
+    if (innerRingRef.current) {
+      innerRingRef.current.rotation.y = time * 0.04 + p * 0.9;
     }
   });
 
   return (
     <group ref={rootRef}>
-      {/* Delicate geodesic wireframe shell */}
-      <mesh ref={outerShellRef}>
-        <icosahedronGeometry args={[1.45, 1]} />
-        <meshBasicMaterial
-          color="#d96b38"
-          wireframe
-          transparent
-          opacity={0.44}
-        />
+      {/* Hairline outer stone contour */}
+      <mesh ref={outerRingRef} rotation={[0.68, 0.25, 0]}>
+        <torusGeometry args={[1.82, 0.0055, 12, 160]} />
+        <meshBasicMaterial color="#bcae9f" transparent opacity={0.26} />
       </mesh>
 
-      {/* Soft translucent matte ceramic core */}
-      <mesh ref={innerCoreRef}>
-        <octahedronGeometry args={[0.88, 0]} />
+      {/* Hairline muted terracotta accent arc */}
+      <mesh ref={midRingRef} rotation={[-0.55, 0.78, 0.3]}>
+        <torusGeometry args={[1.45, 0.006, 12, 160]} />
+        <meshBasicMaterial color="#d98760" transparent opacity={0.28} />
+      </mesh>
+
+      {/* Hairline inner ring */}
+      <mesh ref={innerRingRef} rotation={[1.05, -0.45, 0.2]}>
+        <torusGeometry args={[1.08, 0.0045, 12, 140]} />
+        <meshBasicMaterial color="#9e9087" transparent opacity={0.22} />
+      </mesh>
+
+      {/* Soft translucent matte pearl core — smooth, zero dark polygon facets */}
+      <mesh>
+        <sphereGeometry args={[0.68, 48, 48]} />
         <meshStandardMaterial
-          color="#ecc7b0"
-          roughness={0.58}
-          metalness={0.12}
+          color="#efe3da"
+          roughness={0.8}
+          metalness={0.04}
           transparent
-          opacity={0.52}
+          opacity={0.18}
         />
       </mesh>
-
-      {/* Hairline orbital ring 1 */}
-      <mesh ref={ringARef} rotation={[0.72, 0.28, 0]}>
-        <torusGeometry args={[2.1, 0.011, 16, 128]} />
-        <meshBasicMaterial color="#cf6532" transparent opacity={0.4} />
-      </mesh>
-
-      {/* Hairline orbital ring 2 */}
-      <mesh ref={ringBRef} rotation={[-0.58, 0.82, 0.35]}>
-        <torusGeometry args={[2.48, 0.008, 16, 128]} />
-        <meshBasicMaterial color="#665b55" transparent opacity={0.32} />
-      </mesh>
-
-      {/* Minimal orbital accent markers */}
-      <group ref={nodesRef}>
-        {orbitalMarkers.map((pos, idx) => (
-          <mesh key={idx} position={[pos.x, pos.y, pos.z]}>
-            <octahedronGeometry args={[0.055, 0]} />
-            <meshBasicMaterial color="#e0672b" transparent opacity={0.5} />
-          </mesh>
-        ))}
-      </group>
     </group>
   );
 };
@@ -227,9 +181,9 @@ const SubtleArchitecturalPrism = ({ isRtl }: { isRtl: boolean }) => {
 const Scroll3DScene = ({ isRtl = false }: Scroll3DSceneProps) => {
   return (
     <CanvasErrorBoundary>
-      <div className="absolute inset-0 pointer-events-none opacity-65 md:opacity-85">
+      <div className="absolute inset-0 pointer-events-none opacity-35 md:opacity-45">
         <Canvas
-          camera={{ position: [0, 0, 7.8], fov: 40 }}
+          camera={{ position: [0, 0, 8.2], fov: 36 }}
           dpr={[1, 1.5]}
           gl={{
             antialias: true,
@@ -237,10 +191,10 @@ const Scroll3DScene = ({ isRtl = false }: Scroll3DSceneProps) => {
             powerPreference: "low-power",
           }}
         >
-          <ambientLight intensity={0.9} color="#fff7f0" />
-          <directionalLight position={[5, 6, 5]} intensity={0.85} color="#fff4eb" />
-          <directionalLight position={[-4, -4, 3]} intensity={0.4} color="#ff8547" />
-          <SubtleArchitecturalPrism isRtl={isRtl} />
+          <ambientLight intensity={1.0} color="#fff9f4" />
+          <directionalLight position={[5, 6, 5]} intensity={0.75} color="#fff6ef" />
+          <directionalLight position={[-4, -4, 3]} intensity={0.3} color="#ffb38a" />
+          <SubtleOrbitalSculpture isRtl={isRtl} />
         </Canvas>
       </div>
     </CanvasErrorBoundary>

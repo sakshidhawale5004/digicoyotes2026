@@ -82,7 +82,7 @@ describe("Digital Coyotes SEO, Localization & Content Integrity", () => {
 
   it("excludes agency pricing and renders the unique Before/After Anatomy Studio on home", () => {
     const home = render("/");
-    expect(home.html).toContain("Drag the lens to inspect what we actually fix");
+    expect(home.html).toContain("What actually changes inside a Digital Coyotes build");
     expect(home.html).not.toMatch(/₹25,000|₹45,000|\$350|\$650|AED 1,300|AED 2,400|Estimated Budget/i);
 
     const seoPage = render("/services/seo");
@@ -90,6 +90,12 @@ describe("Digital Coyotes SEO, Localization & Content Integrity", () => {
 
     const contactPage = render("/contact");
     expect(contactPage.html).not.toContain("Estimated Budget");
+
+    const caseStudies = render("/case-studies");
+    expect(caseStudies.html).not.toMatch(/₹|AED|USD|\$[0-9]/i);
+
+    const dermatiqua = render("/case-studies/dermatiqua");
+    expect(dermatiqua.html).not.toMatch(/₹|AED|USD|\$[0-9]/i);
   });
 
   it("has 2026 insights articles with valid slugs", () => {

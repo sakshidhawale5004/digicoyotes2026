@@ -2,58 +2,73 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import logo from "../assets/loader-logo.png";
 
-export default function Loader({ onLoadingComplete }: { onLoadingComplete: () => void }) {
+export default function Loader({
+  onLoadingComplete,
+}: {
+  onLoadingComplete?: () => void;
+}) {
   const [show, setShow] = useState(true);
 
   useEffect(() => {
-    // Fake loading delay
-    const timer = setTimeout(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const displayDuration = reduced ? 250 : 1050;
+
+    const timer = window.setTimeout(() => {
       setShow(false);
-      setTimeout(onLoadingComplete, 600); // Wait for fade out animation
-    }, 2000);
-    return () => clearTimeout(timer);
+      if (onLoadingComplete) {
+        window.setTimeout(onLoadingComplete, 420);
+      }
+    }, displayDuration);
+
+    return () => window.clearTimeout(timer);
   }, [onLoadingComplete]);
 
   return (
     <AnimatePresence>
       {show && (
         <motion.div
-          key="loader"
+          key="dc-loader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease: "easeInOut" }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0a0a0a]"
+          exit={{ opacity: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#090808] text-white select-none pointer-events-auto"
+          aria-label="Loading Digital Coyotes"
         >
+          {/* Ambient radial copper warmth */}
+          <div
+            aria-hidden="true"
+            className="absolute w-[340px] h-[340px] rounded-full blur-[110px] opacity-25 pointer-events-none"
+            style={{
+              background: "radial-gradient(circle, #ff5a1f 0%, transparent 70%)",
+            }}
+          />
+
           <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className="relative"
+            initial={{ scale: 0.9, opacity: 0, y: 10 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="relative flex flex-col items-center"
           >
-            <motion.img 
-              src={logo} 
-              alt="Digital Coyotes Loader" 
-              className="w-32 h-auto md:w-48 object-contain drop-shadow-2xl"
-              animate={{ 
-                scale: [1, 1.05, 1],
-                filter: ["drop-shadow(0px 0px 0px #ff5a1f)", "drop-shadow(0px 0px 20px #ff5a1f)", "drop-shadow(0px 0px 0px #ff5a1f)"]
-              }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            <img
+              src={logo}
+              alt="Digital Coyotes"
+              className="w-20 h-20 md:w-24 md:h-24 object-contain drop-shadow-[0_12px_30px_rgba(255,90,31,0.35)]"
             />
+            <p className="mt-5 font-display text-lg md:text-xl font-bold tracking-[0.24em] uppercase text-white">
+              Digital <span className="text-primary">Coyotes</span>
+            </p>
+            <p className="mt-1.5 font-display text-[10px] md:text-[11px] font-medium tracking-[0.28em] uppercase text-white/45">
+              Mumbai · Dubai · London · New York
+            </p>
           </motion.div>
-          <motion.div 
-            className="mt-8 overflow-hidden h-1 w-48 bg-white/10 rounded-full"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-          >
-            <motion.div 
-              className="h-full bg-[#ff5a1f] rounded-full"
+
+          <div className="mt-8 w-44 md:w-56 h-[2px] bg-white/10 rounded-full overflow-hidden relative">
+            <motion.div
+              className="h-full bg-gradient-to-r from-[#ff5a1f] via-[#ff8c42] to-[#ff5a1f] rounded-full"
               initial={{ width: "0%" }}
               animate={{ width: "100%" }}
-              transition={{ duration: 1.5, ease: "easeInOut" }}
+              transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
             />
-          </motion.div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>

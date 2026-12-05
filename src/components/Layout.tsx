@@ -2,6 +2,7 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import CookieBanner from "./CookieBanner";
 import Chatbot from "./Chatbot";
+import CustomCursor from "./CustomCursor";
 import ScrollHorizonBg from "./ScrollHorizonBg";
 import ScrollProgressBar from "./ScrollProgressBar";
 import { MessageCircle, ArrowUp, Phone, Calendar } from "lucide-react";
@@ -24,6 +25,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
     <div className="relative min-h-screen flex flex-col">
       <ScrollHorizonBg />
       <ScrollProgressBar />
+      <CustomCursor />
       <Navbar />
       <main className="relative z-10 flex-1 pt-20">{children}</main>
       <Footer />

@@ -405,7 +405,7 @@ export const INDUSTRIES_LIST: IndustryItem[] = [
       { title: "Brand & Packaging Systems", desc: "Elevated visual identities built for retail and international trust." },
     ],
     kpis: [
-      { metric: "₹39.58+", label: "Proven low conversation cost benchmarks" },
+      { metric: "290+", label: "Direct WhatsApp consultation chats" },
       { metric: "ROAS & AOV", label: "Skincare D2C order efficiency" },
       { metric: "Consultations", label: "Booked aesthetic treatments" },
     ],
@@ -416,7 +416,7 @@ export const INDUSTRIES_LIST: IndustryItem[] = [
     ],
     relatedClients: ["Dermatiqua", "La Aesthetics"],
     faqs: [
-      { q: "What results have you driven for beauty and skincare clients?", a: "For Dermatiqua, our Meta Ads sprint delivered 290 consultation conversations at ₹39.58 per conversation and 88 qualified leads across 185,002 impressions." },
+      { q: "What results have you driven for beauty and skincare clients?", a: "For Dermatiqua, our Meta Ads sprint delivered 290 consultation conversations and 88 qualified leads across 185,002 impressions in 60 days." },
       { q: "Can you market both aesthetic clinics and D2C beauty products?", a: "Yes. We tailor local consultation funnels for clinics and national/global Shopify funnels for D2C SKUs." },
       { q: "Do you handle beauty packaging and social templates?", a: "Yes, our design team builds complete brand systems and packaging." },
     ],

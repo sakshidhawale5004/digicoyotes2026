@@ -146,7 +146,7 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       languageLabel: "Region / Language",
     },
     hero: {
-      announcement: "Case Study: Dermatiqua — 290 Meta Consultations at ₹39.58 / Chat",
+      announcement: "Case Study: Dermatiqua — 290 Meta Conversations & 88 Qualified Leads",
       announcementCta: "View Case Study",
       badge: "MUMBAI STUDIO · INDIA · UAE · UK · US",
       h1Start: "Websites, branding & paid ads",

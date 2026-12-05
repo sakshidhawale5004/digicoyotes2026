@@ -5,6 +5,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import PageTransition from "@/components/PageTransition";
+import Loader from "@/components/Loader";
 import { LocaleProvider } from "@/lib/locale";
 import Index from "./pages/Index.tsx";
 import About from "./pages/About.tsx";
@@ -63,6 +64,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => (
 
 const App = () => (
   <AppShell>
+    <Loader />
     <BrowserRouter>
       <AppRoutes />
     </BrowserRouter>

@@ -79,24 +79,38 @@ const Index = () => {
         schemas={[buildOrganizationSchema(), buildFaqSchema(t.faqs)]}
       />
 
-      {/* 1. Hero — Open architectural studio canvas with live 3D scroll sculpture behind */}
-      <section className="relative min-h-[84vh] flex flex-col justify-between bg-transparent text-[#0a0a0a] pt-8 pb-12 md:pt-12 md:pb-16 overflow-hidden border-b border-border/70">
-        {/* Readability scrim on mobile & left edge while leaving right 3D sculpture unobstructed on desktop */}
-        <div className="absolute inset-0 bg-[#FFF9F5]/70 md:bg-transparent md:bg-gradient-to-r rtl:md:bg-gradient-to-l md:from-[#FFF9F5]/90 md:via-[#FFF9F5]/45 md:to-transparent pointer-events-none" />
+      {/* 1. Hero — Full-bleed dark architectural background video with editorial typography */}
+      <section className="relative min-h-[86vh] flex flex-col justify-between bg-[#090808] text-white pt-8 pb-12 md:pt-12 md:pb-16 overflow-hidden border-b border-white/10">
+        {/* Full-bleed Hero Background Video */}
+        <video
+          src="/5657af743257c466354ddac1b85c3386.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none rtl:-scale-x-100"
+        />
+
+        {/* Luxury directional gradient scrim so typography stays razor-sharp while orange beams shine */}
+        <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-[#080707]/90 via-[#080707]/55 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#080707]/85 to-transparent pointer-events-none" />
 
         <div className="container mx-auto px-6 relative z-10">
-          {/* Top floating announcement pill */}
+          {/* Top frosted-glass announcement pill */}
           <div className="flex justify-center mb-10 md:mb-14">
             <Link
               to={l("/case-studies/dermatiqua")}
-              className="group inline-flex flex-wrap items-center justify-center gap-3 pl-5 pr-2 py-1.5 rounded-full bg-gradient-to-r from-[#ff5a1f] to-[#e04810] text-white text-xs sm:text-sm font-medium shadow-[0_10px_28px_-8px_rgba(255,90,31,0.45)] hover:brightness-105 transition-all"
+              className="group inline-flex flex-wrap items-center justify-center gap-3 pl-4 pr-2 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-primary/60 text-white text-xs sm:text-sm font-medium shadow-[0_12px_32px_-10px_rgba(0,0,0,0.65)] transition-all"
             >
-              <span>{t.hero.announcement}</span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/15 font-semibold">
+              <span className="inline-flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-primary" />
+                <span>{t.hero.announcement}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-white font-semibold text-xs">
                 {t.hero.announcementCta}
-                <span className="w-5 h-5 rounded-full bg-white text-[#ff5a1f] inline-flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
-                  <ArrowRight className="w-3 h-3" />
-                </span>
+                <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
               </span>
             </Link>
           </div>
@@ -105,28 +119,28 @@ const Index = () => {
         <div className="container mx-auto px-6 relative z-10 my-auto py-6 md:py-10">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 mb-5">
-              <span className="w-2.5 h-2.5 rounded-full bg-primary" />
-              <span className="mono-label text-[#0a0a0a]/80 tracking-[0.18em]">
+              <span className="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_12px_rgba(255,90,31,0.9)]" />
+              <span className="mono-label text-white/75 tracking-[0.2em]">
                 {t.hero.badge}
               </span>
             </div>
 
-            <h1 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-[4.15rem] leading-[1.06] tracking-tight text-[#0a0a0a]">
+            <h1 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] leading-[1.06] tracking-tight text-white">
               {t.hero.h1Start}{" "}
               <span className="block mt-1 text-gradient-orange">{t.hero.h1Highlight}</span>
               {t.hero.h1End ? (
-                <span className="block mt-1 text-[#0a0a0a]">{t.hero.h1End}</span>
+                <span className="block mt-1 text-white">{t.hero.h1End}</span>
               ) : null}
             </h1>
 
-            <p className="mt-6 text-base sm:text-xl text-gray-700 max-w-xl leading-relaxed font-normal">
+            <p className="mt-6 text-base sm:text-xl text-white/75 max-w-xl leading-relaxed font-normal">
               {t.hero.subline}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to={l("/contact#schedule-call")}
-                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-primary text-white font-semibold text-base hover:opacity-90 transition-opacity shadow-[0_12px_28px_-8px_rgba(255,90,31,0.55)]"
+                className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-gradient-orange text-white font-semibold text-base hover:brightness-110 transition-all shadow-[0_14px_34px_-8px_rgba(255,90,31,0.65)]"
               >
                 <Calendar className="w-4 h-4" />
                 <span>{t.hero.primaryCta}</span>
@@ -134,7 +148,7 @@ const Index = () => {
               </Link>
               <Link
                 to={l("/case-studies")}
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full border-2 border-[#0a0a0a]/15 bg-white/90 backdrop-blur-sm text-[#0a0a0a] font-semibold text-base hover:border-primary hover:text-primary transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-white/25 bg-white/[0.07] backdrop-blur-md text-white font-semibold text-base hover:border-primary/70 hover:bg-white/15 transition-all"
               >
                 {t.hero.secondaryCta}
               </Link>
@@ -144,17 +158,17 @@ const Index = () => {
 
         {/* Clean bottom trust & live timezone bar */}
         <div className="container mx-auto px-6 relative z-10">
-          <div className="mt-8 pt-6 border-t border-black/10 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-gray-700">
+          <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-white/75">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <span className="inline-flex items-center gap-2 font-medium text-[#0a0a0a]">
+              <span className="inline-flex items-center gap-2 font-medium text-white">
                 <Clock className="w-4 h-4 text-primary" />
                 Mumbai {times ? times.mumbai : "IST"} · Your time {times ? times.local : "Live"}
               </span>
-              <span className="hidden sm:inline text-gray-400">|</span>
+              <span className="hidden sm:inline text-white/30">|</span>
               <span>
                 {SITE.stats.projectsCount} {t.proof.projectsLabel}
               </span>
-              <span className="hidden sm:inline text-gray-400">|</span>
+              <span className="hidden sm:inline text-white/30">|</span>
               <span>
                 {SITE.stats.clientsCount} {t.proof.clientsLabel}
               </span>

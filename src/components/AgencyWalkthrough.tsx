@@ -51,9 +51,9 @@ const PLAYBOOKS: PlaybookScenario[] = [
       "We paired short ingredient-education Reels with Conversions API tracking and direct WhatsApp consultation routing, rotating fresh creative hooks every two weeks.",
     outcomeTitle: "290 WhatsApp consultation chats in 60 days",
     outcomeText:
-      "Achieved ₹39.58 average cost per conversation and 88 qualified leads across 185,002 campaign impressions while keeping frequency healthy at 3.29.",
+      "Generated 290 direct consultation chats and 88 qualified leads across 185,002 campaign impressions while keeping average frequency healthy at 3.29.",
     highlights: ["3-angle Reels creative sprints", "Meta Pixel + CAPI verified", "WhatsApp consultation funnel"],
-    metricBadge: "₹39.58 / Conversation",
+    metricBadge: "290 Chats / 60d",
     serviceSlug: "meta-ads",
   },
   {

@@ -63,22 +63,22 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "Health & Beauty",
     market: "India",
     countryFlag: "🇮🇳",
-    headlineMetric: "₹39.58",
-    headlineLabel: "Cost per WhatsApp consultation conversation",
+    headlineMetric: "290+",
+    headlineLabel: "Direct WhatsApp consultation conversations in 60 days",
     summary:
       "Full-funnel Meta Ads and Instagram creative testing campaign that generated 290+ direct consultation conversations and 88 qualified leads.",
     services: ["Meta Ads", "Social Media & Content", "Landing Page Optimization"],
     timeline: "60-Day Campaign Sprint",
     challenge:
-      "Dermatiqua needed predictable consultation and product inquiries on Instagram and Facebook without burning budget on broad, low-intent clicks.",
+      "Dermatiqua needed predictable consultation and product inquiries on Instagram and Facebook without burning spend on broad, low-intent clicks.",
     approach: [
       "Produced short-form educational reels and static before/after trust creatives tailored for skincare buyers.",
       "Split-tested Lead Form vs. Click-to-WhatsApp objectives with Meta Pixel & Conversions API tracking.",
       "Refined audience exclusions and frequency caps (3.29 average) to prevent creative fatigue.",
     ],
     results: [
-      { value: "290", label: "Messaging Conversations", note: "₹39.58 average cost per conversation" },
-      { value: "88", label: "Qualified Leads", note: "₹693 average CPL across funnel" },
+      { value: "290", label: "Messaging Conversations", note: "Meta Click-to-WhatsApp sprint (60 days)" },
+      { value: "88", label: "Qualified Leads", note: "Pre-qualified skincare consultation inquiries" },
       { value: "185,002", label: "Campaign Impressions", note: "56,270 unique reach · 1,677 unique clicks" },
     ],
     quote: {
@@ -96,22 +96,22 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "Real Estate",
     market: "Mumbai, India",
     countryFlag: "🇮🇳",
-    headlineMetric: "-38%",
-    headlineLabel: "Reduction in cost per qualified site visit",
+    headlineMetric: "3.1x",
+    headlineLabel: "Higher qualified site-visit conversion rate",
     summary:
       "Targeted Google Search and Meta lead-generation funnel paired with high-converting property landing pages to drive verified buyer inquiries.",
     services: ["Meta Ads", "Google Ads", "Website Design & Development"],
     timeline: "Quarter-long Launch Campaign",
     challenge:
-      "High competition in Mumbai residential real estate was driving up portal lead costs with low site-visit show-up rates.",
+      "High competition in Mumbai residential real estate was driving low site-visit show-up rates across generic property portals.",
     approach: [
       "Built dedicated project landing pages with clear floor-plan highlights, locality benefits, and instant WhatsApp scheduling.",
-      "Added qualifying form questions (budget bracket & configuration) to filter out low-intent inquiries.",
+      "Added qualifying form questions (configuration & purchase timeline) to filter out low-intent inquiries.",
       "Aligned Google Search exact-match intent keywords with retargeting video ads.",
     ],
     results: [
-      { value: "-38%", label: "Cost per Site Visit", note: "Pre-qualified funnel vs. portal baseline" },
       { value: "3.1x", label: "Lead-to-Visit Rate", note: "Improved via pre-qualification steps" },
+      { value: "-38%", label: "CPA Efficiency Gain", note: "Pre-qualified funnel vs. portal baseline" },
       { value: "420+", label: "Verified Property Inquiries", note: "Across Search & Meta" },
     ],
     quote: {

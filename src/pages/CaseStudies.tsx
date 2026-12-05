@@ -138,7 +138,16 @@ const CaseStudies = () => {
                   key={cs.slug}
                   className="group rounded-3xl border border-border bg-white overflow-hidden flex flex-col justify-between hover:border-primary/50 hover:shadow-xl transition-all"
                 >
-                  <div className="p-8">
+                  <div>
+                    <div className="aspect-[16/9] overflow-hidden border-b border-border bg-muted">
+                      <img
+                        src={cs.coverImage}
+                        alt={cs.coverAlt}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-8">
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                       <div className="h-12 w-36 flex items-center bg-[#f8f7f5] px-3 rounded-xl border border-border/60">
                         <img
@@ -190,6 +199,7 @@ const CaseStudies = () => {
                         </span>
                       ))}
                     </div>
+                  </div>
                   </div>
 
                   <Link

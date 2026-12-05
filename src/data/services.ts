@@ -12,6 +12,8 @@ export interface ServiceItem {
   metaDescription: string;
   shortDesc: string;
   answerFirst: string;
+  heroImage: string;
+  heroAlt: string;
   timelineGuide: string;
   deliverables: string[];
   process: { step: string; title: string; desc: string }[];
@@ -34,6 +36,8 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Technical SEO, keyword architecture, local map rankings, and authority content built for long-term organic growth.",
     answerFirst:
       "Digital Coyotes delivers technical SEO, on-page optimization, local Google Business Profile growth, and authority link building for brands across India, UAE, UK, and US—backed by monthly keyword, traffic, and conversion reporting.",
+    heroImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000&q=80&auto=format&fit=crop",
+    heroAlt: "Search performance analytics and organic ranking growth dashboard",
     timelineGuide: "Technical fixes in Weeks 1–3; compounding ranking gains in 3–6 months",
     deliverables: [
       "Full technical SEO audit, Core Web Vitals & crawl cleanup",
@@ -86,6 +90,8 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Answer-first content, entity consistency, schema, and AI-crawler readiness so ChatGPT, Gemini, and Perplexity cite your brand.",
     answerFirst:
       "Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) structure your website, schema, third-party citations, and answer-first content so AI platforms like ChatGPT, Google AI Overviews, Gemini, and Perplexity accurately recommend your brand.",
+    heroImage: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=1000&q=80&auto=format&fit=crop",
+    heroAlt: "Abstract neural network visualization for AI answer engine optimization",
     timelineGuide: "Entity & schema foundations in 30 days; AI citation tracking monthly",
     deliverables: [
       "AI search visibility audit across ChatGPT, Perplexity, Gemini & AI Overviews",
@@ -138,6 +144,8 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Scroll-stopping reels, static ad testing, WhatsApp/lead funnels, and Conversions API tracking built to lower CPL and scale ROAS.",
     answerFirst:
       "Digital Coyotes manages full-funnel Facebook and Instagram advertising—combining creative hooks, Meta Pixel and Conversions API setup, and disciplined budget pacing—to lower cost per lead and scale e-commerce ROAS across India, UAE, UK, and US.",
+    heroImage: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1000&q=80&auto=format&fit=crop",
+    heroAlt: "Video editing suite and creative production setup for paid social ads",
     timelineGuide: "Creative & pixel setup in 7–10 days; optimization sprints weekly",
     deliverables: [
       "Ad account structure, Meta Pixel & Conversions API (CAPI) verification",
@@ -189,6 +197,8 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Search, Shopping, and Performance Max campaigns with tight keyword intent, negative lists, and landing page conversion tracking.",
     answerFirst:
       "Digital Coyotes builds and manages high-intent Google Search, Google Shopping, and Performance Max campaigns with GA4 conversion tracking, negative keyword discipline, and dedicated landing pages so your budget captures ready-to-buy prospects.",
+    heroImage: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1000&q=80&auto=format&fit=crop",
+    heroAlt: "Live PPC conversion tracking and search campaign telemetry charts",
     timelineGuide: "Account build & tracking live within 7–10 business days",
     deliverables: [
       "High-intent keyword research & negative keyword architecture",
@@ -240,6 +250,8 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Mobile-first UI/UX, clean code, fast Core Web Vitals, and built-in SEO structure for service businesses and B2B brands.",
     answerFirst:
       "Digital Coyotes designs and develops fast, mobile-first corporate websites and landing pages on React, Next.js, WordPress, and Webflow—shipping with technical SEO, schema markup, analytics, and conversion tracking.",
+    heroImage: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1000&q=80&auto=format&fit=crop",
+    heroAlt: "UI component wireframe and responsive typography system for conversion websites",
     timelineGuide: "3–5 weeks from wireframe sign-off to production launch",
     deliverables: [
       "UX wireframes & custom Figma UI design system",
@@ -289,6 +301,8 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Shopify & WooCommerce storefronts, checkout CRO, and marketplace listing & ad optimization built to increase AOV and conversion rate.",
     answerFirst:
       "Digital Coyotes builds and scales Shopify, WooCommerce, and marketplace stores (including Amazon)—combining fast mobile product pages, checkout CRO, payment/shipping integrations, and paid acquisition to grow online revenue.",
+    heroImage: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1000&q=80&auto=format&fit=crop",
+    heroAlt: "Modern online checkout flow and digital commerce payment experience",
     timelineGuide: "Store launch in 3–6 weeks depending on SKU count & integrations",
     deliverables: [
       "Shopify / WooCommerce custom storefront design & theme setup",
@@ -338,6 +352,8 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Positioning, logo systems, typography, colour palettes, packaging, and brand guidelines that look credible in every market.",
     answerFirst:
       "Digital Coyotes crafts cohesive brand identities—from positioning and logo systems to typography, packaging, and digital brand guidelines—backed by 60+ brand identity deliveries across healthcare, fashion, food, finance, and technology.",
+    heroImage: "https://images.unsplash.com/photo-1481887328591-3e277f9473dc?w=1000&q=80&auto=format&fit=crop",
+    heroAlt: "Editorial brand identity moodboard, typography specimens, and tactile palette",
     timelineGuide: "2–4 weeks from brand discovery to final guidelines kit",
     deliverables: [
       "Brand positioning, messaging pillars & tone-of-voice guide",
@@ -386,6 +402,8 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Content calendars, Reels & short-form video production, LinkedIn executive presence, and creator collaborations.",
     answerFirst:
       "Digital Coyotes manages end-to-end social media marketing and content production—spanning monthly content calendars, Instagram Reels, LinkedIn B2B authority, photography/video editing, and influencer partnerships for 50+ managed brand accounts.",
+    heroImage: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=1000&q=80&auto=format&fit=crop",
+    heroAlt: "Mirrorless camera production setup for social media storytelling",
     timelineGuide: "Strategy & first 30-day calendar ready in 7–10 days",
     deliverables: [
       "Monthly content strategy & platform-specific editorial calendar",
@@ -431,6 +449,8 @@ export const CORE_SERVICES: ServiceItem[] = [
     metaDescription: "Get SEO, AI Search (AEO), Meta & Google Ads, social content, email retention, and continuous website optimization under one coordinated retainer.",
     shortDesc: "Your whole marketing team in one retainer—combining SEO & AI Search, PPC, social media, email marketing, and landing page CRO.",
     answerFirst: "Digital 360 gives growing brands a complete cross-functional marketing pod—strategy, SEO & AI search, Meta & Google Ads, social content, email automation, and continuous website CRO—working as one coordinated team.",
+    heroImage: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1000&q=80&auto=format&fit=crop",
+    heroAlt: "Cross-functional growth marketing pod collaborating around strategy whiteboard",
     timelineGuide: "Full-stack onboarding & roadmap in 10 business days",
     deliverables: [
       "Dedicated strategist, designer, web developer & paid media lead",
@@ -476,6 +496,8 @@ export const CORE_SERVICES: ServiceItem[] = [
     metaDescription: "Turn one-time buyers and leads into repeat revenue with automated welcome flows, cart recovery, newsletters, and segmentation.",
     shortDesc: "Automated welcome series, abandoned-cart recovery, segmentation, and high-converting retention campaigns that lift customer LTV.",
     answerFirst: "Digital Coyotes designs, writes, and automates high-converting email marketing programs—covering Klaviyo, Mailchimp, and HubSpot welcome flows, abandoned-cart recovery, B2B lead nurture, and segmented promotional campaigns that bring customers back.",
+    heroImage: "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=1000&q=80&auto=format&fit=crop",
+    heroAlt: "Lifecycle email design layout and segmented CRM automation workspace",
     timelineGuide: "Core automated flows live within 14 days",
     deliverables: [
       "Email deliverability audit (SPF, DKIM, DMARC & list hygiene)",

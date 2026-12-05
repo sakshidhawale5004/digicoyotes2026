@@ -2,6 +2,8 @@ export interface CaseStudy {
   slug: string;
   client: string;
   logo: string;
+  coverImage: string;
+  coverAlt: string;
   industry: string;
   market: string;
   countryFlag: string;
@@ -27,6 +29,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "athena-global-logistics",
     client: "Athena Global Logistics",
     logo: "/THE DIGITAL COYOTES/athenagloballogistics.jpeg",
+    coverImage: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=1000&q=80&auto=format&fit=crop",
+    coverAlt: "International container port and freight cranes for global logistics trade lanes",
     industry: "Logistics & Freight",
     market: "India & UAE",
     countryFlag: "🇮🇳 / 🇦🇪",
@@ -60,6 +64,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "dermatiqua",
     client: "Dermatiqua",
     logo: "/THE DIGITAL COYOTES/dermatiqua-logo-v2-MPqXf_62.webp",
+    coverImage: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1000&q=80&auto=format&fit=crop",
+    coverAlt: "Clinical aesthetic skincare consultation and dermatology facial treatment",
     industry: "Health & Beauty",
     market: "India",
     countryFlag: "🇮🇳",
@@ -93,6 +99,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "trillium-real-estate",
     client: "Trillium Real Estate",
     logo: "/THE DIGITAL COYOTES/trillium.png",
+    coverImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&q=80&auto=format&fit=crop",
+    coverAlt: "Contemporary luxury residential architecture at golden hour",
     industry: "Real Estate",
     market: "Mumbai, India",
     countryFlag: "🇮🇳",
@@ -126,6 +134,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "shree-hospital",
     client: "Shree Hospital",
     logo: "/THE DIGITAL COYOTES/shreehospital.png",
+    coverImage: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1000&q=80&auto=format&fit=crop",
+    coverAlt: "Modern healthcare hospital corridor and clinical patient care facility",
     industry: "Healthcare & Hospitals",
     market: "Maharashtra, India",
     countryFlag: "🇮🇳",

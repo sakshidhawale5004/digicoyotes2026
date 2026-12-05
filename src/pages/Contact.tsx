@@ -61,6 +61,14 @@ const ContactPage = () => {
         secondaryCtaLink={l("/case-studies")}
         visual={
           <div className="rounded-3xl border border-border bg-white shadow-xl p-6 sm:p-7 space-y-5">
+            <div className="rounded-2xl overflow-hidden border border-border aspect-[16/9] bg-muted">
+              <img
+                src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1000&q=80&auto=format&fit=crop"
+                alt="Digital Coyotes senior strategy desk reviewing campaign architecture"
+                loading="eager"
+                className="w-full h-full object-cover"
+              />
+            </div>
             <div className="flex items-center justify-between border-b border-border pb-3">
               <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
                 <Globe className="w-4 h-4" /> Direct Strategy Desk

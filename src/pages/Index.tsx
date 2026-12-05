@@ -279,10 +279,19 @@ const Index = () => {
               <Link
                 key={cs.slug}
                 to={l(`/case-studies/${cs.slug}`)}
-                className="group rounded-3xl bg-white/95 border border-border p-7 flex flex-col justify-between hover:border-primary/50 hover:shadow-xl transition-all"
+                className="group rounded-3xl bg-white/95 border border-border overflow-hidden flex flex-col justify-between hover:border-primary/50 hover:shadow-xl transition-all"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-3 mb-6">
+                  <div className="aspect-[16/9] overflow-hidden border-b border-border bg-muted">
+                    <img
+                      src={cs.coverImage}
+                      alt={cs.coverAlt}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-7 pb-0">
+                    <div className="flex items-center justify-between gap-3 mb-6">
                     <div className="h-12 w-28 flex items-center">
                       <img
                         src={cs.logo}
@@ -304,11 +313,14 @@ const Index = () => {
                     {cs.client}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{cs.summary}</p>
+                  </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-border flex items-center justify-between text-sm font-semibold text-foreground group-hover:text-primary">
-                  <span>{t.sections.readCaseStudy}</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                <div className="px-7 pb-7">
+                  <div className="mt-6 pt-4 border-t border-border flex items-center justify-between text-sm font-semibold text-foreground group-hover:text-primary">
+                    <span>{t.sections.readCaseStudy}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </div>
                 </div>
               </Link>
             ))}
@@ -338,22 +350,34 @@ const Index = () => {
                 <Link
                   key={s.slug}
                   to={l(`/services/${s.slug}`)}
-                  className="group p-6 rounded-2xl border border-border bg-white/90 hover:bg-white hover:border-primary/50 hover:shadow-lg transition-all flex flex-col justify-between"
+                  className="group rounded-2xl border border-border bg-white/90 hover:bg-white hover:border-primary/50 hover:shadow-lg transition-all overflow-hidden flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary transition-colors">
-                      <Icon className="w-6 h-6 text-primary group-hover:text-white transition-colors" />
+                    <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-muted">
+                      <img
+                        src={s.heroImage}
+                        alt={s.heroAlt}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                      />
+                      <div className="absolute top-3 left-3 w-9 h-9 rounded-xl bg-white/95 backdrop-blur-sm border border-border/80 flex items-center justify-center shadow-sm group-hover:bg-primary group-hover:border-primary transition-colors">
+                        <Icon className="w-4 h-4 text-primary group-hover:text-white transition-colors" />
+                      </div>
                     </div>
-                    <h3 className="font-display text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                      {localized?.name ?? s.navName}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {localized?.desc ?? s.shortDesc}
-                    </p>
+                    <div className="p-5 pb-0">
+                      <h3 className="font-display text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                        {localized?.name ?? s.navName}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {localized?.desc ?? s.shortDesc}
+                      </p>
+                    </div>
                   </div>
-                  <div className="mt-5 pt-3 border-t border-border/80 flex items-center justify-between text-xs font-semibold text-foreground/80 group-hover:text-primary">
-                    <span>{localized?.tag ?? "Explore scope"}</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" />
+                  <div className="p-5 pt-0">
+                    <div className="mt-5 pt-3 border-t border-border/80 flex items-center justify-between text-xs font-semibold text-foreground/80 group-hover:text-primary">
+                      <span>{localized?.tag ?? "Explore scope"}</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </div>
                   </div>
                 </Link>
               );

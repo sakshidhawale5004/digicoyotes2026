@@ -61,7 +61,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     author: "Freya Hariya",
     authorRole: "Marketing Manager",
     authorBio: "Leads paid social, creative testing, and client campaign reporting across healthcare, skincare, and real estate accounts at Digital Coyotes.",
-    image: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800&q=80&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80&auto=format&fit=crop",
     tag: "Meta Ads",
     sections: [
       {
@@ -123,7 +123,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     author: "Darshani Raut",
     authorRole: "Senior Designer",
     authorBio: "Leads brand identity systems, UI layout, and client visual mockups at Digital Coyotes.",
-    image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&q=80&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80&auto=format&fit=crop",
     tag: "Branding",
     sections: [
       {

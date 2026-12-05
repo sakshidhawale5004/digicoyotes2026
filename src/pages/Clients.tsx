@@ -42,11 +42,20 @@ const ClientsPage = () => {
         secondaryCtaText="Read Case Studies"
         secondaryCtaLink="/case-studies"
         visual={
-          <div className="rounded-3xl border border-border bg-white shadow-xl p-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary mb-3">
-              Selected Partner Roster
-            </p>
-            <div className="grid grid-cols-3 gap-3">
+          <div className="rounded-3xl border border-border bg-white shadow-xl p-5 space-y-4">
+            <div className="rounded-2xl overflow-hidden border border-border aspect-[16/9] bg-muted">
+              <img
+                src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1200&q=80&auto=format&fit=crop"
+                alt="Cross-market growth strategy workshop with enterprise client leadership"
+                loading="eager"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary mb-3">
+                Selected Partner Roster
+              </p>
+              <div className="grid grid-cols-3 gap-3">
               {CLIENTS.slice(0, 6).map((client) => (
                 <div
                   key={client.name}
@@ -59,6 +68,7 @@ const ClientsPage = () => {
                   />
                 </div>
               ))}
+              </div>
             </div>
           </div>
         }

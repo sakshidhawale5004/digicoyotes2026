@@ -81,6 +81,15 @@ const CaseStudyDetail = () => {
             {study.summary}
           </p>
 
+          <div className="mt-8 rounded-3xl overflow-hidden border border-border shadow-sm h-56 sm:h-72 lg:h-80 bg-muted">
+            <img
+              src={study.coverImage}
+              alt={study.coverAlt}
+              loading="eager"
+              className="w-full h-full object-cover"
+            />
+          </div>
+
           <div className="grid sm:grid-cols-3 gap-5 mt-10">
             {study.results.map((r) => (
               <div key={r.label} className="p-6 rounded-2xl bg-white border border-border">

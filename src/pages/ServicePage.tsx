@@ -113,6 +113,14 @@ const ServicePage = () => {
 
             <div className="lg:col-span-5">
               <div className="rounded-3xl border border-border bg-white shadow-xl p-6 sm:p-7 space-y-4">
+                <div className="rounded-2xl overflow-hidden border border-border aspect-[16/9] bg-muted">
+                  <img
+                    src={service.heroImage}
+                    alt={service.heroAlt}
+                    loading="eager"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
                 <div className="flex items-center justify-between border-b border-border pb-3">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
                     Scope Blueprint

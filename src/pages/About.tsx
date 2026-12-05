@@ -151,19 +151,29 @@ const AboutPage = () => {
               Instead of locking clients into vague retainers, we pair fast websites, technical SEO/AEO, and disciplined Meta and Google Ads with transparent weekly reporting.
             </p>
           </div>
-          <div className="bg-gradient-orange rounded-3xl p-10 text-white">
-            <h3 className="font-display text-2xl font-bold mb-4">Our Operating Promise</h3>
-            <p className="leading-relaxed opacity-95 mb-6">
-              Every project ships with verified analytics tracking, mobile-first QA, and direct access to the specialists doing the work.
-            </p>
-            <div className="grid grid-cols-2 gap-4 mt-6">
-              <div className="bg-white/15 rounded-xl p-4 text-center">
-                <p className="font-display text-2xl font-bold">{SITE.stats.projectsCount}</p>
-                <p className="text-xs sm:text-sm opacity-90">Projects Delivered</p>
-              </div>
-              <div className="bg-white/15 rounded-xl p-4 text-center">
-                <p className="font-display text-2xl font-bold">{SITE.stats.brandDesigns}</p>
-                <p className="text-xs sm:text-sm opacity-90">Brand Identities</p>
+          <div className="space-y-6">
+            <div className="rounded-3xl overflow-hidden border border-border shadow-sm aspect-[16/10] bg-muted">
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80&auto=format&fit=crop"
+                alt="Digital Coyotes strategists, designers, and engineers collaborating in studio"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="bg-gradient-orange rounded-3xl p-10 text-white">
+              <h3 className="font-display text-2xl font-bold mb-4">Our Operating Promise</h3>
+              <p className="leading-relaxed opacity-95 mb-6">
+                Every project ships with verified analytics tracking, mobile-first QA, and direct access to the specialists doing the work.
+              </p>
+              <div className="grid grid-cols-2 gap-4 mt-6">
+                <div className="bg-white/15 rounded-xl p-4 text-center">
+                  <p className="font-display text-2xl font-bold">{SITE.stats.projectsCount}</p>
+                  <p className="text-xs sm:text-sm opacity-90">Projects Delivered</p>
+                </div>
+                <div className="bg-white/15 rounded-xl p-4 text-center">
+                  <p className="font-display text-2xl font-bold">{SITE.stats.brandDesigns}</p>
+                  <p className="text-xs sm:text-sm opacity-90">Brand Identities</p>
+                </div>
               </div>
             </div>
           </div>

@@ -155,16 +155,14 @@ const Navbar = () => {
         <div className="container mx-auto flex items-center justify-between h-20 px-4 sm:px-6 gap-3">
           <Link
             to={l("/")}
-            className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+            className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg py-1"
             aria-label="The Digital Coyotes Home"
           >
-            <div className="h-12 w-[152px] sm:w-[172px] overflow-hidden flex items-center justify-center">
-              <img
-                src="/LOGOFINAL.png"
-                alt="The Digital Coyotes"
-                className="w-[172px] h-[172px] max-w-none object-contain mix-blend-multiply"
-              />
-            </div>
+            <img
+              src="/LOGOFINAL.png"
+              alt="The Digital Coyotes"
+              className="h-10 sm:h-11 lg:h-12 w-auto object-contain"
+            />
           </Link>
 
           <div className="hidden xl:flex items-center gap-5">

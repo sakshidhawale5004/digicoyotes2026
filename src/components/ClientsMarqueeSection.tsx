@@ -21,20 +21,20 @@ const ClientsMarqueeSection = ({
   const loopTwo = [...rowTwo, ...rowTwo];
 
   return (
-    <section className="relative overflow-hidden py-20 md:py-28 min-h-[76vh] flex flex-col justify-center bg-[#0d1410] text-white">
-      {/* Dark botanical tropical foliage backdrop */}
+    <section className="relative overflow-hidden py-20 md:py-28 min-h-[76vh] flex flex-col justify-center bg-[#120b08] text-white">
+      {/* Dark warm botanical backdrop with subtle ember depth */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-0 bg-[radial-gradient(120%_120%_at_28%_16%,#27362f_0,#141a17_46%,#090c0a_100%)]"
+        className="absolute inset-0 z-0 bg-[radial-gradient(120%_120%_at_28%_16%,#331b11_0%,#170f0b_48%,#0a0706_100%)]"
       >
         <img
           src="https://images.unsplash.com/photo-1517174780709-7ea39b5ce33e?w=1800&q=80&auto=format&fit=crop"
           alt=""
           loading="lazy"
-          className="w-full h-full object-cover opacity-75"
+          className="w-full h-full object-cover opacity-55 mix-blend-luminosity"
         />
       </div>
-      <div aria-hidden="true" className="absolute inset-0 z-[1] bg-black/50" />
+      <div aria-hidden="true" className="absolute inset-0 z-[1] bg-black/45" />
 
       {/* Section Header */}
       <div className="container mx-auto px-6 md:px-14 relative z-10 mb-12 md:mb-16 flex items-end justify-between gap-6">

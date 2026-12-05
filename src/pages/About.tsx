@@ -252,8 +252,8 @@ const AboutPage = () => {
               </div>
             </div>
 
-            {/* Emerald Data Visual Card with Translucent Indicator Bars */}
-            <div className="aspect-[736/568] rounded-[14px] overflow-hidden bg-[#004422] relative shadow-sm">
+            {/* Warm Burnt-Orange Data Visual Card with Translucent Indicator Bars */}
+            <div className="aspect-[736/568] rounded-[14px] overflow-hidden bg-[#2b0f04] relative shadow-sm">
               <img
                 src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80&auto=format&fit=crop"
                 alt="Performance data analytics interface"
@@ -262,7 +262,7 @@ const AboutPage = () => {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(38,174,104,0.45),rgba(0,51,26,0.92))]"
+                className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,90,31,0.58),rgba(48,16,4,0.92))]"
               />
               <div
                 aria-hidden="true"
@@ -381,7 +381,7 @@ const AboutPage = () => {
                     <h3 className="font-display text-[22px] font-bold text-black text-center">
                       {step.heading}
                     </h3>
-                    <div className="bg-[#e6ebe3] rounded-[12px] p-6 flex flex-col gap-4 flex-1 justify-center text-center">
+                    <div className="bg-[#FFF1EA] rounded-[12px] p-6 flex flex-col gap-4 flex-1 justify-center text-center">
                       {step.items.map((line, i) => (
                         <div key={line} className="flex flex-col gap-4">
                           {i > 0 && (
@@ -482,7 +482,7 @@ const AboutPage = () => {
                   <span>{article.author}</span>
                 </div>
 
-                <h3 className="font-display text-base sm:text-[18px] font-normal leading-[1.55] text-[#111] group-hover:text-[#26ae68] transition-colors line-clamp-2">
+                <h3 className="font-display text-base sm:text-[18px] font-normal leading-[1.55] text-[#111] group-hover:text-[#ff5a1f] transition-colors line-clamp-2">
                   {article.title}
                 </h3>
 
@@ -543,7 +543,7 @@ const AboutPage = () => {
               <div className="bg-white rounded-[18px] p-7 sm:p-10 lg:p-12 text-black flex flex-col justify-center">
                 {submitted ? (
                   <div className="text-center py-10 space-y-4">
-                    <div className="w-12 h-12 rounded-full bg-[#e6ebe3] text-[#26ae68] flex items-center justify-center mx-auto">
+                    <div className="w-12 h-12 rounded-full bg-[#FFF1EA] text-[#ff5a1f] flex items-center justify-center mx-auto">
                       <CheckCircle2 className="w-6 h-6" />
                     </div>
                     <h3 className="font-display text-2xl font-medium text-black">
@@ -558,7 +558,7 @@ const AboutPage = () => {
                         setSubmitted(false);
                         setFormState({ name: "", email: "", phone: "", message: "" });
                       }}
-                      className="text-xs font-semibold text-[#26ae68] hover:underline"
+                      className="text-xs font-semibold text-[#ff5a1f] hover:underline"
                     >
                       Send another message
                     </button>
@@ -576,7 +576,7 @@ const AboutPage = () => {
                         placeholder="Name *"
                         value={formState.name}
                         onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                        className="w-full bg-transparent border-0 border-b border-black/20 focus:border-[#26ae68] focus:outline-none py-3 text-sm text-black placeholder:text-black/45 transition-colors"
+                        className="w-full bg-transparent border-0 border-b border-black/20 focus:border-[#ff5a1f] focus:outline-none py-3 text-sm text-black placeholder:text-black/45 transition-colors"
                       />
                     </div>
                     <div>
@@ -590,7 +590,7 @@ const AboutPage = () => {
                         placeholder="Email ID *"
                         value={formState.email}
                         onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                        className="w-full bg-transparent border-0 border-b border-black/20 focus:border-[#26ae68] focus:outline-none py-3 text-sm text-black placeholder:text-black/45 transition-colors"
+                        className="w-full bg-transparent border-0 border-b border-black/20 focus:border-[#ff5a1f] focus:outline-none py-3 text-sm text-black placeholder:text-black/45 transition-colors"
                       />
                     </div>
                     <div>
@@ -604,7 +604,7 @@ const AboutPage = () => {
                         placeholder="Phone Number *"
                         value={formState.phone}
                         onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
-                        className="w-full bg-transparent border-0 border-b border-black/20 focus:border-[#26ae68] focus:outline-none py-3 text-sm text-black placeholder:text-black/45 transition-colors"
+                        className="w-full bg-transparent border-0 border-b border-black/20 focus:border-[#ff5a1f] focus:outline-none py-3 text-sm text-black placeholder:text-black/45 transition-colors"
                       />
                     </div>
                     <div>
@@ -617,14 +617,14 @@ const AboutPage = () => {
                         placeholder="Your Message"
                         value={formState.message}
                         onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                        className="w-full bg-transparent border-0 border-b border-black/20 focus:border-[#26ae68] focus:outline-none py-3 text-sm text-black placeholder:text-black/45 transition-colors resize-none"
+                        className="w-full bg-transparent border-0 border-b border-black/20 focus:border-[#ff5a1f] focus:outline-none py-3 text-sm text-black placeholder:text-black/45 transition-colors resize-none"
                       />
                     </div>
 
                     <div className="pt-2">
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-2.5 rounded-full bg-[#0a0a0a] hover:bg-[#26ae68] text-white px-7 py-3.5 text-sm font-semibold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2.5 rounded-full bg-[#0a0a0a] hover:bg-[#ff5a1f] text-white px-7 py-3.5 text-sm font-semibold transition-colors cursor-pointer"
                       >
                         <span>Send To Us</span>
                         <Send className="w-4 h-4" />

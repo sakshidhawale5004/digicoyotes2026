@@ -47,13 +47,11 @@ export default function Loader({
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex flex-col items-center"
           >
-            <div className="bg-white rounded-2xl px-6 h-20 w-[230px] sm:w-[250px] overflow-hidden flex items-center justify-center shadow-[0_18px_45px_-12px_rgba(255,90,31,0.4)]">
-              <img
-                src="/LOGOFINAL.png"
-                alt="The Digital Coyotes"
-                className="w-[210px] h-[210px] max-w-none object-contain"
-              />
-            </div>
+            <img
+              src="/LOGOFINAL-white.png"
+              alt="The Digital Coyotes"
+              className="h-14 sm:h-16 md:h-20 w-auto object-contain drop-shadow-[0_12px_30px_rgba(255,90,31,0.35)]"
+            />
             <p className="mt-4 font-display text-[10px] md:text-[11px] font-medium tracking-[0.28em] uppercase text-white/55">
               Mumbai · Dubai · London · New York
             </p>

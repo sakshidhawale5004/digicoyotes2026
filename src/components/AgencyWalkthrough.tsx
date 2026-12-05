@@ -44,7 +44,7 @@ const StepIllustration = ({ stepNum }: { stepNum: string }) => {
           <line x1="48" y1="54" x2="112" y2="54" stroke="#0a0a0a" strokeWidth="1.4" />
           <line x1="48" y1="70" x2="96" y2="70" stroke="#0a0a0a" strokeWidth="1.2" />
           <line x1="48" y1="86" x2="84" y2="86" stroke="#0a0a0a" strokeWidth="1.2" />
-          <circle cx="148" cy="110" r="34" stroke="#0a0a0a" strokeWidth="1.6" fill="#26ae68" />
+          <circle cx="148" cy="110" r="34" stroke="#0a0a0a" strokeWidth="1.6" fill="#ff5a1f" />
           <circle cx="148" cy="110" r="22" stroke="#0a0a0a" strokeWidth="1.2" strokeDasharray="3 3" />
           <line x1="172" y1="134" x2="202" y2="164" stroke="#0a0a0a" strokeWidth="2.4" strokeLinecap="round" />
           <circle cx="52" cy="148" r="7" stroke="#0a0a0a" strokeWidth="1.2" />
@@ -99,7 +99,7 @@ const StepIllustration = ({ stepNum }: { stepNum: string }) => {
           <circle cx="118" cy="68" r="14" stroke="#0a0a0a" strokeWidth="1.6" />
           <path d="M106 64 C110 56, 126 56, 130 64" stroke="#0a0a0a" strokeWidth="1.4" />
           <path d="M90 108 C92 90, 144 90, 146 108" stroke="#0a0a0a" strokeWidth="1.6" />
-          <path d="M74 108 L142 108 L152 146 L82 146 Z" fill="#26ae68" stroke="#0a0a0a" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M74 108 L142 108 L152 146 L82 146 Z" fill="#ff5a1f" stroke="#0a0a0a" strokeWidth="1.6" strokeLinejoin="round" />
           <path d="M58 146 L166 146 L176 154 L48 154 Z" stroke="#0a0a0a" strokeWidth="1.4" strokeLinejoin="round" />
           {/* Bottom curve ribbon */}
           <path d="M52 162 Q120 184 188 158" stroke="#0a0a0a" strokeWidth="1.5" strokeLinecap="round" />
@@ -157,7 +157,7 @@ const AgencyWalkthrough = () => {
               onMouseLeave={() => setHoveredIdx(null)}
               aria-pressed={isCurrent}
               className={`relative flex-1 min-w-0 min-h-[380px] sm:min-h-[460px] lg:h-[580px] rounded-[12px] p-7 text-left overflow-hidden cursor-pointer flex flex-col justify-end transition-colors duration-500 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                isCurrent ? "bg-[#26ae68]" : "bg-[#1a1a1d] hover:bg-[#222226]"
+                isCurrent ? "bg-[#ff5a1f]" : "bg-[#1a1a1d] hover:bg-[#222226]"
               }`}
             >
               {/* Oversized Thin Numeral — slides across edges just like phitany.com */}

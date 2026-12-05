@@ -42,13 +42,13 @@ const Footer = () => {
 
       <div className="container mx-auto px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
-          <div className="inline-flex items-center justify-center bg-white rounded-xl px-3 h-14 w-[184px] overflow-hidden mb-4 shadow-sm">
+          <Link to={l("/")} className="inline-block mb-4" aria-label="The Digital Coyotes Home">
             <img
-              src="/LOGOFINAL.png"
+              src="/LOGOFINAL-white.png"
               alt="The Digital Coyotes"
-              className="w-[164px] h-[164px] max-w-none object-contain"
+              className="h-11 sm:h-12 w-auto object-contain"
             />
-          </div>
+          </Link>
           <p className="text-white/70 text-sm leading-relaxed mb-5">{t.footer.tagline}</p>
           <div className="flex gap-3 mb-5">
             <a

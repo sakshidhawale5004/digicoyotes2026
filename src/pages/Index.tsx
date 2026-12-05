@@ -15,6 +15,8 @@ import { SITE } from "@/data/site";
 import { CASE_STUDIES } from "@/data/caseStudies";
 import AgencyWalkthrough from "@/components/AgencyWalkthrough";
 import AtomicServicesShowcase from "@/components/AtomicServicesShowcase";
+import ApproachSection from "@/components/ApproachSection";
+import CaseStudyCard from "@/components/CaseStudyCard";
 import ClientsMarqueeSection from "@/components/ClientsMarqueeSection";
 import { useLocale } from "@/lib/locale";
 
@@ -53,7 +55,7 @@ const Index = () => {
         schemas={[buildOrganizationSchema(), buildFaqSchema(t.faqs)]}
       />
 
-      {/* 1. Hero — Full-bleed dark architectural background video with editorial typography */}
+      {/* 1. Hero — Full-bleed dark architectural background video */}
       <section className="relative min-h-[86vh] flex flex-col justify-between bg-[#090808] text-white pt-8 pb-12 md:pt-12 md:pb-16 overflow-hidden border-b border-white/10">
         <video
           src="/5657af743257c466354ddac1b85c3386.mp4"
@@ -154,7 +156,7 @@ const Index = () => {
       </section>
 
       {/* 2. Proof Metrics Bar */}
-      <section className="py-10 md:py-12 bg-white/80 backdrop-blur-[3px] border-b border-border/80">
+      <section className="py-10 md:py-12 bg-white/85 backdrop-blur-[3px] border-b border-border/80">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
             <div className="p-6 rounded-2xl bg-[#f8f7f5]/90 border border-border">
@@ -196,92 +198,67 @@ const Index = () => {
         </div>
       </section>
 
-      {/* 3. Trusted by growing brands — Dark botanical dual-marquee with large full-color logos (3rd ss) */}
+      {/* 3. Trusted by growing brands — Warm dark botanical dual marquee with large colored logos */}
       <ClientsMarqueeSection
         title="Clients"
         subtitle={t.proof.trustedBy}
       />
 
-      {/* 4. Featured Case Studies */}
-      <section className="py-20 bg-white/75 backdrop-blur-[3px]">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+      {/* 4. Featured Case Studies — Atomic Digital Marketing 1 + 2 Premium Dark Card Showcase */}
+      <section className="py-16 md:py-24 bg-[#FFF7F3]/85 backdrop-blur-[3px]">
+        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-14 gap-6">
             <div>
               <p className="section-label mb-3">{t.sections.caseStudiesEyebrow}</p>
-              <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground">
-                {t.sections.caseStudiesTitle}{" "}
-                <span className="text-gradient-orange">{t.sections.caseStudiesHighlight}</span>
+              <h2 className="font-display font-bold text-4xl sm:text-5xl md:text-[64px] leading-[1.06] tracking-tight text-[#FC6D3A]">
+                Featured Case Studies
               </h2>
+              <p className="mt-3 text-sm sm:text-base text-muted-foreground max-w-xl">
+                {t.sections.caseStudiesTitle} {t.sections.caseStudiesHighlight} across B2B logistics, dermatology, real estate, and healthcare.
+              </p>
             </div>
             <Link
               to={l("/case-studies")}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#1F1E1E] hover:text-[#FC6D3A] transition-colors shrink-0"
             >
               {t.sections.viewAllCaseStudies} <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-7">
-            {CASE_STUDIES.slice(0, 3).map((cs) => (
-              <Link
-                key={cs.slug}
-                to={l(`/case-studies/${cs.slug}`)}
-                className="group rounded-3xl bg-white/95 border border-border overflow-hidden flex flex-col justify-between hover:border-primary/50 hover:shadow-xl transition-all"
-              >
-                <div>
-                  <div className="aspect-[16/9] overflow-hidden border-b border-border bg-muted">
-                    <img
-                      src={cs.coverImage}
-                      alt={cs.coverAlt}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-7 pb-0">
-                    <div className="flex items-center justify-between gap-3 mb-6">
-                      <div className="h-12 w-28 flex items-center">
-                        <img
-                          src={cs.logo}
-                          alt={cs.client}
-                          className="max-h-10 max-w-full object-contain mix-blend-multiply"
-                          loading="lazy"
-                        />
-                      </div>
-                      <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#f8f7f5] border border-border text-foreground/80">
-                        {cs.countryFlag} {cs.industry}
-                      </span>
-                    </div>
+          {/* 1 Full-Width Showcase + 2-Column Row */}
+          <div className="space-y-6">
+            {CASE_STUDIES[0] && (
+              <CaseStudyCard study={CASE_STUDIES[0]} featuredWide showHoverCta />
+            )}
 
-                    <p className="font-display text-4xl font-bold text-primary mb-1" dir="ltr">
-                      {cs.headlineMetric}
-                    </p>
-                    <p className="text-sm font-semibold text-foreground mb-4">{cs.headlineLabel}</p>
-                    <h3 className="font-display text-xl font-bold text-foreground group-hover:text-primary transition-colors mb-2">
-                      {cs.client}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{cs.summary}</p>
-                  </div>
-                </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {CASE_STUDIES.slice(1, 3).map((cs) => (
+                <CaseStudyCard key={cs.slug} study={cs} showHoverCta />
+              ))}
+            </div>
+          </div>
 
-                <div className="px-7 pb-7">
-                  <div className="mt-6 pt-4 border-t border-border flex items-center justify-between text-sm font-semibold text-foreground group-hover:text-primary">
-                    <span>{t.sections.readCaseStudy}</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </div>
-                </div>
-              </Link>
-            ))}
+          <div className="mt-10 md:mt-12 text-center">
+            <Link
+              to={l("/case-studies")}
+              className="inline-flex items-center justify-center px-8 py-4 rounded-[3px] bg-[#1F1E1E] hover:bg-[#FC6D3A] text-white font-bold text-sm transition-colors"
+            >
+              View All Projects
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* 5. Services Showcase — Atomic Digital Marketing style stacked layout (2nd ss) */}
+      {/* 5. Services Showcase — 6 Stacked Orange/Peach Slides */}
       <AtomicServicesShowcase />
 
-      {/* 6. Channel Workflow — Phitany 5-Card Interactive Process Strip (1st ss) */}
+      {/* 6. The Digital Coyotes Approach — Tilted 4-Card Interactive Deck (3rd ss) */}
+      <ApproachSection />
+
+      {/* 7. Channel Workflow — 5-Card Interactive Orange Strip (2nd ss) */}
       <AgencyWalkthrough />
 
-      {/* 7. FAQ */}
+      {/* 8. FAQ */}
       <section className="py-20 bg-[#f8f7f5]/90 backdrop-blur-[4px] border-t border-border/80">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="text-center mb-12">

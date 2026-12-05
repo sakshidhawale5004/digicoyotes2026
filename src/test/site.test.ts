@@ -84,6 +84,7 @@ describe("Digital Coyotes SEO, Localization & Content Integrity", () => {
     const home = render("/");
     expect(home.html).toContain("How each channel moves from audit to measurable pipeline");
     expect(home.html).toContain("Websites &amp; Apps");
+    expect(home.html).toContain("The Digital Coyotes Approach");
     expect(home.html).toContain("Trusted by growing brands across industries");
     expect(home.html).not.toContain("What actually changes inside a Digital Coyotes build");
     expect(home.html).not.toMatch(/₹25,000|₹45,000|\$350|\$650|AED 1,300|AED 2,400|Estimated Budget/i);
@@ -102,7 +103,18 @@ describe("Digital Coyotes SEO, Localization & Content Integrity", () => {
     expect(contactPage.html).not.toContain("Estimated Budget");
 
     const caseStudies = render("/case-studies");
-    expect(caseStudies.html).not.toMatch(/₹|AED|USD|\$[0-9]/i);
+    expect(caseStudies.html).toContain("Digital marketing case studies");
+    expect(caseStudies.html).not.toMatch(/₹|AED|USD|\$[0-9]|Estimated Budget/i);
+
+    const insightsPage = render("/insights");
+    expect(insightsPage.html).toContain("Latest Thinking, Insights and News from Digital Coyotes");
+    expect(insightsPage.html).toContain("Further Articles");
+    expect(insightsPage.html).not.toMatch(/₹|AED|USD|\$[0-9]|Estimated Budget/i);
+
+    const clientsPage = render("/clients");
+    expect(clientsPage.html).toContain("Brands that grow with Digital Coyotes");
+    expect(clientsPage.html).toContain("Inside our flagship client engagements");
+    expect(clientsPage.html).not.toMatch(/₹|AED|USD|\$[0-9]|Estimated Budget/i);
 
     const dermatiqua = render("/case-studies/dermatiqua");
     expect(dermatiqua.html).not.toMatch(/₹|AED|USD|\$[0-9]/i);

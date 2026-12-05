@@ -11,7 +11,13 @@ import { Link } from "react-router-dom";
 import { SITE } from "@/data/site";
 import { useLocale } from "@/lib/locale";
 
-const Layout = ({ children }: { children: React.ReactNode }) => {
+const Layout = ({
+  children,
+  noMainTopPadding = false,
+}: {
+  children: React.ReactNode;
+  noMainTopPadding?: boolean;
+}) => {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const { t, l } = useLocale();
 
@@ -27,7 +33,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       <ScrollProgressBar />
       <CustomCursor />
       <Navbar />
-      <main className="relative z-10 flex-1 pt-20">{children}</main>
+      <main className={`relative z-10 flex-1 ${noMainTopPadding ? "" : "pt-20"}`}>{children}</main>
       <Footer />
       <CookieBanner />
       <Chatbot />

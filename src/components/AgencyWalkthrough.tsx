@@ -1,260 +1,204 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { useLocale } from "@/lib/locale";
 
-interface PlaybookScenario {
-  id: string;
-  tabLabel: string;
-  channel: string;
-  clientExample: string;
-  challengeTitle: string;
-  challengeText: string;
-  executionTitle: string;
-  executionText: string;
-  outcomeTitle: string;
-  outcomeText: string;
-  highlights: string[];
-  metricBadge: string;
-  serviceSlug: string;
+interface ProcessStep {
+  num: string;
+  title: string;
+  desc: string;
 }
 
-const PLAYBOOKS: PlaybookScenario[] = [
+const STEPS: ProcessStep[] = [
   {
-    id: "seo-aeo",
-    tabLabel: "01 Search & AI Visibility",
-    channel: "SEO & AEO",
-    clientExample: "Athena Global Logistics · B2B",
-    challengeTitle: "High-margin trade lanes buried behind thin brochure pages",
-    challengeText:
-      "Prospects searching for air cargo, sea freight, and UAE–India customs clearance landed on a single generic services list with slow load times and no structured schema.",
-    executionTitle: "Corridor landing architecture + structured entities",
-    executionText:
-      "We built dedicated pages per trade corridor, paired concise buyer answers with Service & Organization schema, and aligned Google Business Profile citations across regions.",
-    outcomeTitle: "18+ commercial keywords in Google Top 10",
-    outcomeText:
-      "Organic search shifted from branded lookups to commercial freight inquiries, lifting qualified B2B quote requests by +145% within 90 days.",
-    highlights: ["Trade-lane landing pages", "Structured JSON-LD entities", "Local & international GBP sync"],
-    metricBadge: "+145% B2B Inquiries",
-    serviceSlug: "seo",
+    num: "01",
+    title: "Discover",
+    desc: "We audit search demand, site speed, and funnel gaps thoroughly.",
   },
   {
-    id: "meta-ads",
-    tabLabel: "02 Meta Reels & WhatsApp",
-    channel: "PAID SOCIAL",
-    clientExample: "Dermatiqua · Health & Beauty",
-    challengeTitle: "Rising CPL when cold social clicks hit generic product pages",
-    challengeText:
-      "Broad interest targeting sent cold shoppers straight to static pages without addressing skincare objections, pushing ad frequency above 3.5 and raising acquisition costs.",
-    executionTitle: "Educational Reels matrix + Click-to-WhatsApp routing",
-    executionText:
-      "We paired short ingredient-education Reels with Conversions API tracking and direct WhatsApp consultation routing, rotating fresh creative hooks every two weeks.",
-    outcomeTitle: "290 WhatsApp consultation chats in 60 days",
-    outcomeText:
-      "Generated 290 direct consultation chats and 88 qualified leads across 185,002 campaign impressions while keeping average frequency healthy at 3.29.",
-    highlights: ["3-angle Reels creative sprints", "Meta Pixel + CAPI verified", "WhatsApp consultation funnel"],
-    metricBadge: "290 Chats / 60d",
-    serviceSlug: "meta-ads",
+    num: "02",
+    title: "Analysis",
+    desc: "Structured competitor benchmarks and conversion data guide priorities.",
   },
   {
-    id: "google-ppc",
-    tabLabel: "03 High-Intent Google Ads",
-    channel: "SEARCH PPC",
-    clientExample: "Trillium Real Estate · Mumbai",
-    challengeTitle: "Search spend leaking into portal-style research clicks",
-    challengeText:
-      "Broad keywords drew renters and casual browsers alongside serious homebuyers, driving up cost per inquiry while sales teams spent hours chasing low-intent leads.",
-    executionTitle: "Exact-match intent clusters + pre-qualification steps",
-    executionText:
-      "Restructured Google Search around locality and configuration intent with strict negative keyword hygiene, sending traffic to fast project microsites with qualifying questions.",
-    outcomeTitle: "3.1x lift in lead-to-site-visit conversion",
-    outcomeText:
-      "Cut cost per qualified site visit by 38% across 420+ verified inquiries by matching ad copy directly to floor plans, connectivity, and instant visit scheduling.",
-    highlights: ["Weekly search-term pruning", "Configuration qualifier steps", "Enhanced conversion tracking"],
-    metricBadge: "3.1x Visit Rate",
-    serviceSlug: "google-ads",
+    num: "03",
+    title: "Strategy",
+    desc: "Coordinated web, SEO/AEO, and ad roadmaps tailored to pipeline goals.",
   },
   {
-    id: "web-cro",
-    tabLabel: "04 Conversion Web Builds",
-    channel: "WEB & UX",
-    clientExample: "Shree Hospital · Healthcare",
-    challengeTitle: "Patients struggling to book specialists on mobile",
-    challengeText:
-      "Legacy hospital pages hid doctor schedules inside PDFs and took over 5 seconds to load on cellular connections, causing mobile visitors to drop off before calling.",
-    executionTitle: "Department-first mobile architecture & tap-to-book UX",
-    executionText:
-      "Engineered lightweight department pages with visible doctor timings, local map embeds, and persistent mobile Call / WhatsApp appointment triggers.",
-    outcomeTitle: "2.4x monthly patient appointment calls",
-    outcomeText:
-      "Sub-2-second page loads paired with local specialty SEO propelled Shree Hospital into Top 3 local map pack rankings across core treatments.",
-    highlights: ["Sub-2s mobile performance", "Doctor schedule UX cards", "One-tap WhatsApp & call"],
-    metricBadge: "2.4x Patient Calls",
-    serviceSlug: "website-design",
+    num: "04",
+    title: "Execution",
+    desc: "Precise builds with transparent communication.",
   },
   {
-    id: "brand-system",
-    tabLabel: "05 Brand Systems",
-    channel: "IDENTITY",
-    clientExample: "ORRO & CRUST · Consumer & Tech",
-    challengeTitle: "Fragmented visual identity across packaging, web & social",
-    challengeText:
-      "Growing brands expanding into retail and international buyers often outgrow early ad-hoc logos, leaving decks, storefronts, and packaging feeling disconnected.",
-    executionTitle: "Cohesive mark suites, typography & packaging kits",
-    executionText:
-      "We crafted responsive vector logo systems, defined clear colour and type hierarchies, and delivered ready-to-use social, deck, and packaging templates.",
-    outcomeTitle: "60+ brand identity systems launched",
-    outcomeText:
-      "Unified brand expression across storefronts, pitch materials, and ad creatives helps products command immediate credibility with retail buyers and consumers.",
-    highlights: ["Vector logo & monogram suite", "Packaging & deck collateral", "Brand guidelines handover"],
-    metricBadge: "60+ Brand Launches",
-    serviceSlug: "branding",
-  },
-  {
-    id: "email-retention",
-    tabLabel: "06 Retention & Email",
-    channel: "LIFECYCLE",
-    clientExample: "D2C & B2B Retention Flows",
-    challengeTitle: "Paying repeatedly on ads to re-acquire past customers",
-    challengeText:
-      "Brands generating steady paid traffic often leave repeat orders and stalled inquiries on the table when welcome, cart-recovery, and post-consult emails are missing.",
-    executionTitle: "Automated Klaviyo & CRM lifecycle sequences",
-    executionText:
-      "Configured SPF/DKIM/DMARC authentication, cleaned subscriber lists, and launched segmented welcome, cart-recovery, and replenishment flows.",
-    outcomeTitle: "Compounding repeat order revenue",
-    outcomeText:
-      "Automated flows convert warm subscribers and past buyers at minimal marginal cost while keeping primary-inbox deliverability strong.",
-    highlights: ["Domain deliverability setup", "Cart & browse recovery", "Segmented win-back flows"],
-    metricBadge: "Higher Repeat LTV",
-    serviceSlug: "email-marketing",
+    num: "05",
+    title: "Optimisation",
+    desc: "Continuous CRO experiments, creative refreshes, and reporting.",
   },
 ];
 
+const StepIllustration = ({ stepNum }: { stepNum: string }) => {
+  switch (stepNum) {
+    case "01":
+      return (
+        <svg viewBox="0 0 240 200" fill="none" className="w-full h-full">
+          <rect x="34" y="34" width="110" height="82" rx="8" stroke="#0a0a0a" strokeWidth="1.4" />
+          <line x1="48" y1="54" x2="112" y2="54" stroke="#0a0a0a" strokeWidth="1.4" />
+          <line x1="48" y1="70" x2="96" y2="70" stroke="#0a0a0a" strokeWidth="1.2" />
+          <line x1="48" y1="86" x2="84" y2="86" stroke="#0a0a0a" strokeWidth="1.2" />
+          <circle cx="148" cy="110" r="34" stroke="#0a0a0a" strokeWidth="1.6" fill="#26ae68" />
+          <circle cx="148" cy="110" r="22" stroke="#0a0a0a" strokeWidth="1.2" strokeDasharray="3 3" />
+          <line x1="172" y1="134" x2="202" y2="164" stroke="#0a0a0a" strokeWidth="2.4" strokeLinecap="round" />
+          <circle cx="52" cy="148" r="7" stroke="#0a0a0a" strokeWidth="1.2" />
+          <circle cx="186" cy="46" r="5" stroke="#0a0a0a" strokeWidth="1.2" />
+        </svg>
+      );
+    case "02":
+      return (
+        <svg viewBox="0 0 240 200" fill="none" className="w-full h-full">
+          <rect x="32" y="36" width="176" height="122" rx="10" stroke="#0a0a0a" strokeWidth="1.5" />
+          <line x1="32" y1="62" x2="208" y2="62" stroke="#0a0a0a" strokeWidth="1.2" />
+          <rect x="52" y="106" width="22" height="36" rx="3" stroke="#0a0a0a" strokeWidth="1.4" />
+          <rect x="86" y="88" width="22" height="54" rx="3" stroke="#0a0a0a" strokeWidth="1.4" />
+          <rect x="120" y="96" width="22" height="46" rx="3" stroke="#0a0a0a" strokeWidth="1.4" />
+          <rect x="154" y="76" width="22" height="66" rx="3" stroke="#0a0a0a" strokeWidth="1.4" />
+          <path d="M56 84 L96 72 L130 82 L166 68" stroke="#0a0a0a" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="56" cy="84" r="3" fill="#0a0a0a" />
+          <circle cx="96" cy="72" r="3" fill="#0a0a0a" />
+          <circle cx="130" cy="82" r="3" fill="#0a0a0a" />
+          <circle cx="166" cy="68" r="3" fill="#0a0a0a" />
+        </svg>
+      );
+    case "03":
+      return (
+        <svg viewBox="0 0 240 200" fill="none" className="w-full h-full">
+          <circle cx="62" cy="64" r="16" stroke="#0a0a0a" strokeWidth="1.5" />
+          <circle cx="176" cy="56" r="14" stroke="#0a0a0a" strokeWidth="1.5" />
+          <circle cx="120" cy="142" r="20" stroke="#0a0a0a" strokeWidth="1.5" />
+          <rect x="102" y="42" width="38" height="28" rx="5" stroke="#0a0a0a" strokeWidth="1.4" />
+          <path d="M77 72 L106 126" stroke="#0a0a0a" strokeWidth="1.4" strokeDasharray="4 4" />
+          <path d="M165 68 L134 126" stroke="#0a0a0a" strokeWidth="1.4" />
+          <path d="M78 60 L102 56" stroke="#0a0a0a" strokeWidth="1.3" />
+          <path d="M140 56 L162 56" stroke="#0a0a0a" strokeWidth="1.3" />
+          <path d="M113 142 L119 148 L129 136" stroke="#0a0a0a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "04":
+      return (
+        <svg viewBox="0 0 240 200" fill="none" className="w-full h-full">
+          {/* Left floating UI wireframe */}
+          <path d="M26 42 L82 28 L86 80 L32 90 Z" stroke="#0a0a0a" strokeWidth="1.3" />
+          <rect x="38" y="48" width="18" height="10" rx="2" stroke="#0a0a0a" strokeWidth="1.1" />
+          <circle cx="68" cy="48" r="5" stroke="#0a0a0a" strokeWidth="1.1" />
+          {/* Top-right floating wireframe with code brackets */}
+          <path d="M150 30 L212 42 L206 94 L144 82 Z" stroke="#0a0a0a" strokeWidth="1.3" />
+          <line x1="156" y1="54" x2="196" y2="60" stroke="#0a0a0a" strokeWidth="1.1" />
+          <circle cx="176" cy="74" r="4" stroke="#0a0a0a" strokeWidth="1.1" />
+          {/* Code tag chip */}
+          <circle cx="122" cy="36" r="12" stroke="#0a0a0a" strokeWidth="1.2" />
+          <path d="M117 36 L120 33 M117 36 L120 39 M127 36 L124 33 M127 36 L124 39" stroke="#0a0a0a" strokeWidth="1.2" strokeLinecap="round" />
+          {/* Developer bust & laptop matching 1st ss */}
+          <circle cx="118" cy="68" r="14" stroke="#0a0a0a" strokeWidth="1.6" />
+          <path d="M106 64 C110 56, 126 56, 130 64" stroke="#0a0a0a" strokeWidth="1.4" />
+          <path d="M90 108 C92 90, 144 90, 146 108" stroke="#0a0a0a" strokeWidth="1.6" />
+          <path d="M74 108 L142 108 L152 146 L82 146 Z" fill="#26ae68" stroke="#0a0a0a" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M58 146 L166 146 L176 154 L48 154 Z" stroke="#0a0a0a" strokeWidth="1.4" strokeLinejoin="round" />
+          {/* Bottom curve ribbon */}
+          <path d="M52 162 Q120 184 188 158" stroke="#0a0a0a" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M62 170 Q120 190 178 166" stroke="#0a0a0a" strokeWidth="1.1" strokeLinecap="round" />
+        </svg>
+      );
+    case "05":
+    default:
+      return (
+        <svg viewBox="0 0 240 200" fill="none" className="w-full h-full">
+          <circle cx="120" cy="96" r="48" stroke="#0a0a0a" strokeWidth="1.5" strokeDasharray="6 5" />
+          <circle cx="120" cy="96" r="30" stroke="#0a0a0a" strokeWidth="1.5" />
+          <path d="M98 110 L114 94 L126 104 L144 80" stroke="#0a0a0a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M134 80 L144 80 L144 90" stroke="#0a0a0a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M120 34 L120 48 M120 144 L120 158 M58 96 L72 96 M168 96 L182 96" stroke="#0a0a0a" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      );
+  }
+};
+
 const AgencyWalkthrough = () => {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const { locale, l } = useLocale();
+  const [activeIdx, setActiveIdx] = useState(3);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const { locale } = useLocale();
   const isArabic = locale === "ar-ae";
 
-  const current = PLAYBOOKS[activeIdx];
+  const visibleActiveIdx = hoveredIdx !== null ? hoveredIdx : activeIdx;
 
   return (
-    <section className="py-20 bg-[#0a0a0a]/80 backdrop-blur-md text-white border-y border-white/10">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/10 mb-8">
-          <span className="mono-label text-primary">
-            {isArabic ? "منهجية التنفيذ عبر القنوات" : "EXECUTION PLAYBOOKS"}
-          </span>
-          <span className="mono-label text-white/55">
-            {isArabic ? "٦ مسارات نمو" : "06 CORE DISCIPLINES"}
-          </span>
-        </div>
+    <section className="py-16 md:py-24 bg-[#f5f5f5]">
+      <div className="container mx-auto px-6 mb-12 md:mb-14 text-center">
+        <p className="section-label mb-3">
+          {isArabic ? "منهجية التنفيذ عبر القنوات" : "THE PROCESS"}
+        </p>
+        <h2 className="font-display font-normal text-3xl sm:text-5xl md:text-[56px] leading-[1.12] tracking-[-0.015em] text-black max-w-4xl mx-auto">
+          {isArabic
+            ? "كيف نحول التشخيص التسويقي إلى نتائج قابلة للقياس"
+            : "How each channel moves from audit to measurable pipeline"}
+        </h2>
+        <p className="mt-3 text-base text-black/45">
+          {isArabic ? "كيف نخطط وننفذ كل مشروع" : "How we plan and execute every channel"}
+        </p>
+      </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div className="max-w-3xl">
-            <h2 className="font-display text-3xl md:text-5xl font-bold leading-tight">
-              {isArabic
-                ? "كيف نحول التشخيص التسويقي إلى نتائج قابلة للقياس"
-                : "How each channel moves from audit to measurable pipeline"}
-            </h2>
-            <p className="text-white/70 mt-3 text-base max-w-2xl">
-              {isArabic
-                ? "اختر التخصص للاطلاع على التحدي الفعلي، طريقة التنفيذ، والأثر المحقق."
-                : "Select a channel below to inspect the real bottleneck we diagnose, the execution steps we ship, and the outcome tracked."}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3 shrink-0" dir="ltr">
+      {/* Phitany 5-Card Interactive Workflow Strip (1st ss) */}
+      <div className="flex flex-col lg:flex-row gap-2.5 px-3 sm:px-2.5">
+        {STEPS.map((step, idx) => {
+          const isCurrent = visibleActiveIdx === idx;
+          return (
             <button
+              key={step.num}
               type="button"
-              onClick={() => setActiveIdx((i) => (i - 1 + PLAYBOOKS.length) % PLAYBOOKS.length)}
-              aria-label="Previous playbook"
-              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:border-primary hover:text-primary transition-colors"
+              onClick={() => setActiveIdx(idx)}
+              onMouseEnter={() => setHoveredIdx(idx)}
+              onMouseLeave={() => setHoveredIdx(null)}
+              aria-pressed={isCurrent}
+              className={`relative flex-1 min-w-0 min-h-[380px] sm:min-h-[460px] lg:h-[580px] rounded-[12px] p-7 text-left overflow-hidden cursor-pointer flex flex-col justify-end transition-colors duration-500 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                isCurrent ? "bg-[#26ae68]" : "bg-[#1a1a1d] hover:bg-[#222226]"
+              }`}
             >
-              <ArrowLeft className="w-4 h-4" />
-            </button>
-            <span className="mono-label text-white/75 min-w-[64px] text-center">
-              0{activeIdx + 1} / 0{PLAYBOOKS.length}
-            </span>
-            <button
-              type="button"
-              onClick={() => setActiveIdx((i) => (i + 1) % PLAYBOOKS.length)}
-              aria-label="Next playbook"
-              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:border-primary hover:text-primary transition-colors"
-            >
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+              {/* Oversized Thin Numeral — slides across edges just like phitany.com */}
+              <span
+                aria-hidden="true"
+                className="font-display absolute top-6 sm:top-8 whitespace-nowrap pointer-events-none select-none font-normal text-[130px] sm:text-[155px] xl:text-[184px] leading-[0.8] text-white transition-[left] duration-500 ease-out"
+                style={{
+                  left: isCurrent ? "calc(100% - 0.28em)" : "-0.28em",
+                }}
+              >
+                {step.num}
+              </span>
 
-        <div className="rounded-3xl bg-white/[0.04] border border-white/10 p-5 sm:p-8">
-          <div className="flex flex-wrap gap-2 pb-6 border-b border-white/10 mb-7">
-            {PLAYBOOKS.map((sc, idx) => (
-              <button
-                key={sc.id}
-                type="button"
-                onClick={() => setActiveIdx(idx)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all border ${
-                  activeIdx === idx
-                    ? "bg-primary text-white border-primary shadow-[0_6px_20px_-4px_rgba(255,90,31,0.55)]"
-                    : "bg-white/5 text-white/75 border-white/10 hover:text-white hover:border-white/30"
+              {/* Centered Editorial Line Illustration */}
+              <div
+                aria-hidden="true"
+                className={`absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[180px] sm:w-[210px] h-[160px] sm:h-[190px] pointer-events-none transition-all duration-500 ease-out ${
+                  isCurrent ? "opacity-100 scale-100" : "opacity-0 scale-90"
                 }`}
               >
-                {sc.tabLabel}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-            <span className="text-xs font-semibold text-white/60 uppercase tracking-wider">
-              {current.channel} · {current.clientExample}
-            </span>
-            <span className="px-3 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary text-xs font-semibold">
-              {current.metricBadge}
-            </span>
-          </div>
-
-          <div className="grid lg:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-              <span className="mono-label text-white/50 block mb-2">01 · THE BOTTLENECK</span>
-              <h3 className="font-display font-bold text-lg text-white mb-2">
-                {current.challengeTitle}
-              </h3>
-              <p className="text-sm text-white/70 leading-relaxed">{current.challengeText}</p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-              <span className="mono-label text-white/50 block mb-2">02 · EXECUTION</span>
-              <h3 className="font-display font-bold text-lg text-white mb-2">
-                {current.executionTitle}
-              </h3>
-              <p className="text-sm text-white/70 leading-relaxed">{current.executionText}</p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#FFF9F5] text-[#0a0a0a] border-s-4 border-s-primary shadow-xl flex flex-col justify-between">
-              <div>
-                <span className="mono-label text-primary block mb-2">03 · SHIPPED OUTCOME</span>
-                <h3 className="font-display font-bold text-lg text-[#0a0a0a] mb-2">
-                  {current.outcomeTitle}
-                </h3>
-                <p className="text-sm text-gray-700 leading-relaxed mb-4">{current.outcomeText}</p>
-                <ul className="space-y-1.5">
-                  {current.highlights.map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-xs font-medium text-gray-800">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                <StepIllustration stepNum={step.num} />
               </div>
-              <Link
-                to={l(`/services/${current.serviceSlug}`)}
-                className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
-              >
-                Explore {current.channel.toLowerCase()} scope <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-        </div>
+
+              {/* Centered Title & Expandable Description */}
+              <div className="relative z-10 text-center text-white">
+                <span className="block text-lg sm:text-xl xl:text-2xl font-medium tracking-tight">
+                  {step.title}
+                </span>
+                <p
+                  className={`mx-auto max-w-[230px] text-xs sm:text-sm leading-relaxed text-white/90 overflow-hidden transition-all duration-500 ease-out ${
+                    isCurrent
+                      ? "max-h-28 opacity-100 mt-3.5 translate-y-0"
+                      : "max-h-0 opacity-0 mt-0 translate-y-2"
+                  }`}
+                >
+                  {step.desc}
+                </p>
+              </div>
+            </button>
+          );
+        })}
       </div>
     </section>
   );

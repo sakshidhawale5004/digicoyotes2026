@@ -1,65 +1,181 @@
-import Layout from "@/components/Layout";
-import HeroSlider from "@/components/HeroSlider";
-import { SeoHead, buildBreadcrumbSchema, buildOrganizationSchema } from "@/lib/seo";
+import { FormEvent, MouseEvent, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Users, Target, Award, Heart, Globe, Code, Palette, Megaphone, Camera, ShoppingCart, Linkedin } from "lucide-react";
-import surajPhoto from "@/assets/suraj-bakale.png";
-import teamFreya from "@/assets/team-freya.png";
-import teamDarshani from "@/assets/team-darshani.png";
-import teamOmkar from "@/assets/team-omkar.png";
-import teamAshutosh from "@/assets/team-ashutosh.png";
-import teamAaditya from "@/assets/team-aaditya.png";
-import teamAtul from "@/assets/team-atul.png";
-import { SITE } from "@/data/site";
+import { CheckCircle2, PenLine, Send } from "lucide-react";
+import Layout from "@/components/Layout";
+import ClientsMarqueeSection from "@/components/ClientsMarqueeSection";
+import { SeoHead, buildBreadcrumbSchema, buildOrganizationSchema } from "@/lib/seo";
+import { CLIENTS, SITE } from "@/data/site";
+import { INSIGHT_ARTICLES } from "@/data/insights";
+import { useLocale } from "@/lib/locale";
 
-const values = [
-  { title: "Innovation", desc: "We apply modern search, AI search, and conversion engineering to keep your brand ahead.", icon: Target },
-  { title: "Integrity", desc: "Clear deliverables, verified tracking, and honest reporting guide every client relationship.", icon: Award },
-  { title: "Collaboration", desc: "Direct access to strategists, designers, and developers as an extension of your team.", icon: Users },
-  { title: "Measurable Growth", desc: "Every website and ad campaign is built around pipeline, bookings, and return on spend.", icon: Heart },
+interface TimelineMilestone {
+  year: string;
+  heading: string;
+  items: [string, string, string];
+}
+
+const TIMELINE_MILESTONES: TimelineMilestone[] = [
+  {
+    year: "2018",
+    heading: "Foundations",
+    items: [
+      "Suraj Bakale began hands-on SEO & web execution",
+      "First B2B & service sector growth mandates",
+      "Core conversion engineering systems shaped",
+    ],
+  },
+  {
+    year: "2021",
+    heading: "The Beginning",
+    items: [
+      "Digital Coyotes incorporated in Malad East, Mumbai",
+      "Dedicated design, dev & paid media studio",
+      "Structured zero-fluff growth framework launched",
+    ],
+  },
+  {
+    year: "2022",
+    heading: "Scaling Up",
+    items: [
+      "Expanded delivery to UAE, UK & US brands",
+      "Scaled high-intent Google Search & Meta funnels",
+      "Established dedicated e-commerce & CRO workflows",
+    ],
+  },
+  {
+    year: "2023",
+    heading: "New Horizons",
+    items: [
+      "Onboarded 5+ white-label associate agencies",
+      "60+ brand identity & packaging kits delivered",
+      "In-house Reels & short-form studio production pod",
+    ],
+  },
+  {
+    year: "2024",
+    heading: "AI Readiness",
+    items: [
+      "Rolled out AEO & GEO AI-search readiness systems",
+      "Sub-2s Core Web Vitals web architecture standard",
+      "50+ active brand social accounts managed monthly",
+    ],
+  },
+  {
+    year: "2026",
+    heading: "Building Momentum",
+    items: [
+      "Crossed 400+ projects completed worldwide",
+      "28+ long-term partner brands across categories",
+      "Full-funnel SEO, web & performance execution",
+    ],
+  },
 ];
 
-const milestones = [
-  { year: "2021", title: "Agency Founded in Mumbai", desc: "Suraj Bakale established Digital Coyotes in Mumbai backed by prior experience since 2018." },
-  { year: "2022", title: "10+ International Brands", desc: "Expanded delivery to brands across the UAE, UK, and US across D2C and B2B categories." },
-  { year: "2023", title: "5+ Agency Partners", desc: "Built white-label web, SEO, and paid-media partnerships with associate agencies." },
-  { year: "2024–26", title: "400+ Projects Delivered", desc: "Crossed 400+ digital projects, 60+ brand identities, and 50+ managed social accounts." },
+interface StatCounterSpec {
+  target: number;
+  suffix: string;
+  label: string;
+}
+
+const ABOUT_STATS: StatCounterSpec[] = [
+  { target: 8, suffix: "+", label: "Years of Experience" },
+  { target: 400, suffix: "+", label: "Projects Completed" },
+  { target: 28, suffix: "+", label: "Brand Partners" },
+  { target: 50, suffix: "+", label: "Social Accounts Managed" },
 ];
 
-const expertise = [
-  { title: "Web Design & Development", desc: "Fast, responsive builds across React, Next.js, WordPress, Shopify, and PHP.", icon: Code },
-  { title: "Brand Identity Design", desc: "Logos, typography systems, guidelines, and visual collateral built for trust.", icon: Palette },
-  { title: "SEO, AEO & Paid Ads", desc: "Technical SEO, AI search readiness, Meta Ads, and Google Search performance.", icon: Megaphone },
-  { title: "Content Production", desc: "Reels, short-form video editing, photography, and motion graphics.", icon: Camera },
-  { title: "E-Commerce & Marketplaces", desc: "Shopify, WooCommerce, and Amazon listing & advertising optimization.", icon: ShoppingCart },
-  { title: "Social Media & Creators", desc: "Monthly editorial calendars, LinkedIn B2B authority, and creator collaborations.", icon: Globe },
-];
-
-const stats = [
-  { value: SITE.stats.projectsCount, label: SITE.stats.projectsLabel },
-  { value: SITE.stats.brandDesigns, label: "Brand Identities" },
-  { value: SITE.stats.socialAccounts, label: "Social Accounts Managed" },
-  { value: SITE.stats.clientsCount, label: SITE.stats.clientsLabel },
-  { value: SITE.stats.internationalCount, label: SITE.stats.internationalLabel },
-  { value: SITE.stats.experienceYears, label: "Years Industry Expertise" },
-];
-
-const teamMembers = [
-  { name: "Suraj Bakale", role: "Founder & CEO", photo: surajPhoto },
-  { name: "Freya Hariya", role: "Manager / Digital Marketer", photo: teamFreya },
-  { name: "Darshani Raut", role: "Senior Designer", photo: teamDarshani },
-  { name: "Omkar Kabul", role: "Designer", photo: teamOmkar },
-  { name: "Ashutosh Kale", role: "Web Developer", photo: teamAshutosh },
-  { name: "Aaditya Dhondkar", role: "Web Developer", photo: teamAaditya },
-  { name: "Atul G", role: "Search Engine Expert", photo: teamAtul },
-];
+const DATA_BAR_HEIGHTS = ["38%", "62%", "48%", "86%", "72%", "100%", "58%", "78%"];
 
 const AboutPage = () => {
+  const { l } = useLocale();
+  const [heroScrollRatio, setHeroScrollRatio] = useState(0);
+  const [statsStarted, setStatsStarted] = useState(false);
+  const [counts, setCounts] = useState<number[]>(ABOUT_STATS.map((s) => s.target));
+  const statsRef = useRef<HTMLDivElement>(null);
+
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const dragState = useRef({ active: false, startX: 0, scrollLeft: 0 });
+  const [isDraggingTimeline, setIsDraggingTimeline] = useState(false);
+
+  const [formState, setFormState] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const vh = Math.max(1, window.innerHeight * 0.72);
+      setHeroScrollRatio(Math.min(1, Math.max(0, window.scrollY / vh)));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const el = statsRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting) && !statsStarted) {
+          setStatsStarted(true);
+          const duration = 1100;
+          const startTime = performance.now();
+          const tick = (now: number) => {
+            const t = Math.min(1, (now - startTime) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            setCounts(ABOUT_STATS.map((item) => Math.max(1, Math.round(item.target * eased))));
+            if (t < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [statsStarted]);
+
+  const handleTimelineDown = (e: MouseEvent<HTMLDivElement>) => {
+    const el = timelineRef.current;
+    if (!el) return;
+    dragState.current = {
+      active: true,
+      startX: e.pageX - el.offsetLeft,
+      scrollLeft: el.scrollLeft,
+    };
+    setIsDraggingTimeline(true);
+  };
+
+  const handleTimelineMove = (e: MouseEvent<HTMLDivElement>) => {
+    const el = timelineRef.current;
+    if (!el || !dragState.current.active) return;
+    e.preventDefault();
+    const x = e.pageX - el.offsetLeft;
+    el.scrollLeft = dragState.current.scrollLeft - (x - dragState.current.startX) * 1.3;
+  };
+
+  const stopTimelineDrag = () => {
+    dragState.current.active = false;
+    setIsDraggingTimeline(false);
+  };
+
+  const handleContactSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
   return (
-    <Layout>
+    <Layout noMainTopPadding>
       <SeoHead
-        title="About Digital Coyotes | Mumbai Team, Founder & Story"
-        description="Meet founder Suraj Bakale and the Mumbai team behind Digital Coyotes. Agency founded in 2021 with 8+ years of industry expertise and 400+ projects delivered."
+        title="About Our Company | Digital Coyotes"
+        description="Meet founder Suraj Bakale and the Mumbai team behind Digital Coyotes. Founded in 2021 with 8+ years of industry expertise and 400+ projects delivered globally."
         path="/about"
         schemas={[
           buildOrganizationSchema(),
@@ -70,222 +186,470 @@ const AboutPage = () => {
         ]}
       />
 
-      <HeroSlider
-        label="ABOUT DIGITAL COYOTES"
-        title="A Mumbai digital team built for"
-        highlight="measurable growth"
-        description="Founded in Mumbai in 2021 with 8+ years of founder experience (since 2018), Digital Coyotes partners with 28+ brands across India, UAE, UK, and US."
-        ctaText="Book a Strategy Call"
-        ctaLink="/contact"
-        secondaryCtaText="See Case Studies"
-        secondaryCtaLink="/case-studies"
-        visual={
-          <div className="rounded-3xl border border-border bg-white shadow-xl p-6 space-y-5">
-            <div className="flex items-center gap-4">
-              <div className="w-20 h-20 rounded-2xl overflow-hidden bg-[#f8f7f5] border border-border shrink-0">
-                <img
-                  src={surajPhoto}
-                  alt="Suraj Bakale — Founder & CEO of Digital Coyotes"
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
+      {/* Section 0: Fixed Full-Bleed Parallax Hero (replica of phitany.com/about) */}
+      <div
+        aria-hidden={heroScrollRatio > 0.96}
+        className="fixed inset-x-0 top-0 h-[100vh] z-0 bg-black overflow-hidden pointer-events-none"
+        style={{
+          opacity: heroScrollRatio > 0.96 ? 0 : 1,
+        }}
+      >
+        <img
+          src="https://images.unsplash.com/photo-1607743386760-88ac62b89b8a?w=1800&q=80&auto=format&fit=crop"
+          alt="Digital Coyotes engineering and digital strategy studio"
+          loading="eager"
+          className="w-full h-full object-cover"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(rgba(0,0,0,0.14), rgba(0,0,0,0.34) 42%, rgba(0,0,0,0.85) 82%, #000)",
+          }}
+        />
+        <div
+          className="absolute inset-x-0 bottom-[28vh] px-6 sm:px-14 lg:px-44"
+          style={{
+            transform: `translateY(${-heroScrollRatio * 72}px)`,
+            opacity: Math.max(0, 1 - heroScrollRatio * 1.45),
+          }}
+        >
+          <h1 className="font-display font-normal text-[48px] sm:text-[74px] lg:text-[104px] leading-none tracking-[-0.02em] text-white">
+            About Digital Coyotes
+          </h1>
+        </div>
+      </div>
+
+      {/* Hero Spacer reserving initial viewport window */}
+      <div className="relative h-[74vh] min-h-[480px] pointer-events-none" />
+
+      {/* Sliding Rounded Content Sheet overlapping the Fixed Hero */}
+      <div
+        className="relative z-10 w-full"
+        style={{
+          background: "linear-gradient(to bottom, transparent 0px, transparent 32px, #f5f5f5 32px)",
+        }}
+      >
+      <div className="w-[calc(100%-24px)] sm:w-[calc(100%-56px)] mx-auto rounded-t-[28px] bg-[#f5f5f5] text-black overflow-x-clip">
+        {/* Section 1: Story & 4 Animated Counters */}
+        <section className="px-6 sm:px-12 lg:px-36 pt-12 md:pt-14 pb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-stretch">
+            <div className="flex flex-col justify-between gap-12 lg:gap-20">
+              <p className="text-xl sm:text-2xl font-normal leading-[1.35] text-black max-w-[390px]">
+                From startups to enterprises, we power growth with strategy-first thinking.
+              </p>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-                  Malad East, Mumbai
+                <h2 className="font-display text-4xl sm:text-[46px] font-medium leading-[1.15] text-black mb-5">
+                  Story
+                </h2>
+                <p className="text-sm sm:text-base text-black/70 leading-[1.7] mb-4">
+                  Founded in {SITE.stats.foundedYear} in Malad East, Mumbai by {SITE.founder.name}—building on{" "}
+                  {SITE.stats.experienceYears} years of hands-on execution since {SITE.founder.experienceSince}—Digital Coyotes is a technology and digital growth company built on strategic clarity and precision.
                 </p>
-                <p className="font-display font-bold text-lg text-foreground mt-0.5">
-                  {SITE.founder.name}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {SITE.founder.role} · Experience since {SITE.founder.experienceSince}
+                <p className="text-sm sm:text-base text-black/70 leading-[1.7]">
+                  Over the years, we have partnered with businesses across India, the UAE, UK, and US to design scalable digital ecosystems—integrating conversion websites, brand systems, search architecture, and performance media into unified growth frameworks.
                 </p>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-3 pt-4 border-t border-border text-center">
-              <div className="p-3 rounded-xl bg-[#f8f7f5]">
-                <p className="font-display font-bold text-lg text-foreground">{SITE.stats.projectsCount}</p>
-                <p className="text-[11px] text-muted-foreground">Builds Shipped</p>
-              </div>
-              <div className="p-3 rounded-xl bg-[#f8f7f5]">
-                <p className="font-display font-bold text-lg text-foreground">{SITE.stats.clientsCount}</p>
-                <p className="text-[11px] text-muted-foreground">Brand Partners</p>
-              </div>
-              <div className="p-3 rounded-xl bg-[#f8f7f5]">
-                <p className="font-display font-bold text-lg text-foreground">7</p>
-                <p className="text-[11px] text-muted-foreground">Core Specialists</p>
+
+            {/* Emerald Data Visual Card with Translucent Indicator Bars */}
+            <div className="aspect-[736/568] rounded-[14px] overflow-hidden bg-[#004422] relative shadow-sm">
+              <img
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80&auto=format&fit=crop"
+                alt="Performance data analytics interface"
+                loading="lazy"
+                className="w-full h-full object-cover opacity-55 mix-blend-luminosity"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(38,174,104,0.45),rgba(0,51,26,0.92))]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-8 bottom-0 top-12 flex items-end justify-between gap-3 pointer-events-none"
+              >
+                {DATA_BAR_HEIGHTS.map((height, idx) => (
+                  <span
+                    key={idx}
+                    className="flex-1 rounded-t-sm bg-white/45 transition-all duration-700"
+                    style={{ height }}
+                  />
+                ))}
               </div>
             </div>
           </div>
-        }
-      />
 
-      {/* Stats Bar */}
-      <section className="py-12 bg-[#0a0a0a] text-white">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
-            {stats.map((s) => (
-              <div key={s.label} className="text-center">
-                <p className="font-display text-3xl md:text-4xl font-bold text-gradient-orange mb-1">{s.value}</p>
-                <p className="text-white/70 text-xs sm:text-sm">{s.label}</p>
+          {/* 4-Column Stat Counters */}
+          <div
+            ref={statsRef}
+            className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-14 mt-14 pt-2"
+          >
+            {ABOUT_STATS.map((stat, idx) => (
+              <div key={stat.label}>
+                <p className="font-display text-4xl sm:text-5xl md:text-[54px] font-normal tracking-tight text-black leading-none" dir="ltr">
+                  {counts[idx]}
+                  {stat.suffix}
+                </p>
+                <p className="text-xs sm:text-sm text-black/60 mt-2.5 font-normal">
+                  {stat.label}
+                </p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Story */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-6 grid md:grid-cols-2 gap-14 items-center">
-          <div>
-            <p className="section-label mb-4">OUR STORY</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
-              Senior execution without <span className="text-gradient-orange">agency bloat</span>
+        {/* Section 2: Mission & "Made in Mumbai / To Worldwide" */}
+        <section className="px-6 sm:px-12 lg:px-36 py-12 md:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-24">
+            <div className="flex flex-col gap-10">
+              <div className="aspect-[345/255] rounded-[14px] overflow-hidden bg-[#e4e4e4]">
+                <img
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80&auto=format&fit=crop"
+                  alt="Digital Coyotes strategists and engineers in our Mumbai workspace"
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="flex items-center gap-7 sm:gap-9">
+                <div className="w-[124px] h-[124px] sm:w-[132px] sm:h-[132px] rounded-[14px] overflow-hidden shrink-0 bg-[#e4e4e4]">
+                  <img
+                    src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=600&q=80&auto=format&fit=crop"
+                    alt="Mumbai, India — Digital Coyotes Studio Hub"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="text-black leading-none">
+                  <span className="block text-sm font-medium text-black/75">Made in</span>
+                  <span className="block font-festive text-[44px] sm:text-[52px] leading-[0.95] text-black py-1">
+                    Mumbai
+                  </span>
+                  <span className="block text-sm font-medium text-black/75">To Worldwide</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="font-display text-2xl sm:text-3xl md:text-[34px] font-normal leading-[1.32] text-black max-w-[360px]">
+                From strategy to execution, we drive growth for businesses of every size.
+              </h2>
+              <p className="mt-5 text-sm sm:text-base text-black/55 max-w-[290px] leading-relaxed">
+                To create intelligent, performance-driven digital solutions that generate measurable business impact.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 3: Path To Innovation Draggable Horizontal Timeline */}
+        <section className="py-12 md:py-16 overflow-hidden">
+          <div className="px-6 text-center mb-12 md:mb-16">
+            <h2 className="font-display font-normal text-4xl sm:text-6xl md:text-[86px] leading-[1.05] tracking-tight text-black">
+              Path To Innovation
             </h2>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Digital Coyotes was founded in {SITE.stats.foundedYear} in Malad East, Mumbai by {SITE.founder.name}, building on {SITE.stats.experienceYears} years of hands-on digital marketing and web engineering experience since {SITE.founder.experienceSince}.
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              We have partnered with {SITE.stats.clientsCount} brands—including {SITE.stats.internationalCount} international businesses—and {SITE.stats.agencyPartners} associate agencies across India, delivering {SITE.stats.projectsCount} websites, brand systems, and performance campaigns.
-            </p>
-            <p className="text-muted-foreground leading-relaxed">
-              Instead of locking clients into vague retainers, we pair fast websites, technical SEO/AEO, and disciplined Meta and Google Ads with transparent weekly reporting.
+            <p className="mt-3 text-base sm:text-lg text-black/50 font-normal">
+              Our journey of {SITE.stats.experienceYears} years
             </p>
           </div>
-          <div className="space-y-6">
-            <div className="rounded-3xl overflow-hidden border border-border shadow-sm aspect-[16/10] bg-muted">
+
+          <div
+            ref={timelineRef}
+            onMouseDown={handleTimelineDown}
+            onMouseMove={handleTimelineMove}
+            onMouseUp={stopTimelineDrag}
+            onMouseLeave={stopTimelineDrag}
+            className={`w-full overflow-x-auto no-scrollbar select-none ${
+              isDraggingTimeline ? "cursor-grabbing" : "cursor-grab"
+            }`}
+            dir="ltr"
+          >
+            <div className="flex gap-6 px-6 sm:px-14 lg:px-28 w-max pb-4">
+              {TIMELINE_MILESTONES.map((step) => (
+                <div
+                  key={step.year}
+                  className="w-[282px] sm:w-[308px] shrink-0 flex flex-col gap-[18px]"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="flex-1 border-t-[1.5px] border-dashed border-black/35" />
+                    <span className="font-display text-lg font-bold text-black tracking-tight">
+                      {step.year}
+                    </span>
+                    <span className="flex-1 border-t-[1.5px] border-dashed border-black/35" />
+                  </div>
+
+                  <div className="bg-white rounded-[16px] px-4 pt-6 pb-4 flex flex-col gap-[18px] h-full shadow-[0_4px_20px_-10px_rgba(0,0,0,0.06)]">
+                    <h3 className="font-display text-[22px] font-bold text-black text-center">
+                      {step.heading}
+                    </h3>
+                    <div className="bg-[#e6ebe3] rounded-[12px] p-6 flex flex-col gap-4 flex-1 justify-center text-center">
+                      {step.items.map((line, i) => (
+                        <div key={line} className="flex flex-col gap-4">
+                          {i > 0 && (
+                            <hr className="border-0 border-t border-dashed border-black/35" />
+                          )}
+                          <p className="text-sm leading-relaxed text-black/80">{line}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Section 4: Clients Dark Botanical Marquee */}
+        <ClientsMarqueeSection
+          title="Clients"
+          subtitle="Brands we associated with"
+        />
+
+        {/* Section 5: "The team" & "The idea" Alternating Split */}
+        <section className="px-6 sm:px-12 lg:px-36 py-14 md:py-20">
+          {/* Row 1: The team */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-16">
+            <div className="max-w-[260px] mx-auto text-center lg:text-left">
+              <h2 className="font-display text-2xl md:text-[26px] font-normal leading-[1.15] text-black mb-4">
+                The team
+              </h2>
+              <p className="text-sm sm:text-base text-black/65 leading-relaxed">
+                Digital Coyotes is a multidisciplinary team of strategists, engineers, designers, and digital growth experts led by {SITE.founder.name}.
+              </p>
+            </div>
+            <div className="aspect-[736/452] rounded-[12px] overflow-hidden bg-black/5">
               <img
-                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80&auto=format&fit=crop"
-                alt="Digital Coyotes strategists, designers, and engineers collaborating in studio"
+                src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1200&q=80&auto=format&fit=crop"
+                alt="The Digital Coyotes multidisciplinary team"
                 loading="lazy"
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="bg-gradient-orange rounded-3xl p-10 text-white">
-              <h3 className="font-display text-2xl font-bold mb-4">Our Operating Promise</h3>
-              <p className="leading-relaxed opacity-95 mb-6">
-                Every project ships with verified analytics tracking, mobile-first QA, and direct access to the specialists doing the work.
-              </p>
-              <div className="grid grid-cols-2 gap-4 mt-6">
-                <div className="bg-white/15 rounded-xl p-4 text-center">
-                  <p className="font-display text-2xl font-bold">{SITE.stats.projectsCount}</p>
-                  <p className="text-xs sm:text-sm opacity-90">Projects Delivered</p>
-                </div>
-                <div className="bg-white/15 rounded-xl p-4 text-center">
-                  <p className="font-display text-2xl font-bold">{SITE.stats.brandDesigns}</p>
-                  <p className="text-xs sm:text-sm opacity-90">Brand Identities</p>
-                </div>
-              </div>
-            </div>
           </div>
-        </div>
-      </section>
 
-      {/* Founder */}
-      <section className="py-20 bg-[#0a0a0a] text-white">
-        <div className="container mx-auto px-6">
-          <p className="section-label mb-3">LEADERSHIP</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-12">
-            Meet our <span className="text-gradient-orange">founder</span>
-          </h2>
-          <div className="flex flex-col md:flex-row items-center gap-10 max-w-4xl mx-auto">
-            <div className="w-56 h-56 md:w-68 md:h-68 rounded-2xl overflow-hidden shrink-0 border-2 border-primary/40 shadow-2xl">
-              <img src={surajPhoto} alt="Suraj Bakale - Founder and CEO of Digital Coyotes" className="w-full h-full object-cover" />
+          {/* Row 2: The idea */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-16 mt-14 md:mt-24">
+            <div className="order-2 lg:order-1 aspect-[736/452] rounded-[12px] overflow-hidden bg-black/5">
+              <img
+                src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80&auto=format&fit=crop"
+                alt="Our strategic collaborative workspace"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
             </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-3 mb-2">
-                <h3 className="font-display text-2xl font-bold">{SITE.founder.name}</h3>
-                <a
-                  href={SITE.founder.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-white/10 hover:bg-primary transition-colors"
-                >
-                  <Linkedin className="w-3.5 h-3.5" /> LinkedIn
-                </a>
-              </div>
-              <p className="text-primary font-semibold mb-4">{SITE.founder.role}</p>
-              <p className="text-white/75 leading-relaxed mb-4">
-                With {SITE.stats.experienceYears} years of industry experience across SEO, paid acquisition, and web strategy since {SITE.founder.experienceSince}, Suraj launched Digital Coyotes in 2021 to give Indian and international businesses transparent, ROI-led digital execution.
-              </p>
-              <p className="text-white/75 leading-relaxed">
-                He oversees client strategy, white-label agency partnerships, and international delivery across Mumbai, UAE, UK, and US accounts.
+            <div className="order-1 lg:order-2 max-w-[260px] mx-auto text-center lg:text-left">
+              <h2 className="font-display text-2xl md:text-[26px] font-normal leading-[1.15] text-black mb-4">
+                The idea
+              </h2>
+              <p className="text-sm sm:text-base text-black/65 leading-relaxed">
+                We operate with clarity, structure, and accountability—ensuring every solution aligns with long-term business objectives.
               </p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Team */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-6">
-          <p className="section-label mb-3">THE TEAM</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
-            Specialists behind <span className="text-gradient-orange">every deliverable</span>
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mb-12">
-            Designers, developers, paid media strategists, and SEO specialists working together from our Mumbai studio.
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-6">
-            {teamMembers.map((m) => (
-              <div key={m.name} className="text-center group">
-                <div className="w-24 h-24 md:w-28 md:h-28 rounded-full mx-auto mb-3 overflow-hidden shadow-md border-2 border-primary/20 bg-[#f8f7f5]">
-                  <img src={m.photo} alt={`${m.name} — ${m.role}`} className="w-full h-full object-cover" loading="lazy" width={112} height={112} />
+        {/* Section 6: Insights Blog Cards */}
+        <section className="px-6 sm:px-12 lg:px-36 py-12 md:py-16">
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="font-display font-normal text-4xl sm:text-6xl md:text-[86px] leading-[1.05] tracking-tight text-black">
+              Insights
+            </h2>
+            <p className="mt-3 text-base sm:text-lg text-black/50 font-normal">
+              Explore ideas, strategies, and digital trends
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-9">
+            {INSIGHT_ARTICLES.slice(0, 3).map((article) => (
+              <Link
+                key={article.slug}
+                to={l(`/insights/${article.slug}`)}
+                className="group block"
+              >
+                <div className="relative aspect-[438/305] rounded-[14px] overflow-hidden bg-black/5">
+                  <img
+                    src={article.image}
+                    alt={article.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span className="absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-white text-[13px] font-medium text-[#111] shadow-[0_4px_14px_rgba(0,0,0,0.1)]">
+                    {article.readTime}
+                  </span>
                 </div>
-                <h3 className="font-display font-semibold text-sm text-foreground">{m.name}</h3>
-                <p className="text-muted-foreground text-xs mt-1">{m.role}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Expertise */}
-      <section className="py-20 bg-[#f8f7f5] border-y border-border">
-        <div className="container mx-auto px-6">
-          <p className="section-label mb-3">CAPABILITIES</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-12">Core <span className="text-gradient-orange">disciplines</span></h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {expertise.map((e) => (
-              <div key={e.title} className="p-7 rounded-2xl border border-border bg-white">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
-                  <e.icon className="w-6 h-6 text-primary" />
+                <div className="flex items-center gap-1.5 text-xs text-black/60 mt-4 mb-2">
+                  <PenLine className="w-3.5 h-3.5" />
+                  <span>{article.author}</span>
                 </div>
-                <h3 className="font-display font-semibold text-lg mb-2">{e.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{e.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Values & Milestones */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-6">
-          <p className="section-label mb-3">VALUES</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-10">How we <span className="text-gradient-orange">work</span></h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-            {values.map((v) => (
-              <div key={v.title} className="p-6 rounded-2xl border border-border bg-[#f8f7f5]/50">
-                <v.icon className="w-6 h-6 text-primary mb-4" />
-                <h3 className="font-display font-semibold text-lg mb-2">{v.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{v.desc}</p>
-              </div>
-            ))}
-          </div>
+                <h3 className="font-display text-base sm:text-[18px] font-normal leading-[1.55] text-[#111] group-hover:text-[#26ae68] transition-colors line-clamp-2">
+                  {article.title}
+                </h3>
 
-          <p className="section-label mb-3">MILESTONES</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-10">Our <span className="text-gradient-orange">journey</span></h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {milestones.map((m) => (
-              <div key={m.year} className="p-6 rounded-2xl border border-border bg-white">
-                <span className="font-display text-3xl font-extrabold text-primary">{m.year}</span>
-                <h3 className="font-display font-semibold text-lg mt-2 mb-2">{m.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{m.desc}</p>
-              </div>
+                <div className="flex items-center justify-between text-xs text-black/45 mt-4 pt-3 border-t border-black/10">
+                  <span>Posted on {article.dateDisplay}</span>
+                  <span>{article.category}</span>
+                </div>
+              </Link>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* Section 7: Final Pre-Footer "Get in touch" Rounded Dark Card */}
+        <section className="px-6 sm:px-12 lg:px-36 pt-10 pb-16 md:pb-24">
+          <div className="rounded-[28px] bg-[#0a0a0a] relative overflow-hidden p-7 sm:p-12 lg:p-14 min-h-[620px]">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[radial-gradient(circle_at_24%_18%,#1f1f1f_0%,#0c0c0c_54%,#050505_100%)]"
+            />
+
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-16 items-stretch">
+              {/* Left Info + Trusted Brand Marks */}
+              <div className="flex flex-col justify-between">
+                <div>
+                  <h2 className="font-display font-normal text-4xl sm:text-6xl lg:text-[84px] leading-none tracking-tight text-white">
+                    Get in touch
+                  </h2>
+                  <p className="text-white/65 text-base max-w-[400px] mt-5 leading-relaxed">
+                    Have a project in mind? Reach out to us, and we’ll discuss the best possible way to move forward.
+                  </p>
+                </div>
+
+                <div className="mt-12 lg:mt-auto pt-8">
+                  <div className="flex flex-wrap items-center gap-4">
+                    {CLIENTS.slice(0, 6).map((client) => (
+                      <Link
+                        key={client.name}
+                        to={l("/clients")}
+                        title={client.name}
+                        className="h-12 px-4 rounded-xl bg-white/95 hover:bg-white flex items-center justify-center transition-colors"
+                      >
+                        <img
+                          src={client.image}
+                          alt={client.name}
+                          loading="lazy"
+                          className="max-h-7 max-w-[100px] w-auto object-contain"
+                        />
+                      </Link>
+                    ))}
+                  </div>
+                  <p className="text-xs text-white/45 mt-5">
+                    A few brands who’ve put their trust in us — we believe you could be next.
+                  </p>
+                </div>
+              </div>
+
+              {/* Right White Form Card */}
+              <div className="bg-white rounded-[18px] p-7 sm:p-10 lg:p-12 text-black flex flex-col justify-center">
+                {submitted ? (
+                  <div className="text-center py-10 space-y-4">
+                    <div className="w-12 h-12 rounded-full bg-[#e6ebe3] text-[#26ae68] flex items-center justify-center mx-auto">
+                      <CheckCircle2 className="w-6 h-6" />
+                    </div>
+                    <h3 className="font-display text-2xl font-medium text-black">
+                      Message Received
+                    </h3>
+                    <p className="text-sm text-black/60 max-w-xs mx-auto leading-relaxed">
+                      Thank you, {formState.name || "partner"}. Our Mumbai strategy desk will reach out within 1 business day.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setFormState({ name: "", email: "", phone: "", message: "" });
+                      }}
+                      className="text-xs font-semibold text-[#26ae68] hover:underline"
+                    >
+                      Send another message
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleContactSubmit} className="space-y-6">
+                    <div>
+                      <label className="sr-only" htmlFor="about-name">
+                        Name
+                      </label>
+                      <input
+                        id="about-name"
+                        type="text"
+                        required
+                        placeholder="Name *"
+                        value={formState.name}
+                        onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                        className="w-full bg-transparent border-0 border-b border-black/20 focus:border-[#26ae68] focus:outline-none py-3 text-sm text-black placeholder:text-black/45 transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label className="sr-only" htmlFor="about-email">
+                        Email ID
+                      </label>
+                      <input
+                        id="about-email"
+                        type="email"
+                        required
+                        placeholder="Email ID *"
+                        value={formState.email}
+                        onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                        className="w-full bg-transparent border-0 border-b border-black/20 focus:border-[#26ae68] focus:outline-none py-3 text-sm text-black placeholder:text-black/45 transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label className="sr-only" htmlFor="about-phone">
+                        Phone Number
+                      </label>
+                      <input
+                        id="about-phone"
+                        type="tel"
+                        required
+                        placeholder="Phone Number *"
+                        value={formState.phone}
+                        onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
+                        className="w-full bg-transparent border-0 border-b border-black/20 focus:border-[#26ae68] focus:outline-none py-3 text-sm text-black placeholder:text-black/45 transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label className="sr-only" htmlFor="about-message">
+                        Your Message
+                      </label>
+                      <textarea
+                        id="about-message"
+                        rows={2}
+                        placeholder="Your Message"
+                        value={formState.message}
+                        onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                        className="w-full bg-transparent border-0 border-b border-black/20 focus:border-[#26ae68] focus:outline-none py-3 text-sm text-black placeholder:text-black/45 transition-colors resize-none"
+                      />
+                    </div>
+
+                    <div className="pt-2">
+                      <button
+                        type="submit"
+                        className="inline-flex items-center gap-2.5 rounded-full bg-[#0a0a0a] hover:bg-[#26ae68] text-white px-7 py-3.5 text-sm font-semibold transition-colors cursor-pointer"
+                      >
+                        <span>Send To Us</span>
+                        <Send className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    <p className="text-xs text-black/45">
+                      By submitting, you agree to our{" "}
+                      <Link to={l("/terms")} className="underline hover:text-black">
+                        Terms
+                      </Link>{" "}
+                      and{" "}
+                      <Link to={l("/privacy-policy")} className="underline hover:text-black">
+                        Privacy Policy
+                      </Link>
+                      .
+                    </p>
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      </div>
     </Layout>
   );
 };

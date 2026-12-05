@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Linkedin, Mail, Phone, MapPin, Calendar } from "lucide-react";
-import logo from "@/assets/logo.png";
 import { SITE } from "@/data/site";
 import { CORE_SERVICES } from "@/data/services";
 import { LOCALES } from "@/data/i18n";
@@ -43,11 +42,12 @@ const Footer = () => {
 
       <div className="container mx-auto px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
-          <div className="flex items-center gap-3 mb-4">
-            <img src={logo} alt="Digital Coyotes" className="w-10 h-10 object-contain" />
-            <span className="font-display font-bold text-xl tracking-tight">
-              Digital <span className="text-primary">Coyotes</span>
-            </span>
+          <div className="inline-flex items-center justify-center bg-white rounded-xl px-3 h-14 w-[184px] overflow-hidden mb-4 shadow-sm">
+            <img
+              src="/LOGOFINAL.png"
+              alt="The Digital Coyotes"
+              className="w-[164px] h-[164px] max-w-none object-contain"
+            />
           </div>
           <p className="text-white/70 text-sm leading-relaxed mb-5">{t.footer.tagline}</p>
           <div className="flex gap-3 mb-5">

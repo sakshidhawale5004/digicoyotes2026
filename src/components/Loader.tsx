@@ -1,6 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-import logo from "../assets/loader-logo.png";
 
 export default function Loader({
   onLoadingComplete,
@@ -48,15 +47,14 @@ export default function Loader({
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex flex-col items-center"
           >
-            <img
-              src={logo}
-              alt="Digital Coyotes"
-              className="w-20 h-20 md:w-24 md:h-24 object-contain drop-shadow-[0_12px_30px_rgba(255,90,31,0.35)]"
-            />
-            <p className="mt-5 font-display text-lg md:text-xl font-bold tracking-[0.24em] uppercase text-white">
-              Digital <span className="text-primary">Coyotes</span>
-            </p>
-            <p className="mt-1.5 font-display text-[10px] md:text-[11px] font-medium tracking-[0.28em] uppercase text-white/45">
+            <div className="bg-white rounded-2xl px-6 h-20 w-[230px] sm:w-[250px] overflow-hidden flex items-center justify-center shadow-[0_18px_45px_-12px_rgba(255,90,31,0.4)]">
+              <img
+                src="/LOGOFINAL.png"
+                alt="The Digital Coyotes"
+                className="w-[210px] h-[210px] max-w-none object-contain"
+              />
+            </div>
+            <p className="mt-4 font-display text-[10px] md:text-[11px] font-medium tracking-[0.28em] uppercase text-white/55">
               Mumbai · Dubai · London · New York
             </p>
           </motion.div>

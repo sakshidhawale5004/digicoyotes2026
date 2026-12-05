@@ -80,10 +80,20 @@ describe("Digital Coyotes SEO, Localization & Content Integrity", () => {
     expect(contactPage.html).toContain("Schedule a Strategy Meeting");
   });
 
-  it("excludes agency pricing and renders the unique Before/After Anatomy Studio on home", () => {
+  it("excludes agency pricing and renders the updated Home & Phitany-style About sections", () => {
     const home = render("/");
-    expect(home.html).toContain("What actually changes inside a Digital Coyotes build");
+    expect(home.html).toContain("How each channel moves from audit to measurable pipeline");
+    expect(home.html).toContain("Websites &amp; Apps");
+    expect(home.html).toContain("Trusted by growing brands across industries");
+    expect(home.html).not.toContain("What actually changes inside a Digital Coyotes build");
     expect(home.html).not.toMatch(/₹25,000|₹45,000|\$350|\$650|AED 1,300|AED 2,400|Estimated Budget/i);
+
+    const aboutPage = render("/about");
+    expect(aboutPage.html).toContain("Path To Innovation");
+    expect(aboutPage.html).toContain("The team");
+    expect(aboutPage.html).toContain("The idea");
+    expect(aboutPage.html).toContain("Get in touch");
+    expect(aboutPage.html).not.toMatch(/₹|AED|USD|\$[0-9]|Estimated Budget/i);
 
     const seoPage = render("/services/seo");
     expect(seoPage.html).not.toMatch(/₹25,000|\$350|AED 1,300/i);

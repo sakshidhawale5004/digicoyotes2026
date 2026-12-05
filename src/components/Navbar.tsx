@@ -17,7 +17,6 @@ import {
   ShoppingBag,
   Palette,
 } from "lucide-react";
-import logo from "@/assets/logo.png";
 import { CORE_SERVICES } from "@/data/services";
 import { INDUSTRIES_LIST } from "@/data/industries";
 import { IndustryIcon } from "@/components/IndustryIcon";
@@ -156,12 +155,16 @@ const Navbar = () => {
         <div className="container mx-auto flex items-center justify-between h-20 px-4 sm:px-6 gap-3">
           <Link
             to={l("/")}
-            className="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+            className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+            aria-label="The Digital Coyotes Home"
           >
-            <img src={logo} alt="Digital Coyotes" className="w-10 h-10 object-contain" />
-            <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-foreground">
-              Digital <span className="text-primary">Coyotes</span>
-            </span>
+            <div className="h-12 w-[152px] sm:w-[172px] overflow-hidden flex items-center justify-center">
+              <img
+                src="/LOGOFINAL.png"
+                alt="The Digital Coyotes"
+                className="w-[172px] h-[172px] max-w-none object-contain mix-blend-multiply"
+              />
+            </div>
           </Link>
 
           <div className="hidden xl:flex items-center gap-5">

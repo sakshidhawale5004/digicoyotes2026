@@ -28,8 +28,8 @@ import { CORE_SERVICES } from "@/data/services";
 import { INDUSTRIES_LIST } from "@/data/industries";
 import { IndustryIcon } from "@/components/IndustryIcon";
 import AgencyWalkthrough from "@/components/AgencyWalkthrough";
+import GrowthAnatomyStudio from "@/components/GrowthAnatomyStudio";
 import { useLocale } from "@/lib/locale";
-import heroBg from "@/assets/hero-bg.jpg";
 
 const serviceIcons: Record<string, typeof Search> = {
   seo: Search,
@@ -79,21 +79,10 @@ const Index = () => {
         schemas={[buildOrganizationSchema(), buildFaqSchema(t.faqs)]}
       />
 
-      {/* 1. Hero — Full-bleed architectural studio background image with light directional scrim */}
-      <section className="relative min-h-[82vh] flex flex-col justify-between bg-[#FFF9F5] text-[#0a0a0a] pt-8 pb-12 md:pt-12 md:pb-16 overflow-hidden border-b border-border/80">
-        {/* Full-bleed Hero Background Image */}
-        <img
-          src={heroBg}
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="async"
-          className="absolute inset-0 w-full h-full object-cover object-[72%_center] lg:object-center pointer-events-none select-none rtl:-scale-x-100"
-        />
-
-        {/* Light warm-cream directional scrim so left typography stays bright & crisp while the agency showcase shines on the right */}
-        <div className="absolute inset-0 bg-[#FFF9F5]/90 lg:bg-transparent lg:bg-gradient-to-r rtl:lg:bg-gradient-to-l lg:from-[#FFF9F5]/85 lg:via-[#FFF9F5]/25 lg:to-transparent pointer-events-none" />
-        <div className="absolute inset-0 bg-grid-pattern opacity-35 pointer-events-none" />
+      {/* 1. Hero — Open architectural studio canvas with live 3D scroll sculpture behind */}
+      <section className="relative min-h-[84vh] flex flex-col justify-between bg-transparent text-[#0a0a0a] pt-8 pb-12 md:pt-12 md:pb-16 overflow-hidden border-b border-border/70">
+        {/* Readability scrim on mobile & left edge while leaving right 3D sculpture unobstructed on desktop */}
+        <div className="absolute inset-0 bg-[#FFF9F5]/70 md:bg-transparent md:bg-gradient-to-r rtl:md:bg-gradient-to-l md:from-[#FFF9F5]/90 md:via-[#FFF9F5]/45 md:to-transparent pointer-events-none" />
 
         <div className="container mx-auto px-6 relative z-10">
           {/* Top floating announcement pill */}
@@ -113,16 +102,16 @@ const Index = () => {
           </div>
         </div>
 
-        <div className="container mx-auto px-6 relative z-10 my-auto py-8 md:py-12">
+        <div className="container mx-auto px-6 relative z-10 my-auto py-6 md:py-10">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5 mb-5">
-              <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
-              <span className="mono-label text-[#0a0a0a]/80 tracking-[0.2em]">
+              <span className="w-2.5 h-2.5 rounded-full bg-primary" />
+              <span className="mono-label text-[#0a0a0a]/80 tracking-[0.18em]">
                 {t.hero.badge}
               </span>
             </div>
 
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] leading-[1.06] tracking-tight text-[#0a0a0a]">
+            <h1 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-[4.15rem] leading-[1.06] tracking-tight text-[#0a0a0a]">
               {t.hero.h1Start}{" "}
               <span className="block mt-1 text-gradient-orange">{t.hero.h1Highlight}</span>
               {t.hero.h1End ? (
@@ -162,9 +151,13 @@ const Index = () => {
                 Mumbai {times ? times.mumbai : "IST"} · Your time {times ? times.local : "Live"}
               </span>
               <span className="hidden sm:inline text-gray-400">|</span>
-              <span>{SITE.stats.projectsCount} {t.proof.projectsLabel}</span>
+              <span>
+                {SITE.stats.projectsCount} {t.proof.projectsLabel}
+              </span>
               <span className="hidden sm:inline text-gray-400">|</span>
-              <span>{SITE.stats.clientsCount} {t.proof.clientsLabel}</span>
+              <span>
+                {SITE.stats.clientsCount} {t.proof.clientsLabel}
+              </span>
             </div>
             <Link
               to={l("/case-studies")}
@@ -177,35 +170,43 @@ const Index = () => {
       </section>
 
       {/* 2. Proof Bar */}
-      <section className="py-12 md:py-16 bg-white/75 backdrop-blur-[3px] border-b border-border/80">
+      <section className="py-12 md:py-16 bg-white/70 backdrop-blur-[3px] border-b border-border/80">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            <div className="p-6 rounded-2xl bg-[#f8f7f5] border border-border">
+            <div className="p-6 rounded-2xl bg-[#f8f7f5]/90 border border-border">
               <p className="font-display text-3xl md:text-4xl font-bold text-foreground" dir="ltr">
                 {SITE.stats.projectsCount}
               </p>
-              <p className="text-sm text-muted-foreground mt-1 font-medium">{t.proof.projectsLabel}</p>
+              <p className="text-sm text-muted-foreground mt-1 font-medium">
+                {t.proof.projectsLabel}
+              </p>
             </div>
-            <div className="p-6 rounded-2xl bg-[#f8f7f5] border border-border">
+            <div className="p-6 rounded-2xl bg-[#f8f7f5]/90 border border-border">
               <p className="font-display text-3xl md:text-4xl font-bold text-foreground" dir="ltr">
                 {SITE.stats.clientsCount}
               </p>
-              <p className="text-sm text-muted-foreground mt-1 font-medium">{t.proof.clientsLabel}</p>
+              <p className="text-sm text-muted-foreground mt-1 font-medium">
+                {t.proof.clientsLabel}
+              </p>
             </div>
-            <div className="p-6 rounded-2xl bg-[#f8f7f5] border border-border">
+            <div className="p-6 rounded-2xl bg-[#f8f7f5]/90 border border-border">
               <p className="font-display text-3xl md:text-4xl font-bold text-foreground" dir="ltr">
                 {SITE.stats.experienceYears}
               </p>
-              <p className="text-sm text-muted-foreground mt-1 font-medium">{t.proof.expertiseLabel}</p>
+              <p className="text-sm text-muted-foreground mt-1 font-medium">
+                {t.proof.expertiseLabel}
+              </p>
             </div>
-            <div className="p-6 rounded-2xl bg-[#f8f7f5] border border-border">
+            <div className="p-6 rounded-2xl bg-[#f8f7f5]/90 border border-border">
               <div className="flex items-center gap-1.5">
                 <p className="font-display text-3xl md:text-4xl font-bold text-foreground" dir="ltr">
                   {SITE.stats.googleRating}
                 </p>
                 <Star className="w-5 h-5 fill-primary text-primary" />
               </div>
-              <p className="text-sm text-muted-foreground mt-1 font-medium">{t.proof.ratingLabel}</p>
+              <p className="text-sm text-muted-foreground mt-1 font-medium">
+                {t.proof.ratingLabel}
+              </p>
             </div>
           </div>
 
@@ -222,7 +223,7 @@ const Index = () => {
             {CLIENTS.slice(0, 12).map((client) => (
               <div
                 key={client.name}
-                className="h-20 rounded-xl border border-border bg-white px-4 flex items-center justify-center hover:border-primary/40 transition-colors"
+                className="h-20 rounded-xl border border-border bg-white/95 px-4 flex items-center justify-center hover:border-primary/40 transition-colors"
                 title={`${client.name} — ${client.category}`}
               >
                 <img
@@ -237,8 +238,11 @@ const Index = () => {
         </div>
       </section>
 
-      {/* 3. Featured Case Studies */}
-      <section className="py-20 bg-[#f8f7f5]/80 backdrop-blur-[3px]">
+      {/* 3. Unique Signature Section: Interactive Before/After Anatomy Studio */}
+      <GrowthAnatomyStudio />
+
+      {/* 4. Featured Case Studies */}
+      <section className="py-20 bg-white/65 backdrop-blur-[3px]">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
@@ -261,7 +265,7 @@ const Index = () => {
               <Link
                 key={cs.slug}
                 to={l(`/case-studies/${cs.slug}`)}
-                className="group rounded-3xl bg-white border border-border p-7 flex flex-col justify-between hover:border-primary/50 hover:shadow-xl transition-all"
+                className="group rounded-3xl bg-white/95 border border-border p-7 flex flex-col justify-between hover:border-primary/50 hover:shadow-xl transition-all"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-6">
@@ -278,7 +282,7 @@ const Index = () => {
                     </span>
                   </div>
 
-                  <p className="font-display text-4xl font-extrabold text-primary mb-1" dir="ltr">
+                  <p className="font-display text-4xl font-bold text-primary mb-1" dir="ltr">
                     {cs.headlineMetric}
                   </p>
                   <p className="text-sm font-semibold text-foreground mb-4">{cs.headlineLabel}</p>
@@ -298,17 +302,16 @@ const Index = () => {
         </div>
       </section>
 
-      {/* 4. Services */}
-      <section className="py-20 bg-white/75 backdrop-blur-[3px]">
+      {/* 5. Services (No Pricing) */}
+      <section className="py-20 bg-[#f8f7f5]/75 backdrop-blur-[3px] border-t border-border/80">
         <div className="container mx-auto px-6">
           <div className="flex items-center justify-between gap-4 pb-4 border-b border-border/80 mb-8">
-            <span className="mono-label text-primary">— {t.sections.servicesEyebrow}</span>
+            <span className="mono-label text-primary">{t.sections.servicesEyebrow}</span>
             <span className="mono-label text-muted-foreground">10 CORE SERVICES</span>
           </div>
           <div className="max-w-2xl mb-12">
             <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground">
-              {t.sections.servicesTitle}{" "}
-              <span className="text-gradient-orange">{t.sections.servicesHighlight}</span>
+              {t.sections.servicesTitle} {t.sections.servicesHighlight}
             </h2>
             <p className="text-muted-foreground mt-4 text-base md:text-lg">{t.sections.servicesSub}</p>
           </div>
@@ -321,7 +324,7 @@ const Index = () => {
                 <Link
                   key={s.slug}
                   to={l(`/services/${s.slug}`)}
-                  className="group p-6 rounded-2xl border border-border bg-[#f8f7f5]/60 hover:bg-white hover:border-primary/50 hover:shadow-lg transition-all flex flex-col justify-between"
+                  className="group p-6 rounded-2xl border border-border bg-white/90 hover:bg-white hover:border-primary/50 hover:shadow-lg transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary transition-colors">
@@ -335,7 +338,7 @@ const Index = () => {
                     </p>
                   </div>
                   <div className="mt-5 pt-3 border-t border-border/80 flex items-center justify-between text-xs font-semibold text-foreground/80 group-hover:text-primary">
-                    <span>{localized?.price ?? s.pricingGuide}</span>
+                    <span>{localized?.tag ?? "Explore scope"}</span>
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </div>
                 </Link>
@@ -345,18 +348,17 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Interactive 6-Tab Walkthrough & Client Approval Queue (inspired by curivoxai.com) */}
+      {/* 6. Channel Execution Playbooks */}
       <AgencyWalkthrough />
 
-      {/* 5. Industries */}
-      <section className="py-20 bg-[#f8f7f5]/80 backdrop-blur-[3px] border-y border-border/80">
+      {/* 7. Industries */}
+      <section className="py-20 bg-[#f8f7f5]/75 backdrop-blur-[3px] border-y border-border/80">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div className="max-w-2xl">
               <p className="section-label mb-3">{t.sections.industriesEyebrow}</p>
               <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground">
-                {t.sections.industriesTitle}{" "}
-                <span className="text-gradient-orange">{t.sections.industriesHighlight}</span>
+                {t.sections.industriesTitle} {t.sections.industriesHighlight}
               </h2>
             </div>
             <Link
@@ -371,7 +373,7 @@ const Index = () => {
             {INDUSTRIES.map((ind) => (
               <div
                 key={ind.name}
-                className="p-7 rounded-2xl bg-white border border-border hover:border-primary/40 transition-colors"
+                className="p-7 rounded-2xl bg-white/95 border border-border hover:border-primary/40 transition-colors"
               >
                 <h3 className="font-display text-xl font-bold text-foreground mb-2">{ind.name}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">{ind.desc}</p>
@@ -387,7 +389,7 @@ const Index = () => {
               <Link
                 key={item.slug}
                 to={l(`/industries/${item.slug}`)}
-                className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#FFF8F4] border border-primary/15 hover:border-primary text-xs font-semibold text-foreground hover:text-primary transition-colors"
+                className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-white/90 border border-primary/15 hover:border-primary text-xs font-semibold text-foreground hover:text-primary transition-colors"
               >
                 <IndustryIcon icon={item.icon} className="w-4 h-4 text-primary shrink-0" />
                 <span className="truncate">{item.name}</span>
@@ -397,8 +399,8 @@ const Index = () => {
         </div>
       </section>
 
-      {/* 6. Markets We Serve */}
-      <section className="py-20 bg-white/75 backdrop-blur-[3px]">
+      {/* 8. Markets We Serve */}
+      <section className="py-20 bg-white/70 backdrop-blur-[3px]">
         <div className="container mx-auto px-6">
           <div className="max-w-2xl mb-12">
             <p className="section-label mb-3">{t.sections.marketsEyebrow}</p>
@@ -412,15 +414,15 @@ const Index = () => {
             {MARKETS.map((m) => (
               <div
                 key={m.region}
-                className="p-6 rounded-2xl border border-border bg-[#f8f7f5]/60 flex flex-col justify-between"
+                className="p-6 rounded-2xl border border-border bg-white/90 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center justify-between mb-3 gap-2">
                     <span className="inline-flex items-center gap-1.5 font-display font-bold text-lg text-foreground">
-                      <Globe className="w-4 h-4 text-primary" /> {m.region}
+                      <Globe className="w-4 h-4 text-primary shrink-0" /> {m.region}
                     </span>
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-white border border-border text-foreground">
-                      {m.currency}
+                    <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#f8f7f5] border border-border text-foreground shrink-0">
+                      {m.coverage}
                     </span>
                   </div>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-4">{m.note}</p>
@@ -429,7 +431,7 @@ const Index = () => {
                   {m.cities.map((c) => (
                     <span
                       key={c}
-                      className="text-xs px-2.5 py-1 rounded-full bg-white border border-border text-foreground/80"
+                      className="text-xs px-2.5 py-1 rounded-full bg-[#f8f7f5] border border-border text-foreground/80"
                     >
                       {c}
                     </span>
@@ -441,8 +443,8 @@ const Index = () => {
         </div>
       </section>
 
-      {/* 7. Process */}
-      <section className="py-20 bg-[#0a0a0a]/80 backdrop-blur-sm text-white">
+      {/* 9. Process */}
+      <section className="py-20 bg-[#0a0a0a]/85 backdrop-blur-sm text-white">
         <div className="container mx-auto px-6">
           <div className="max-w-2xl mb-14">
             <p className="section-label mb-3">{t.sections.processEyebrow}</p>
@@ -454,8 +456,8 @@ const Index = () => {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {t.processSteps.map((p) => (
-              <div key={p.step} className="p-6 rounded-2xl bg-white/5 border border-white/10">
-                <span className="font-display text-4xl font-extrabold text-primary">{p.step}</span>
+              <div key={p.step} className="p-6 rounded-2xl bg-white/[0.06] border border-white/10">
+                <span className="font-display text-4xl font-bold text-primary">{p.step}</span>
                 <h3 className="font-display text-xl font-bold mt-4 mb-2 text-white">{p.title}</h3>
                 <p className="text-sm text-white/75 leading-relaxed">{p.desc}</p>
               </div>
@@ -464,15 +466,14 @@ const Index = () => {
         </div>
       </section>
 
-      {/* 8. Client Perspectives */}
-      <section className="py-20 bg-white/75 backdrop-blur-[3px]">
+      {/* 10. Client Perspectives */}
+      <section className="py-20 bg-white/90 backdrop-blur-[4px]">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
               <p className="section-label mb-3">{t.sections.testimonialsEyebrow}</p>
               <h2 className="font-display text-3xl md:text-5xl font-bold text-foreground">
-                {t.sections.testimonialsTitle}{" "}
-                <span className="text-gradient-orange">{t.sections.testimonialsHighlight}</span>
+                {t.sections.testimonialsTitle} {t.sections.testimonialsHighlight}
               </h2>
             </div>
             <Link to={l("/case-studies")} className="text-sm font-semibold text-primary hover:underline">
@@ -484,7 +485,7 @@ const Index = () => {
             {CASE_STUDIES.slice(0, 3).map((cs) => (
               <div
                 key={cs.slug}
-                className="p-7 rounded-2xl border border-border bg-[#f8f7f5]/50 flex flex-col justify-between"
+                className="p-7 rounded-2xl border border-border bg-white/90 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex gap-1 mb-4">
@@ -524,8 +525,8 @@ const Index = () => {
         </div>
       </section>
 
-      {/* 9. FAQ */}
-      <section className="py-20 bg-[#f8f7f5]/75 backdrop-blur-[3px] border-t border-border/80">
+      {/* 11. FAQ */}
+      <section className="py-20 bg-[#f8f7f5]/90 backdrop-blur-[4px] border-t border-border/80">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="text-center mb-12">
             <p className="section-label mb-3">{t.sections.faqEyebrow}</p>
@@ -539,7 +540,7 @@ const Index = () => {
             {t.faqs.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={item.q} className="rounded-2xl bg-white border border-border overflow-hidden">
+                <div key={item.q} className="rounded-2xl bg-white/95 border border-border overflow-hidden">
                   <button
                     type="button"
                     aria-expanded={isOpen}
@@ -563,7 +564,7 @@ const Index = () => {
             })}
           </div>
 
-          <div className="mt-10 p-6 rounded-2xl bg-white border border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="mt-10 p-6 rounded-2xl bg-white/95 border border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
               <div>

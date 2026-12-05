@@ -8,17 +8,17 @@ const qaDatabase = [
   {
     keywords: ["service", "offer", "do", "what", "seo", "ads", "web", "360", "email"],
     answer:
-      "Digital Coyotes offers SEO & AI Search (AEO/GEO), Meta & Google Ads (PPC), Website Design & Development, eCommerce & Shopify, Branding, Social Media, Email Marketing, and Digital 360 full-funnel retainers.",
+      "Digital Coyotes offers SEO & AI Search (AEO/GEO), Meta & Google Ads (PPC), Website Design & Development, eCommerce & Shopify, Branding, Social Media, Email Marketing, and Digital 360 full-funnel teams.",
   },
   {
-    keywords: ["price", "cost", "pricing", "budget", "retainer", "fee", "quote"],
+    keywords: ["scope", "proposal", "quote", "start", "kickoff", "timeline", "retainer", "price", "cost", "pricing", "budget"],
     answer:
-      "Monthly SEO, AEO, Meta Ads, and Google Ads retainers start from ₹25,000/mo ($350 USD / AED 1,300), and custom websites start from ₹45,000 ($650 USD / AED 2,400).",
+      "Every engagement is custom-scoped around your channels, goals, and timeline. Share your website URL on our Contact page or book a 30-min call at /contact#schedule-call for a tailored 48-hour audit and roadmap.",
   },
   {
     keywords: ["schedule", "call", "book", "meeting", "appointment", "calendar"],
     answer:
-      "You can pick a 30-minute slot in your timezone right on our Contact page (#schedule-call), or click Schedule A Call below!",
+      "You can pick a 30-minute slot in your timezone right on our Contact page (#schedule-call), or click Schedule A Call below.",
   },
   {
     keywords: ["contact", "email", "phone", "reach", "whatsapp", "address", "mumbai"],
@@ -40,11 +40,11 @@ const qaDatabase = [
   },
   {
     keywords: ["hello", "hi", "hey"],
-    answer: "Hi! Ask me about Digital Coyotes services, pricing, 23 industries, or scheduling a strategy call.",
+    answer: "Hi! Ask me about Digital Coyotes services, case studies, 23 industries, or booking a strategy call.",
   },
 ];
 
-const QUICK_PROMPTS = ["Services", "Pricing", "Schedule a call", "Industries"];
+const QUICK_PROMPTS = ["Services", "Case studies", "Schedule a call", "Industries"];
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -72,7 +72,7 @@ export default function Chatbot() {
     setTimeout(() => {
       const lowercaseInput = userMessage.toLowerCase();
       let foundAnswer =
-        "I can help with our 10 core services, 23 industries, pricing guides, or scheduling a 30-min call at /contact#schedule-call!";
+        "I can help with our 10 core services, 23 industries, case studies, or scheduling a 30-min call at /contact#schedule-call.";
 
       for (const qa of qaDatabase) {
         if (qa.keywords.some((keyword) => lowercaseInput.includes(keyword))) {

@@ -7,11 +7,10 @@ import {
   buildServiceSchema,
 } from "@/lib/seo";
 import { Link, useParams } from "react-router-dom";
-import { ArrowRight, CheckCircle2, ChevronDown, Clock, DollarSign } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Clock, Layers } from "lucide-react";
 import { useState } from "react";
 import { CORE_SERVICES, getServiceBySlug } from "@/data/services";
 import { useLocale } from "@/lib/locale";
-import heroServices from "@/assets/hero-services.jpg";
 
 const ServicePage = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -89,7 +88,7 @@ const ServicePage = () => {
 
               <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold">
                 <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-border">
-                  <DollarSign className="w-3.5 h-3.5 text-primary" /> {localizedService?.price ?? service.pricingGuide}
+                  <Layers className="w-3.5 h-3.5 text-primary" /> {localizedService?.tag ?? "Tailored Scope"}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-border">
                   <Clock className="w-3.5 h-3.5 text-primary" /> {service.timelineGuide}
@@ -113,8 +112,27 @@ const ServicePage = () => {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-3xl overflow-hidden border border-border shadow-xl aspect-[4/3] bg-white">
-                <img src={heroServices} alt={service.title} className="w-full h-full object-cover" />
+              <div className="rounded-3xl border border-border bg-white shadow-xl p-6 sm:p-7 space-y-4">
+                <div className="flex items-center justify-between border-b border-border pb-3">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
+                    Scope Blueprint
+                  </span>
+                  <span className="text-xs font-medium text-muted-foreground">
+                    {service.deliverables.length} Core Deliverables
+                  </span>
+                </div>
+                <ul className="space-y-2.5">
+                  {service.deliverables.slice(0, 4).map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-foreground/90">
+                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="pt-3 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
+                  <span>Direct Mumbai Senior Team</span>
+                  <span className="font-semibold text-foreground">India · UAE · UK · US</span>
+                </div>
               </div>
             </div>
           </div>

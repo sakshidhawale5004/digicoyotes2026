@@ -142,7 +142,7 @@ export const INDUSTRIES_LIST: IndustryItem[] = [
     ],
     strategies: [
       { title: "Project Landing Microsites", desc: "Fast mobile pages highlighting floor plans, locality connectivity, and RERA/project trust." },
-      { title: "Lead Qualification Funnels", desc: "Filter by budget bracket, configuration, and purchase timeline before booking." },
+      { title: "Lead Qualification Funnels", desc: "Filter by project stage, property configuration, and purchase timeline before booking." },
       { title: "Meta + Google Search Sync", desc: "Capture active buyer intent on Search and retarget with project walkthrough reels." },
       { title: "Instant WhatsApp Routing", desc: "Deliver brochures and schedule site visits automatically." },
     ],
@@ -159,7 +159,7 @@ export const INDUSTRIES_LIST: IndustryItem[] = [
     relatedClients: ["Trillium Real Estate"],
     faqs: [
       { q: "How do you prevent low-quality real estate leads on Meta Ads?", a: "We add higher-intent qualifying form steps, exclude irrelevant placements, and pair ads with dedicated project landing pages." },
-      { q: "Can you market luxury properties in Dubai as well as India?", a: "Yes. We build AED/USD/INR campaign funnels with Arabic and English creative support for UAE and Indian launches." },
+      { q: "Can you market luxury properties in Dubai as well as India?", a: "Yes. We build localized regional campaign funnels with Arabic and English creative support for UAE and Indian launches." },
       { q: "Do you integrate with real estate CRMs?", a: "Yes, we connect lead forms and landing pages to standard CRMs, Google Sheets, and WhatsApp pipelines." },
     ],
   },
@@ -194,7 +194,7 @@ export const INDUSTRIES_LIST: IndustryItem[] = [
       { label: "Website Design", slug: "website-design" },
     ],
     faqs: [
-      { q: "Why is AEO/GEO important for SaaS brands?", a: "Software buyers increasingly ask ChatGPT, Gemini, and Perplexity to shortlist tools by category and budget. AEO ensures your SaaS is accurately cited." },
+      { q: "Why is AEO/GEO important for SaaS brands?", a: "Software buyers increasingly ask ChatGPT, Gemini, and Perplexity to shortlist tools by category and use case. AEO ensures your SaaS is accurately cited." },
       { q: "Can you build marketing sites in React or Webflow/WordPress while our app stays separate?", a: "Yes, we build fast marketing frontends cleanly separated from your core SaaS application." },
       { q: "Do you write product comparison and integration pages?", a: "Yes, BOFU comparison and integration templates are a core part of our SaaS SEO retainers." },
     ],
@@ -837,7 +837,7 @@ export const INDUSTRIES_LIST: IndustryItem[] = [
     ],
     strategies: [
       { title: "100% NDA & Ghost Delivery", desc: "We operate behind your brand, email domain, or Slack workspace if required." },
-      { title: "Fixed Wholesale Retainers", desc: "Predictable agency margins across SEO, PPC, Shopify, and custom web builds." },
+      { title: "Dedicated Wholesale Pods", desc: "Reliable agency delivery across SEO, PPC, Shopify, and custom web builds." },
       { title: "UK / US / UAE Overlap", desc: "Daily status updates aligned to your account managers' time zones." },
       { title: "QA & Technical Standards", desc: "Clean code, Core Web Vitals checks, and client-ready white-label reports." },
     ],
@@ -854,7 +854,7 @@ export const INDUSTRIES_LIST: IndustryItem[] = [
     faqs: [
       { q: "Will you ever contact our end clients directly without permission?", a: "Never. Every white-label partnership is governed by a strict non-solicitation and mutual NDA agreement." },
       { q: "Can we start with a single white-label website or SEO audit before signing a monthly pod?", a: "Yes. Most agency partners start with a single trial website build or technical SEO audit to verify speed and quality." },
-      { q: "How do UK, US, and UAE agencies pay for white-label retainers?", a: "We support Wise, Stripe, PayPal, and international bank transfers in GBP, USD, AED, or INR." },
+      { q: "How do UK, US, and UAE agencies structure white-label engagements?", a: "We work either as dedicated monthly sprint pods or per-project builds with clear SLAs, shared Slack/ClickUp tracking, and NDA protection." },
     ],
   },
 ];

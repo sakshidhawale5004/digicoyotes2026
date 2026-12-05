@@ -14,8 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["Poppins", "system-ui", "sans-serif"],
-        body: ["Open Sans", "system-ui", "sans-serif"],
+        sans: ["Google Sans", "system-ui", "-apple-system", "sans-serif"],
+        display: ["Google Sans", "system-ui", "-apple-system", "sans-serif"],
+        body: ["Google Sans", "system-ui", "-apple-system", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",

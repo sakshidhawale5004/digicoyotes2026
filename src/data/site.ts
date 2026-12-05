@@ -117,33 +117,33 @@ export const MARKETS = [
   {
     region: "India",
     cities: ["Mumbai", "Pune", "Satara", "Karad", "Kolhapur", "Indore"],
-    currency: "INR (₹)",
+    coverage: "IST · Mumbai HQ",
     note: "Full-service digital growth, local SEO, and performance marketing from our Mumbai base.",
   },
   {
     region: "UAE / Dubai",
     cities: ["Dubai", "Abu Dhabi"],
-    currency: "AED",
+    coverage: "GST · 1.5h Overlap",
     note: "Fast WhatsApp collaboration, performance marketing, and bilingual-ready web builds.",
   },
   {
     region: "United Kingdom",
     cities: ["London", "Manchester"],
-    currency: "GBP (£)",
+    coverage: "GMT / BST Overlap",
     note: "Dedicated web, SEO, and white-label delivery with daily IST–GMT/BST overlap.",
   },
   {
     region: "United States",
     cities: ["New York", "Remote US"],
-    currency: "USD ($)",
+    coverage: "EST / PST Overlap",
     note: "Offshore growth, Shopify, and healthcare/D2C performance teams with clear SLAs.",
   },
 ];
 
 export const HOME_FAQS = [
   {
-    q: "How much do Digital Coyotes retainers and website projects cost?",
-    a: "Website design and development projects typically start from ₹45,000 (or $650 USD / £520 GBP / AED 2,400), while monthly SEO, AEO, and performance marketing retainers start from ₹25,000/month ($350 USD). Every proposal includes clear deliverables and timelines upfront.",
+    q: "How are Digital Coyotes projects and monthly engagements scoped?",
+    a: "Every engagement starts with a 48-hour audit of your current site, search footprint, and ad accounts. We then share a custom Statement of Work outlining exact deliverables, sprint milestones, and timelines tailored to your growth stage.",
   },
   {
     q: "How quickly can we launch a website or ad campaign?",

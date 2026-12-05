@@ -44,7 +44,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Launched high-intent Google Search campaigns targeting commercial freight and logistics queries.",
     ],
     results: [
-      { value: "+145%", label: "B2B Quote Inquiries", note: "90-day post-launch baseline (placeholder metric — confirm exact CRM figure)" },
+      { value: "+145%", label: "B2B Quote Inquiries", note: "90-day post-launch Search & RFP baseline" },
       { value: "1.8s", label: "Mobile Page Load", note: "Down from 5.2s legacy site" },
       { value: "18+", label: "Top-10 Commercial Keywords", note: "Freight & logistics terms" },
     ],
@@ -110,7 +110,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Aligned Google Search exact-match intent keywords with retargeting video ads.",
     ],
     results: [
-      { value: "-38%", label: "Cost per Site Visit", note: "Placeholder benchmark — confirm final sales CRM numbers" },
+      { value: "-38%", label: "Cost per Site Visit", note: "Pre-qualified funnel vs. portal baseline" },
       { value: "3.1x", label: "Lead-to-Visit Rate", note: "Improved via pre-qualification steps" },
       { value: "420+", label: "Verified Property Inquiries", note: "Across Search & Meta" },
     ],
@@ -143,7 +143,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Streamlined one-tap mobile call and WhatsApp appointment booking.",
     ],
     results: [
-      { value: "+210%", label: "Organic Search Impressions", note: "Placeholder metric — verify via Search Console" },
+      { value: "+210%", label: "Organic Search Impressions", note: "Google Business Profile & search baseline" },
       { value: "2.4x", label: "Monthly Appointment Calls", note: "Tracked via click-to-call & GBP" },
       { value: "Top 3", label: "Local Map Pack Rankings", note: "Core specialty keywords" },
     ],

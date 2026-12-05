@@ -1,85 +1,65 @@
-import { useEffect, useState } from "react";
+import { ComponentType, useEffect, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useLocale } from "@/lib/locale";
 
-const ScrollHorizonLayers = () => {
+const ScrollAmbientBackdrop = () => {
   const { scrollYProgress } = useScroll();
   const smooth = useSpring(scrollYProgress, { stiffness: 80, damping: 24, mass: 0.5 });
 
-  // Stage 1 (0-25%): Bright warm-cream light canvas with soft apricot glow
-  // Stage 2 (25-68%): Subtle drifting architectural light rings on clean light backdrop
-  // Stage 3 (68-100%): Smoothly deepens behind Process/Footer where the true un-inverted glowing GIF emerges
-  const topGlowX = useTransform(smooth, [0, 0.5, 1], ["12%", "-15%", "8%"]);
-  const topGlowY = useTransform(smooth, [0, 0.5, 1], ["-10%", "25%", "10%"]);
-  const orbitRotate = useTransform(smooth, [0, 1], [0, 90]);
-  const orbitScale = useTransform(smooth, [0, 0.5, 1], [0.9, 1.15, 1.05]);
-
-  const darkBackdropOpacity = useTransform(smooth, [0, 0.45, 0.72, 1], [0, 0.04, 0.55, 0.9]);
-  const gifOpacity = useTransform(smooth, [0, 0.55, 0.78, 1], [0, 0.08, 0.65, 0.9]);
-  const gifScale = useTransform(smooth, [0.5, 1], [0.9, 1.12]);
-  const gridY = useTransform(smooth, [0, 1], ["0px", "-60px"]);
+  const topGlowX = useTransform(smooth, [0, 0.5, 1], ["10%", "-14%", "8%"]);
+  const topGlowY = useTransform(smooth, [0, 0.5, 1], ["-8%", "24%", "10%"]);
+  const darkBackdropOpacity = useTransform(smooth, [0, 0.72, 0.86, 0.96, 1], [0, 0.03, 0.18, 0.88, 0.96]);
+  const gridY = useTransform(smooth, [0, 1], ["0px", "-56px"]);
 
   return (
     <>
-      {/* Subtle architectural grid on bright cream canvas */}
       <motion.div className="absolute inset-0 bg-grid-pattern opacity-35" style={{ y: gridY }} />
 
-      {/* Clean drifting warm-peach atmospheric glow for light sections */}
       <motion.div
-        className="absolute right-[-12%] top-[-8%] w-[620px] h-[620px] rounded-full blur-[140px]"
+        className="absolute right-[-12%] top-[-8%] w-[580px] h-[580px] rounded-full blur-[130px]"
         style={{
           x: topGlowX,
           y: topGlowY,
-          background: "radial-gradient(circle, rgba(255,90,31,0.14) 0%, rgba(255,175,110,0.08) 55%, transparent 75%)",
+          background:
+            "radial-gradient(circle, rgba(255,90,31,0.14) 0%, rgba(255,175,110,0.08) 55%, transparent 75%)",
         }}
       />
 
-      {/* Minimalist subtle orbital arc visible during mid-page scroll */}
       <motion.div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-        style={{ rotate: orbitRotate, scale: orbitScale }}
-      >
-        <div className="w-[760px] h-[760px] rounded-full border border-[#ff5a1f]/[0.08]" />
-      </motion.div>
-
-      {/* Smooth dark backdrop transition for lower sections & footer */}
-      <motion.div
-        className="absolute inset-0 bg-[#070506]"
+        className="absolute inset-0 bg-[#090707]"
         style={{ opacity: darkBackdropOpacity }}
       />
-
-      {/* True un-inverted glowing 3D particle sphere GIF (blooms cleanly on dark lower canvas via screen blend + soft radial mask) */}
-      <motion.div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 will-change-transform"
-        style={{ opacity: gifOpacity, scale: gifScale }}
-      >
-        <div
-          className="w-[460px] h-[460px] sm:w-[620px] sm:h-[620px] md:w-[740px] md:h-[740px]"
-          style={{
-            WebkitMaskImage: "radial-gradient(circle, #000 42%, transparent 72%)",
-            maskImage: "radial-gradient(circle, #000 42%, transparent 72%)",
-          }}
-        >
-          <img
-            src="/scroll-horizon-bg.gif"
-            alt=""
-            className="w-full h-full object-contain mix-blend-screen select-none"
-            style={{ filter: "hue-rotate(14deg) saturate(1.3)" }}
-          />
-        </div>
-      </motion.div>
     </>
   );
 };
 
 /**
- * Full-page fixed ambient backdrop: clean bright cream at hero, evolving smoothly
- * into the glowing 3D particle sphere as the user scrolls toward the lower sections.
+ * Full-page fixed 3D scroll canvas + smooth light-to-dark ambient backdrop.
+ * Dynamically loads Three.js / React Three Fiber strictly on the client so
+ * static SSR prerendering stays fast and Node-safe.
  */
 const ScrollHorizonBg = () => {
   const [mounted, setMounted] = useState(false);
+  const [Scene3D, setScene3D] = useState<ComponentType<{ isRtl?: boolean }> | null>(null);
+  const { meta } = useLocale();
 
   useEffect(() => {
     setMounted(true);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) return;
+
+    let active = true;
+    import("./Scroll3DScene")
+      .then((mod) => {
+        if (active) setScene3D(() => mod.default);
+      })
+      .catch(() => {
+        // Gracefully keep CSS ambient backdrop if WebGL fails to initialize
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
@@ -87,7 +67,8 @@ const ScrollHorizonBg = () => {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#FFF9F5]"
     >
-      {mounted && <ScrollHorizonLayers />}
+      {mounted && <ScrollAmbientBackdrop />}
+      {mounted && Scene3D && <Scene3D isRtl={meta.dir === "rtl"} />}
     </div>
   );
 };

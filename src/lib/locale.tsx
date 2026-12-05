@@ -58,7 +58,7 @@ export const LocaleProvider = ({ children }: { children: React.ReactNode }) => {
       <div
         dir={meta.dir}
         lang={meta.htmlLang}
-        style={meta.dir === "rtl" ? { fontFamily: "'Cairo', 'Open Sans', sans-serif" } : undefined}
+        style={meta.dir === "rtl" ? { fontFamily: "'Google Sans', 'Cairo', sans-serif" } : undefined}
       >
         {children}
       </div>

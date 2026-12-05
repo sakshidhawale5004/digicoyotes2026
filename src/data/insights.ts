@@ -39,7 +39,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
       },
       {
         heading: "Write answer-first 40–60 word opening blocks",
-        body: "Open every core service page and guide with a concise paragraph that directly answers who you serve, what you deliver, and typical pricing or timelines. Large language models frequently extract these self-contained definitions.",
+        body: "Open every core service page and guide with a concise paragraph that directly answers who you serve, what you deliver, and expected timelines. Large language models frequently extract these self-contained definitions.",
       },
       {
         heading: "Connect your entity across third-party platforms",
@@ -127,16 +127,16 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     tag: "Branding",
     sections: [
       {
-        heading: "Replace generic office stock with real project proof",
-        body: "Nothing signals a template faster than stock office photography labelled as portfolio projects. Even 4 honest case studies showing the client's logo, challenge, approach, and real outcomes outperform generic mock projects.",
+        heading: "Show real client work instead of generic templates",
+        body: "Nothing signals an unestablished agency faster than generic stock mockups. Even four detailed case studies showing the client's brand, the growth bottleneck, your methodology, and real campaign numbers outperform polished placeholder visuals.",
       },
       {
-        heading: "Eliminate conflicting stats and placeholder tags",
-        body: "Align your founding year, client count, and social share cards (OG tags) across your homepage, About page, and footer. Fix small trust leaks like free Gmail contact addresses or missing LinkedIn links immediately.",
+        heading: "Keep company credentials consistent across every touchpoint",
+        body: "Prospects cross-check your website against LinkedIn, Google Business Profile, and Clutch. Keep your founding year, leadership profiles, domain email address, and client roster aligned everywhere.",
       },
       {
-        heading: "Show real people and clear legal policies",
-        body: "Publishing real team photos, a Mumbai office address, international phone formatting, and Privacy/Terms/Cookie policies reassures overseas buyers before they book a discovery call.",
+        heading: "Publish real team leadership and clear legal compliance",
+        body: "Showing your actual leadership team, physical office address, international phone access, and clear Privacy, Terms, and Cookie policies gives overseas decision-makers confidence before booking an introductory call.",
       },
     ],
   },
@@ -158,12 +158,12 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     tag: "Web Design",
     sections: [
       {
-        heading: "Never layer hero images behind mobile text without contrast",
-        body: "On desktop, split heroes look spacious; on 375px phones, absolute-positioned illustrations easily collide with headlines and buttons. Always stack media cleanly in a responsive grid on mobile.",
+        heading: "Keep hero headlines legible without overlapping background art",
+        body: "On desktop, split heroes look spacious; on handheld screens, layered graphics can easily collide with headlines and primary buttons. Stack visuals cleanly in a responsive grid so the main value proposition and CTA are effortless to tap.",
       },
       {
-        heading: "Never hide sections at zero opacity on load",
-        body: "Aggressive scroll-reveal animations that start at opacity 0 leave visitors staring at blank gaps on fast scrolls or slow connections. Reveal motion subtly without making content invisible.",
+        heading: "Make core value props visible immediately on scroll",
+        body: "Overly aggressive entrance transitions delay reading and create empty gaps while users skim quickly down a page. Keep motion subtle and ensure headings, proof points, and forms stay readable at every scroll speed.",
       },
     ],
   },

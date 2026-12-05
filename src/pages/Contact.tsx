@@ -2,9 +2,8 @@ import Layout from "@/components/Layout";
 import HeroSlider from "@/components/HeroSlider";
 import ScheduleCall from "@/components/ScheduleCall";
 import { SeoHead, buildBreadcrumbSchema, buildOrganizationSchema } from "@/lib/seo";
-import { Mail, Phone, MapPin, CheckCircle2, Clock } from "lucide-react";
+import { Mail, Phone, MapPin, CheckCircle2, Clock, Globe } from "lucide-react";
 import { useState } from "react";
-import heroContact from "@/assets/hero-contact.jpg";
 import { SITE } from "@/data/site";
 import { CORE_SERVICES } from "@/data/services";
 import { useLocale } from "@/lib/locale";
@@ -17,7 +16,7 @@ const ContactPage = () => {
     email: "",
     phone: "",
     service: "",
-    budget: "",
+    timeline: "",
     website: "",
     message: "",
   });
@@ -30,7 +29,7 @@ const ContactPage = () => {
       email: "",
       phone: "",
       service: "",
-      budget: "",
+      timeline: "",
       website: "",
       message: "",
     });
@@ -60,8 +59,33 @@ const ContactPage = () => {
         ctaLink="#schedule-call"
         secondaryCtaText={t.contact.secondaryCta}
         secondaryCtaLink={l("/case-studies")}
-        backgroundImage={heroContact}
-        imageAlt="Contact Digital Coyotes team"
+        visual={
+          <div className="rounded-3xl border border-border bg-white shadow-xl p-6 sm:p-7 space-y-5">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                <Globe className="w-4 h-4" /> Direct Strategy Desk
+              </span>
+              <span className="text-xs font-medium text-muted-foreground">1-Business-Day SLA</span>
+            </div>
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              {[
+                { city: "Mumbai HQ", zone: "IST · Primary Studio" },
+                { city: "Dubai / UAE", zone: "GST · 1.5h Overlap" },
+                { city: "London / UK", zone: "GMT · Daily Sync" },
+                { city: "New York / US", zone: "EST · Morning Overlap" },
+              ].map((hub) => (
+                <div key={hub.city} className="p-3.5 rounded-2xl bg-[#f8f7f5] border border-border">
+                  <p className="font-display font-bold text-sm text-foreground">{hub.city}</p>
+                  <p className="text-muted-foreground mt-0.5">{hub.zone}</p>
+                </div>
+              ))}
+            </div>
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground border-t border-border">
+              <span dir="ltr" className="font-semibold text-foreground">{SITE.email}</span>
+              <span dir="ltr" className="font-semibold text-primary">{SITE.phone}</span>
+            </div>
+          </div>
+        }
       />
 
       <ScheduleCall />
@@ -181,29 +205,24 @@ const ContactPage = () => {
                           {t.serviceNames[s.slug]?.name ?? s.navName}
                         </option>
                       ))}
-                      <option value="Full-Funnel Retainer">Full-Funnel Retainer</option>
+                      <option value="Digital 360 Pod">Digital 360 Full-Funnel Pod</option>
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="contact-budget" className="block text-sm font-medium mb-1.5">
-                      {t.contact.budgetLabel}
+                    <label htmlFor="contact-timeline" className="block text-sm font-medium mb-1.5">
+                      {t.contact.timelineLabel}
                     </label>
                     <select
-                      id="contact-budget"
-                      value={formData.budget}
-                      onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                      id="contact-timeline"
+                      value={formData.timeline}
+                      onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl border border-border bg-[#f8f7f5]/60 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
                     >
                       <option value="">--</option>
-                      <option value="₹25k–₹50k/mo ($350–$650 / AED 1,300–2,400)">
-                        ₹25k–₹50k/mo · $350–$650 · AED 1,300–2,400
-                      </option>
-                      <option value="₹50k–₹1.5L ($650–$2,000 / AED 2,400–7,500)">
-                        ₹50k–₹1.5L · $650–$2,000 · AED 2,400–7,500
-                      </option>
-                      <option value="₹1.5L+ / $2,000+ / AED 7,500+">
-                        ₹1.5L+ · $2,000+ · AED 7,500+
-                      </option>
+                      <option value="Immediate (this week)">Immediate (this week)</option>
+                      <option value="Within 30 days">Within 30 days</option>
+                      <option value="Next quarter">Next quarter</option>
+                      <option value="48-hour audit first">48-hour audit first</option>
                     </select>
                   </div>
                 </div>

@@ -12,7 +12,6 @@ export interface ServiceItem {
   metaDescription: string;
   shortDesc: string;
   answerFirst: string;
-  pricingGuide: string;
   timelineGuide: string;
   deliverables: string[];
   process: { step: string; title: string; desc: string }[];
@@ -34,8 +33,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     shortDesc:
       "Technical SEO, keyword architecture, local map rankings, and authority content built for long-term organic growth.",
     answerFirst:
-      "Digital Coyotes delivers technical SEO, on-page optimization, local Google Business Profile growth, and authority link building for brands across India, UAE, UK, and US. Retainers start from ₹25,000/month ($350 USD) with monthly keyword, traffic, and conversion reporting.",
-    pricingGuide: "From ₹25,000 / $350 USD / AED 1,300 per month",
+      "Digital Coyotes delivers technical SEO, on-page optimization, local Google Business Profile growth, and authority link building for brands across India, UAE, UK, and US—backed by monthly keyword, traffic, and conversion reporting.",
     timelineGuide: "Technical fixes in Weeks 1–3; compounding ranking gains in 3–6 months",
     deliverables: [
       "Full technical SEO audit, Core Web Vitals & crawl cleanup",
@@ -88,7 +86,6 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Answer-first content, entity consistency, schema, and AI-crawler readiness so ChatGPT, Gemini, and Perplexity cite your brand.",
     answerFirst:
       "Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) structure your website, schema, third-party citations, and answer-first content so AI platforms like ChatGPT, Google AI Overviews, Gemini, and Perplexity accurately recommend your brand.",
-    pricingGuide: "From ₹30,000 / $400 USD / AED 1,500 per month",
     timelineGuide: "Entity & schema foundations in 30 days; AI citation tracking monthly",
     deliverables: [
       "AI search visibility audit across ChatGPT, Perplexity, Gemini & AI Overviews",
@@ -141,7 +138,6 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Scroll-stopping reels, static ad testing, WhatsApp/lead funnels, and Conversions API tracking built to lower CPL and scale ROAS.",
     answerFirst:
       "Digital Coyotes manages full-funnel Facebook and Instagram advertising—combining creative hooks, Meta Pixel and Conversions API setup, and disciplined budget pacing—to lower cost per lead and scale e-commerce ROAS across India, UAE, UK, and US.",
-    pricingGuide: "Management from ₹25,000 / $350 USD per month (excl. ad spend)",
     timelineGuide: "Creative & pixel setup in 7–10 days; optimization sprints weekly",
     deliverables: [
       "Ad account structure, Meta Pixel & Conversions API (CAPI) verification",
@@ -165,8 +161,8 @@ export const CORE_SERVICES: ServiceItem[] = [
     ],
     faqs: [
       {
-        q: "What minimum ad budget do you recommend for Meta Ads?",
-        a: "For local Indian lead generation, we usually recommend starting around ₹30,000–₹50,000/month in ad spend; for D2C e-commerce or UAE/UK/US markets, $1,000–$2,500+/month allows faster statistical learning.",
+        q: "How do you structure Meta Ads testing and ad spend?",
+        a: "We recommend ad spend based on your target market, average order value, and conversion goal rather than rigid minimums—isolating creative hooks first so winning angles scale cleanly without wasted impressions.",
       },
       {
         q: "Do you design the ad creatives and write copy?",
@@ -193,7 +189,6 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Search, Shopping, and Performance Max campaigns with tight keyword intent, negative lists, and landing page conversion tracking.",
     answerFirst:
       "Digital Coyotes builds and manages high-intent Google Search, Google Shopping, and Performance Max campaigns with GA4 conversion tracking, negative keyword discipline, and dedicated landing pages so your budget captures ready-to-buy prospects.",
-    pricingGuide: "Management from ₹25,000 / $350 USD per month (excl. ad spend)",
     timelineGuide: "Account build & tracking live within 7–10 business days",
     deliverables: [
       "High-intent keyword research & negative keyword architecture",
@@ -244,8 +239,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     shortDesc:
       "Mobile-first UI/UX, clean code, fast Core Web Vitals, and built-in SEO structure for service businesses and B2B brands.",
     answerFirst:
-      "Digital Coyotes designs and develops fast, mobile-first corporate websites and landing pages on React, Next.js, WordPress, and Webflow. Projects start from ₹45,000 ($650 USD) and ship with technical SEO, schema markup, analytics, and conversion tracking.",
-    pricingGuide: "Custom sites from ₹45,000 / $650 USD / AED 2,400",
+      "Digital Coyotes designs and develops fast, mobile-first corporate websites and landing pages on React, Next.js, WordPress, and Webflow—shipping with technical SEO, schema markup, analytics, and conversion tracking.",
     timelineGuide: "3–5 weeks from wireframe sign-off to production launch",
     deliverables: [
       "UX wireframes & custom Figma UI design system",
@@ -270,7 +264,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     faqs: [
       {
         q: "Which platforms do you build websites on?",
-        a: "We build on WordPress, Shopify, React/Next.js, and custom PHP/HTML depending on your editing workflow, performance needs, and budget.",
+        a: "We build on WordPress, Shopify, React/Next.js, and custom PHP/HTML depending on your editing workflow, scale, and performance requirements.",
       },
       {
         q: "Will my new website be SEO-friendly and mobile-responsive?",
@@ -295,7 +289,6 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Shopify & WooCommerce storefronts, checkout CRO, and marketplace listing & ad optimization built to increase AOV and conversion rate.",
     answerFirst:
       "Digital Coyotes builds and scales Shopify, WooCommerce, and marketplace stores (including Amazon)—combining fast mobile product pages, checkout CRO, payment/shipping integrations, and paid acquisition to grow online revenue.",
-    pricingGuide: "Store builds from ₹55,000 / $800 USD; growth retainers from ₹25,000/mo",
     timelineGuide: "Store launch in 3–6 weeks depending on SKU count & integrations",
     deliverables: [
       "Shopify / WooCommerce custom storefront design & theme setup",
@@ -345,7 +338,6 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Positioning, logo systems, typography, colour palettes, packaging, and brand guidelines that look credible in every market.",
     answerFirst:
       "Digital Coyotes crafts cohesive brand identities—from positioning and logo systems to typography, packaging, and digital brand guidelines—backed by 60+ brand identity deliveries across healthcare, fashion, food, finance, and technology.",
-    pricingGuide: "Brand identity packages from ₹35,000 / $500 USD / AED 1,850",
     timelineGuide: "2–4 weeks from brand discovery to final guidelines kit",
     deliverables: [
       "Brand positioning, messaging pillars & tone-of-voice guide",
@@ -394,7 +386,6 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Content calendars, Reels & short-form video production, LinkedIn executive presence, and creator collaborations.",
     answerFirst:
       "Digital Coyotes manages end-to-end social media marketing and content production—spanning monthly content calendars, Instagram Reels, LinkedIn B2B authority, photography/video editing, and influencer partnerships for 50+ managed brand accounts.",
-    pricingGuide: "Retainers from ₹25,000 / $350 USD per month",
     timelineGuide: "Strategy & first 30-day calendar ready in 7–10 days",
     deliverables: [
       "Monthly content strategy & platform-specific editorial calendar",
@@ -439,8 +430,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     metaTitle: "Digital 360 Full-Funnel Marketing Retainer | Digital Coyotes",
     metaDescription: "Get SEO, AI Search (AEO), Meta & Google Ads, social content, email retention, and continuous website optimization under one coordinated retainer.",
     shortDesc: "Your whole marketing team in one retainer—combining SEO & AI Search, PPC, social media, email marketing, and landing page CRO.",
-    answerFirst: "Digital 360 gives growing brands a complete cross-functional marketing pod—strategy, SEO & AI search, Meta & Google Ads, social content, email automation, and continuous website CRO—under one predictable monthly retainer starting from ₹65,000/month ($950 USD).",
-    pricingGuide: "From ₹65,000 / $950 USD / AED 3,500 per month",
+    answerFirst: "Digital 360 gives growing brands a complete cross-functional marketing pod—strategy, SEO & AI search, Meta & Google Ads, social content, email automation, and continuous website CRO—working as one coordinated team.",
     timelineGuide: "Full-stack onboarding & roadmap in 10 business days",
     deliverables: [
       "Dedicated strategist, designer, web developer & paid media lead",
@@ -459,7 +449,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     benefits: [
       "One coordinated team instead of juggling 4 separate agencies or freelancers",
       "Faster experimentation when creative, landing pages, and ads share one desk",
-      "Predictable monthly investment with transparent pipeline attribution",
+      "Predictable sprint cadence with transparent pipeline attribution",
       "Ideal for scale-ups, D2C brands, clinics, and B2B growth teams",
     ],
     faqs: [
@@ -486,7 +476,6 @@ export const CORE_SERVICES: ServiceItem[] = [
     metaDescription: "Turn one-time buyers and leads into repeat revenue with automated welcome flows, cart recovery, newsletters, and segmentation.",
     shortDesc: "Automated welcome series, abandoned-cart recovery, segmentation, and high-converting retention campaigns that lift customer LTV.",
     answerFirst: "Digital Coyotes designs, writes, and automates high-converting email marketing programs—covering Klaviyo, Mailchimp, and HubSpot welcome flows, abandoned-cart recovery, B2B lead nurture, and segmented promotional campaigns that bring customers back.",
-    pricingGuide: "From ₹20,000 / $300 USD / AED 1,100 per month",
     timelineGuide: "Core automated flows live within 14 days",
     deliverables: [
       "Email deliverability audit (SPF, DKIM, DMARC & list hygiene)",

@@ -1,4 +1,4 @@
-import { forwardRef } from "react";
+import { forwardRef, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useLocale } from "@/lib/locale";
@@ -15,6 +15,7 @@ interface HeroSliderProps {
   secondaryCtaLink?: string;
   backgroundImage?: string;
   imageAlt?: string;
+  visual?: ReactNode;
   dark?: boolean;
 }
 
@@ -32,6 +33,7 @@ const HeroSlider = forwardRef<HTMLElement, HeroSliderProps>(
       secondaryCtaLink = "/case-studies",
       backgroundImage,
       imageAlt = "Digital Coyotes agency showcase",
+      visual,
       dark = false,
     },
     ref
@@ -40,19 +42,20 @@ const HeroSlider = forwardRef<HTMLElement, HeroSliderProps>(
     const resolvedHighlight = highlight ?? (rotatingWords && rotatingWords[0]) ?? "";
     const resolvedCtaLink = ctaLink.startsWith("#") ? ctaLink : l(ctaLink);
     const resolvedSecondaryLink = l(secondaryCtaLink);
+    const hasSideVisual = Boolean(visual || backgroundImage);
 
     return (
       <section
         ref={ref}
         className={`relative overflow-hidden py-14 md:py-20 lg:py-24 ${
           dark
-            ? "bg-[#0a0a0a] text-white"
-            : "bg-[#f8f7f5] text-[#0a0a0a] bg-grid-pattern"
+            ? "bg-[#0a0a0a]/85 text-white"
+            : "bg-[#f8f7f5]/80 text-[#0a0a0a] bg-grid-pattern backdrop-blur-[2px]"
         }`}
       >
         <div className="container mx-auto px-6 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className={backgroundImage ? "lg:col-span-7" : "lg:col-span-9"}>
+            <div className={hasSideVisual ? "lg:col-span-7" : "lg:col-span-9"}>
               <div className="inline-flex items-center gap-2 mb-5">
                 <span className="w-2 h-2 rounded-full bg-primary" />
                 <span
@@ -113,17 +116,21 @@ const HeroSlider = forwardRef<HTMLElement, HeroSliderProps>(
               </div>
             </div>
 
-            {backgroundImage && (
-              <div className="lg:col-span-5">
-                <div className="relative rounded-3xl overflow-hidden border border-black/10 shadow-2xl bg-black/5 aspect-[4/3]">
-                  <img
-                    src={backgroundImage}
-                    alt={imageAlt}
-                    className="w-full h-full object-cover"
-                    loading="eager"
-                  />
+            {visual ? (
+              <div className="lg:col-span-5">{visual}</div>
+            ) : (
+              backgroundImage && (
+                <div className="lg:col-span-5">
+                  <div className="relative rounded-3xl overflow-hidden border border-black/10 shadow-2xl bg-black/5 aspect-[4/3]">
+                    <img
+                      src={backgroundImage}
+                      alt={imageAlt}
+                      className="w-full h-full object-cover"
+                      loading="eager"
+                    />
+                  </div>
                 </div>
-              </div>
+              )
             )}
           </div>
         </div>

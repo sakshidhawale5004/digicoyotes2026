@@ -46,8 +46,8 @@ const LEGAL_CONTENT = {
         body: "By accessing digitalcoyotes.com, you agree to use this website lawfully and not attempt to disrupt, scrape, or compromise site infrastructure.",
       },
       {
-        heading: "2. Proposals, timelines & pricing guides",
-        body: "Pricing guides displayed on service pages are indicative starting ranges in INR, USD, AED, or GBP. Exact project scope, milestones, payment schedules, and intellectual property terms are defined in your signed Statement of Work (SOW).",
+        heading: "2. Proposals, timelines & scope",
+        body: "Exact project scope, milestones, delivery schedules, and intellectual property terms are defined individually in your signed Statement of Work (SOW).",
       },
       {
         heading: "3. Intellectual property",

@@ -80,6 +80,18 @@ describe("Digital Coyotes SEO, Localization & Content Integrity", () => {
     expect(contactPage.html).toContain("Schedule a Strategy Meeting");
   });
 
+  it("excludes agency pricing and renders the unique Before/After Anatomy Studio on home", () => {
+    const home = render("/");
+    expect(home.html).toContain("Drag the lens to inspect what we actually fix");
+    expect(home.html).not.toMatch(/₹25,000|₹45,000|\$350|\$650|AED 1,300|AED 2,400|Estimated Budget/i);
+
+    const seoPage = render("/services/seo");
+    expect(seoPage.html).not.toMatch(/₹25,000|\$350|AED 1,300/i);
+
+    const contactPage = render("/contact");
+    expect(contactPage.html).not.toContain("Estimated Budget");
+  });
+
   it("has 2026 insights articles with valid slugs", () => {
     expect(INSIGHT_ARTICLES.length).toBeGreaterThanOrEqual(6);
     for (const article of INSIGHT_ARTICLES) {

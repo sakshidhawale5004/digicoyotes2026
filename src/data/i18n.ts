@@ -75,7 +75,7 @@ export interface LocalizedDictionary {
   };
   processSteps: { step: string; title: string; desc: string }[];
   faqs: { q: string; a: string }[];
-  serviceNames: Record<string, { name: string; desc: string; price: string }>;
+  serviceNames: Record<string, { name: string; desc: string; tag: string }>;
   footer: {
     eyebrow: string;
     headingStart: string;
@@ -119,7 +119,7 @@ export interface LocalizedDictionary {
     phoneLabel: string;
     websiteLabel: string;
     serviceLabel: string;
-    budgetLabel: string;
+    timelineLabel: string;
     goalsLabel: string;
     submit: string;
     directChannels: string;
@@ -146,17 +146,17 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       languageLabel: "Region / Language",
     },
     hero: {
-      announcement: "Featured Case Study: Dermatiqua — 290 Meta Conversations at ₹39.58",
+      announcement: "Case Study: Dermatiqua — 290 Meta Consultations at ₹39.58 / Chat",
       announcementCta: "View Case Study",
-      badge: "DIGITAL AGENCY",
-      h1Start: "Innovative solutions for",
-      h1Highlight: "Brand Strategy",
+      badge: "MUMBAI STUDIO · INDIA · UAE · UK · US",
+      h1Start: "Websites, branding & paid ads",
+      h1Highlight: "built for real pipeline",
       h1End: "",
       subline:
-        "At The Digital Coyotes, we don't just follow the trail—we blaze it. We craft high-impact digital experiences that help your brand lead the pack.",
-      primaryCta: "Book a free strategy call",
+        "Since 2021, our Mumbai team has partnered with 28+ brands across India, the UAE, UK, and US to ship conversion-focused websites, search architecture, and performance campaigns.",
+      primaryCta: "Book a strategy call",
       secondaryCta: "See case studies",
-      showreelEyebrow: "Digital Coyotes Showreel",
+      showreelEyebrow: "Digital Coyotes Studio",
       showreelCaption: "Websites, Branding & Paid Acquisition — Led by Suraj Bakale & Team",
       seoTitle: "Digital Coyotes | Performance Marketing, Web Design & SEO Agency",
       seoDescription:
@@ -180,7 +180,7 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       servicesTitle: "Digital services built to",
       servicesHighlight: "drive pipeline",
       servicesSub:
-        "Clear deliverables, transparent pricing guides, and direct execution across search, paid media, web, and brand.",
+        "Clear deliverables, senior execution, and measurable outcomes across search, paid media, web, and brand.",
       industriesEyebrow: "INDUSTRIES",
       industriesTitle: "Sector experience backed by",
       industriesHighlight: "active clients",
@@ -227,8 +227,8 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
     ],
     faqs: [
       {
-        q: "How much do Digital Coyotes retainers and website projects cost?",
-        a: "Website design and development projects typically start from ₹45,000 ($650 USD / AED 2,400), while monthly SEO, AEO, and performance marketing retainers start from ₹25,000/month ($350 USD). Every proposal includes clear deliverables and timelines upfront.",
+        q: "How are Digital Coyotes engagements scoped and kicked off?",
+        a: "Every engagement starts with a 48-hour diagnostic review of your current site, search rankings, and ad accounts. We then prepare a tailored Statement of Work detailing deliverables, sprint milestones, and launch timelines.",
       },
       {
         q: "How quickly can we launch a website or ad campaign?",
@@ -255,60 +255,60 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       seo: {
         name: "SEO",
         desc: "Technical SEO, keyword architecture, local map rankings, and authority content built for long-term organic growth.",
-        price: "From ₹25,000 / $350 / AED 1,300 mo",
+        tag: "Organic & Local Search",
       },
       "aeo-geo": {
         name: "AEO & GEO (AI Search)",
         desc: "Answer-first content, entity consistency, schema, and AI-crawler readiness so ChatGPT, Gemini, and Perplexity cite your brand.",
-        price: "From ₹30,000 / $400 / AED 1,500 mo",
+        tag: "AI Search Visibility",
       },
       "meta-ads": {
         name: "Meta Ads",
         desc: "Scroll-stopping reels, static ad testing, WhatsApp/lead funnels, and Conversions API tracking built to lower CPL and scale ROAS.",
-        price: "From ₹25,000 / $350 mo",
+        tag: "Paid Social Funnels",
       },
       "google-ads": {
         name: "Google Ads",
         desc: "Search, Shopping, and Performance Max campaigns with tight keyword intent, negative lists, and conversion tracking.",
-        price: "From ₹25,000 / $350 mo",
+        tag: "High-Intent PPC",
       },
       "website-design": {
         name: "Website Design & Development",
         desc: "Mobile-first UI/UX, clean code, fast Core Web Vitals, and built-in SEO structure for service businesses and B2B brands.",
-        price: "From ₹45,000 / $650 / AED 2,400",
+        tag: "Custom Web Builds",
       },
       ecommerce: {
         name: "E-Commerce & Shopify",
         desc: "Shopify & WooCommerce storefronts, checkout CRO, and marketplace listing & ad optimization built to increase AOV.",
-        price: "From ₹55,000 / $800",
+        tag: "Storefronts & CRO",
       },
       branding: {
         name: "Branding & Identity",
         desc: "Positioning, logo systems, typography, colour palettes, packaging, and brand guidelines that earn instant trust.",
-        price: "From ₹35,000 / $500 / AED 1,850",
+        tag: "Identity Systems",
       },
       "social-media": {
         name: "Social Media & Content",
         desc: "Content calendars, Reels & short-form video production, LinkedIn executive presence, and creator collaborations.",
-        price: "From ₹25,000 / $350 mo",
+        tag: "Content & Reels",
       },
       "digital-360": {
         name: "Digital 360",
-        desc: "Your whole marketing team in one retainer—SEO, AI search, PPC, social, email & CRO.",
-        price: "From ₹65,000 / $950 / AED 3,500 mo",
+        desc: "Your whole marketing team in one sprint pod—SEO, AI search, PPC, social, email & CRO.",
+        tag: "Full-Funnel Growth",
       },
       "email-marketing": {
         name: "Email Marketing",
         desc: "Campaigns and automated flows that bring customers back.",
-        price: "From ₹20,000 / $300 mo",
+        tag: "Lifecycle Retention",
       },
     },
     footer: {
       eyebrow: "READY TO GROW?",
       headingStart: "Book a strategy call with",
       headingHighlight: "Digital Coyotes",
-      sub: "Serving growth-focused brands across Mumbai, India, UAE, UK, and US. Get a clear roadmap and pricing in 48 hours.",
-      primaryCta: "Book a Free Strategy Call",
+      sub: "Serving growth-focused brands across Mumbai, India, UAE, UK, and US. Get a tailored growth roadmap in 48 hours.",
+      primaryCta: "Book a Strategy Call",
       secondaryCta: "See Case Studies",
       tagline: "Performance marketing, conversion-focused websites, branding, and SEO/AEO built for measurable pipeline.",
       companyHeading: "Company",
@@ -347,7 +347,7 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       phoneLabel: "Phone / WhatsApp",
       websiteLabel: "Website URL",
       serviceLabel: "Primary Service *",
-      budgetLabel: "Estimated Budget",
+      timelineLabel: "Target Timeline",
       goalsLabel: "Project Goals *",
       submit: "Submit Inquiry",
       directChannels: "Direct channels",
@@ -377,18 +377,18 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       announcement: "دراسة حالة مميزة: أثينا للخدمات اللوجستية (+١٤٥٪ استفسارات B2B)",
       announcementCta: "عرض دراسة الحالة",
       badge: "وكالة رقمية · دبي والإمارات",
-      h1Start: "حلول مبتكرة في",
-      h1Highlight: "استراتيجية العلامات التجارية",
-      h1End: "والنمو الرقمي",
+      h1Start: "مواقع إلكترونية وهوية ونمو رقمي",
+      h1Highlight: "مصمم لنتائج قابلة للقياس",
+      h1End: "",
       subline:
-        "في ديجيتال كويوتس لا نتبع المسار فحسب، بل نصنعه. نبتكر تجارب رقمية وحملات عالية التأثير تساعد علامتك على تصدر السوق في دبي والإمارات.",
-      primaryCta: "احجز مكالمة استراتيجية مجانية",
+        "منذ عام ٢٠٢١، نعمل مع أكثر من ٢٨ علامة تجارية في دبي والإمارات والهند وبريطانيا وأمريكا لبناء مواقع سريعة التحويل وحملات إعلانية وسيو تحقق عملاء فعليين.",
+      primaryCta: "احجز مكالمة استراتيجية",
       secondaryCta: "استعرض دراسات الحالة",
       showreelEyebrow: "عرض أعمال ديجيتال كويوتس",
       showreelCaption: "مواقع إلكترونية، هوية بصرية، وإعلانات ممولة لدبي والإمارات — بإشراف سوراج باكالي والفريق",
       seoTitle: "ديجيتال كويوتس دبي | وكالة تسويق رقمي وتصميم مواقع وSEO في الإمارات",
       seoDescription:
-        "وكالة تسويق بالأداء وتصميم مواقع ومتاجر شوبيفاي وSEO وAEO للعلامات التجارية في دبي والإمارات بأسعار شفافة بالدرهم الإماراتي وتواصل سريع عبر واتساب.",
+        "وكالة تسويق بالأداء وتصميم مواقع ومتاجر شوبيفاي وSEO وAEO للعلامات التجارية في دبي والإمارات مع تواصل سريع عبر واتساب.",
     },
     proof: {
       projectsLabel: "مشروعاً منجزاً",
@@ -408,7 +408,7 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       servicesTitle: "خدمات رقمية مصممة",
       servicesHighlight: "لزيادة العملاء والمبيعات",
       servicesSub:
-        "مخرجات واضحة، وأدلة أسعار شفافة بالدرهم الإماراتي، وتنفيذ مباشر عبر السيو والبحث بالذكاء الاصطناعي والإعلانات وتطوير المواقع.",
+        "مخرجات واضحة وتنفيذ مباشر عبر السيو والبحث بالذكاء الاصطناعي والإعلانات وتطوير المواقع.",
       industriesEyebrow: "القطاعات",
       industriesTitle: "خبرة متخصصة مع",
       industriesHighlight: "عملاء فعليين",
@@ -455,8 +455,8 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
     ],
     faqs: [
       {
-        q: "كم تكلفة تصميم المواقع والتسويق الشهري في دبي والإمارات؟",
-        a: "تبدأ مشاريع تصميم وتطوير المواقع من ٢,٤٠٠ درهم إماراتي (٦٥٠ دولار)، بينما تبدأ باقات تحسين محركات البحث (SEO) وإعلانات ميتا وجوجل الشهرية من ١,٣٠٠ درهم إماراتي شهرياً، مع توضيح كافة المخرجات والجدول الزمني مسبقاً.",
+        q: "كيف يتم تحديد نطاق العمل وبدء المشاريع في دبي والإمارات؟",
+        a: "نبدأ كل تعاون بتدقيق شامل خلال ٤٨ ساعة لموقعك الحالي وظهورك في البحث وحساباتك الإعلانية، ثم نقدم خطة عمل واضحة تحدد المخرجات ومراحل التسليم والجدول الزمني.",
       },
       {
         q: "هل تتوافق ساعات عملكم مع توقيت دبي والإمارات؟",
@@ -479,60 +479,60 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       seo: {
         name: "تحسين محركات البحث (SEO)",
         desc: "تحسين السيو التقني، الكلمات المفتاحية التجارية، وخرائط جوجل المحلية لجلب عملاء دائمين في الإمارات.",
-        price: "ابتداءً من ١,٣٠٠ د.إ / شهر",
+        tag: "النمو العضوي والبحث المحلي",
       },
       "aeo-geo": {
         name: "الظهور في محركات الذكاء الاصطناعي (AEO & GEO)",
         desc: "تهيئة موقعك وبيانات Schema ليتم ترشيح علامتك في ChatGPT وGemini وPerplexity.",
-        price: "ابتداءً من ١,٥٠٠ د.إ / شهر",
+        tag: "الظهور في إجابات الذكاء الاصطناعي",
       },
       "meta-ads": {
         name: "إعلانات ميتا (إنستغرام وفيسبوك)",
         desc: "فيديوهات قصيرة وإعلانات تحويل عبر واتساب ونماذج العملاء مع تتبع Conversions API.",
-        price: "ابتداءً من ١,٣٠٠ د.إ / شهر",
+        tag: "إعلانات التواصل والتحويل",
       },
       "google-ads": {
         name: "إعلانات جوجل",
         desc: "حملات البحث والتسوق Performance Max باستهداف دقيق ومنع النقرات غير المجدية.",
-        price: "ابتداءً من ١,٣٠٠ د.إ / شهر",
+        tag: "بحث عالي النية الشرائية",
       },
       "website-design": {
         name: "تصميم وتطوير المواقع",
         desc: "مواقع سريعة متوافقة مع الجوال، مبنية على React وWordPress مع تهيئة SEO كاملة.",
-        price: "ابتداءً من ٢,٤٠٠ د.إ",
+        tag: "مواقع مخصصة وسريعة",
       },
       ecommerce: {
         name: "المتاجر الإلكترونية وشوبيفاي",
         desc: "تطوير متاجر Shopify وWooCommerce ورفع معدل إتمام الطلب وقيمة السلة.",
-        price: "ابتداءً من ٢,٩٥٠ د.إ",
+        tag: "متاجر وتجربة شراء",
       },
       branding: {
         name: "الهوية البصرية والعلامة التجارية",
         desc: "تصميم الشعار، دليل الهوية البصرية، الألوان، والتغليف بمستوى يليق بالسوق الخليجي والدولي.",
-        price: "ابتداءً من ١,٨٥٠ د.إ",
+        tag: "أنظمة الهوية البصرية",
       },
       "social-media": {
         name: "إدارة التواصل الاجتماعي والمحتوى",
         desc: "خطط محتوى شهرية، مونتاج ريلز، وإدارة لينكدإن وإنستغرام لبناء الثقة والمبيعات.",
-        price: "ابتداءً من ١,٣٠٠ د.إ / شهر",
+        tag: "المحتوى والريلز",
       },
       "digital-360": {
         name: "Digital 360 (فريق تسويق متكامل)",
-        desc: "فريقك التسويقي الكامل في باقة واحدة — سيو، ذكاء اصطناعي، إعلانات، محتوى وبريد.",
-        price: "ابتداءً من ٣,٥٠٠ د.إ / شهر",
+        desc: "فريقك التسويقي الكامل في مسار واحد — سيو، ذكاء اصطناعي، إعلانات، محتوى وبريد.",
+        tag: "فريق نمو متكامل",
       },
       "email-marketing": {
         name: "التسويق عبر البريد الإلكتروني",
         desc: "حملات وأتمتة تعيد العملاء للشراء مجدداً.",
-        price: "ابتداءً من ١,١٠٠ د.إ / شهر",
+        tag: "الاحتفاظ بالعملاء",
       },
     },
     footer: {
       eyebrow: "هل أنت مستعد للنمو؟",
       headingStart: "احجز مكالمة استراتيجية مع",
       headingHighlight: "ديجيتال كويوتس",
-      sub: "نخدم العلامات التجارية في دبي والإمارات والهند وبريطانيا وأمريكا. احصل على خطة وتسعير خلال ٤٨ ساعة.",
-      primaryCta: "احجز مكالمة استراتيجية مجانية",
+      sub: "نخدم العلامات التجارية في دبي والإمارات والهند وبريطانيا وأمريكا. احصل على خارطة طريق واضحة وتدقيق خلال ٤٨ ساعة.",
+      primaryCta: "احجز مكالمة استراتيجية",
       secondaryCta: "استعرض دراسات الحالة",
       tagline: "تسويق بالأداء، مواقع سريعة التحويل، هوية بصرية، وتحسين محركات البحث والذكاء الاصطناعي.",
       companyHeading: "الشركة",
@@ -561,7 +561,7 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       title: "احجز استشارة مجانية أو",
       highlight: "اطلب تدقيقاً خلال ٤٨ ساعة",
       description:
-        "نخدم الشركات والمتاجر في دبي وأبوظبي والهند وبريطانيا وأمريكا بأسعار واضحة وتواصل فوري عبر واتساب.",
+        "نخدم الشركات والمتاجر في دبي وأبوظبي والهند وبريطانيا وأمريكا بخطط واضحة وتواصل فوري عبر واتساب.",
       cta: "أرسل تفاصيل مشروعك",
       secondaryCta: "استعرض دراسات الحالة",
       formTitle: "أخبرنا عن مشروعك",
@@ -571,7 +571,7 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       phoneLabel: "رقم الهاتف / واتساب",
       websiteLabel: "رابط الموقع الإلكتروني",
       serviceLabel: "الخدمة المطلوبة *",
-      budgetLabel: "الميزانية التقديرية (درهم / دولار)",
+      timelineLabel: "الجدول الزمني المستهدف",
       goalsLabel: "أهداف المشروع والجدول الزمني *",
       submit: "إرسال الطلب",
       directChannels: "قنوات التواصل المباشر",
@@ -580,7 +580,7 @@ export const DICTIONARY: Record<Locale, LocalizedDictionary> = {
       officeTitle: "المقر الرئيسي (مومباي — خدمة الخليج)",
       seoTitle: "تواصل مع ديجيتال كويوتس دبي | استشارة تسويق وتصميم مواقع",
       seoDescription:
-        "تواصل مع ديجيتال كويوتس للحصول على عروض أسعار بالدرهم الإماراتي لخدمات السيو، إعلانات ميتا وجوجل، وتصميم المواقع في دبي والإمارات.",
+        "تواصل مع ديجيتال كويوتس للحصول على خطة نمو مخصصة وتدقيق مجاني لخدمات السيو، إعلانات ميتا وجوجل، وتصميم المواقع في دبي والإمارات.",
     },
   },
 };

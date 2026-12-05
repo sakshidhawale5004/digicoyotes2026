@@ -2,7 +2,6 @@ import Layout from "@/components/Layout";
 import HeroSlider from "@/components/HeroSlider";
 import { SeoHead, buildBreadcrumbSchema, buildOrganizationSchema } from "@/lib/seo";
 import { Link } from "react-router-dom";
-import heroHome from "@/assets/hero-home.jpg";
 import { CLIENTS, SITE } from "@/data/site";
 import { useState } from "react";
 import { useLocale } from "@/lib/locale";
@@ -42,8 +41,27 @@ const ClientsPage = () => {
         ctaLink="/contact"
         secondaryCtaText="Read Case Studies"
         secondaryCtaLink="/case-studies"
-        backgroundImage={heroHome}
-        imageAlt="Digital Coyotes client partnerships"
+        visual={
+          <div className="rounded-3xl border border-border bg-white shadow-xl p-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary mb-3">
+              Selected Partner Roster
+            </p>
+            <div className="grid grid-cols-3 gap-3">
+              {CLIENTS.slice(0, 6).map((client) => (
+                <div
+                  key={client.name}
+                  className="h-20 rounded-xl border border-border bg-[#f8f7f5]/60 p-3 flex items-center justify-center"
+                >
+                  <img
+                    src={client.image}
+                    alt={client.name}
+                    className="max-h-10 max-w-full object-contain mix-blend-multiply"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        }
       />
 
       {/* Consistent Stats */}

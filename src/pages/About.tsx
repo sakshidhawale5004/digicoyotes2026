@@ -3,7 +3,6 @@ import HeroSlider from "@/components/HeroSlider";
 import { SeoHead, buildBreadcrumbSchema, buildOrganizationSchema } from "@/lib/seo";
 import { Link } from "react-router-dom";
 import { Users, Target, Award, Heart, Globe, Code, Palette, Megaphone, Camera, ShoppingCart, Linkedin } from "lucide-react";
-import heroAbout from "@/assets/hero-about.jpg";
 import surajPhoto from "@/assets/suraj-bakale.png";
 import teamFreya from "@/assets/team-freya.png";
 import teamDarshani from "@/assets/team-darshani.png";
@@ -15,7 +14,7 @@ import { SITE } from "@/data/site";
 
 const values = [
   { title: "Innovation", desc: "We apply modern search, AI search, and conversion engineering to keep your brand ahead.", icon: Target },
-  { title: "Integrity", desc: "Transparent pricing, verified tracking, and honest reporting guide every client relationship.", icon: Award },
+  { title: "Integrity", desc: "Clear deliverables, verified tracking, and honest reporting guide every client relationship.", icon: Award },
   { title: "Collaboration", desc: "Direct access to strategists, designers, and developers as an extension of your team.", icon: Users },
   { title: "Measurable Growth", desc: "Every website and ad campaign is built around pipeline, bookings, and return on spend.", icon: Heart },
 ];
@@ -80,8 +79,44 @@ const AboutPage = () => {
         ctaLink="/contact"
         secondaryCtaText="See Case Studies"
         secondaryCtaLink="/case-studies"
-        backgroundImage={heroAbout}
-        imageAlt="Digital Coyotes leadership and strategy team"
+        visual={
+          <div className="rounded-3xl border border-border bg-white shadow-xl p-6 space-y-5">
+            <div className="flex items-center gap-4">
+              <div className="w-20 h-20 rounded-2xl overflow-hidden bg-[#f8f7f5] border border-border shrink-0">
+                <img
+                  src={surajPhoto}
+                  alt="Suraj Bakale — Founder & CEO of Digital Coyotes"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                  Malad East, Mumbai
+                </p>
+                <p className="font-display font-bold text-lg text-foreground mt-0.5">
+                  {SITE.founder.name}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {SITE.founder.role} · Experience since {SITE.founder.experienceSince}
+                </p>
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-3 pt-4 border-t border-border text-center">
+              <div className="p-3 rounded-xl bg-[#f8f7f5]">
+                <p className="font-display font-bold text-lg text-foreground">{SITE.stats.projectsCount}</p>
+                <p className="text-[11px] text-muted-foreground">Builds Shipped</p>
+              </div>
+              <div className="p-3 rounded-xl bg-[#f8f7f5]">
+                <p className="font-display font-bold text-lg text-foreground">{SITE.stats.clientsCount}</p>
+                <p className="text-[11px] text-muted-foreground">Brand Partners</p>
+              </div>
+              <div className="p-3 rounded-xl bg-[#f8f7f5]">
+                <p className="font-display font-bold text-lg text-foreground">7</p>
+                <p className="text-[11px] text-muted-foreground">Core Specialists</p>
+              </div>
+            </div>
+          </div>
+        }
       />
 
       {/* Stats Bar */}

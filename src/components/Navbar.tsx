@@ -30,7 +30,7 @@ const FEATURED_SERVICES = [
   {
     slug: "digital-360",
     title: "Digital 360",
-    subtitle: "Your whole marketing team in one retainer",
+    subtitle: "Your whole marketing team working in sync",
     icon: LayoutGrid,
   },
   {
@@ -324,7 +324,7 @@ const Navbar = () => {
               <div className="grid grid-cols-12 gap-6">
                 <div className="col-span-6 rounded-2xl bg-[#FFF7F2] p-5 border border-primary/10">
                   <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary mb-3 px-2">
-                    Growth Retainers &amp; Core Channels
+                    Growth Channels &amp; Full-Funnel Pods
                   </p>
                   <div className="space-y-1">
                     {FEATURED_SERVICES.map((item) => (
